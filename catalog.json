@@ -24,7 +24,7 @@
     "date": "2026-12-21",
     "revision": "2026-12-23",
     "topic": "dca",
-    "pages": 19,
+    "pages": 18,
     "zh": "重叠回测中的历史分位数能覆盖多少未来风险？",
     "summary_zh": "用 30 年月度数据做 241 次十年期回测。在循环不变假设下，历史第 95 百分位对下一个十年的最坏边际覆盖率仅为 70%。",
     "summary_en": "Thirty years of monthly data yield 241 overlapping ten-year backtests. Under cyclic invariance, the worst-case marginal coverage of the historical 95th percentile for the next decade is 70%."

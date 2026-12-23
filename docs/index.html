@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>研究论文 · Yu Wang</title>
-<meta name="description" content="Yu Wang 关于定投、回测与永续合约资金费率的工作论文及复现材料。">
+<title>Working papers · Yu Wang</title>
+<meta name="description" content="Research by Yu Wang on regular investing, backtests and perpetual funding rates. Papers, code and replication materials.">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="catalog.js"></script>
@@ -12,32 +12,31 @@
 <body>
 <header>
   <a class="brand" href="./"><img width="32" height="32" src="mark.svg" alt="">Yu Wang</a>
-  <a href="en.html" lang="en">English</a>
   <a href="https://github.com/smallyunet/papers">GitHub ↗</a>
 </header>
 <div class="intro">
-  <small>WORKING PAPERS</small>
-  <h1>研究论文</h1>
-  <p>按初稿日期排列，点击标题阅读最新英文修订稿。</p>
+  <small>RESEARCH ARCHIVE</small>
+  <h1>Working papers</h1>
+  <p>Ordered by first draft date. Select a title to read the latest revision.</p>
 </div>
-<nav hidden aria-label="筛选与排序">
-  <button value="all" aria-pressed="true">全部<span class="number">4</span></button> <button value="dca" aria-pressed="false">定投与回测<span class="number">3</span></button> <button value="funding" aria-pressed="false">资金费率<span class="number">1</span></button>
-  <select aria-label="按初稿日期排序">
-    <option value="desc">最新在前</option>
-    <option value="asc">最早在前</option>
+<nav hidden aria-label="Filter and sort">
+  <button value="all" aria-pressed="true">All<span class="number">4</span></button> <button value="dca" aria-pressed="false">DCA &amp; backtests<span class="number">3</span></button> <button value="funding" aria-pressed="false">Funding rates<span class="number">1</span></button>
+  <select aria-label="Sort by first draft date">
+    <option value="desc">Newest first</option>
+    <option value="asc">Oldest first</option>
   </select>
 </nav>
 <main>
 <article id="missed-contributions" data-topic="dca">
   <a class="preview" href="pdf/missed-contributions.pdf"><img src="previews/missed-contributions.png" width="340" height="480" alt="Catching Up After Missed Contributions (PDF)"></a>
   <div>
-    <div class="by"><time datetime="2026-12-23">2026-12-23</time><span class="tag">定投与回测</span><span>修订于 2026-12-23 · 16 页</span></div>
+    <div class="by"><time datetime="2026-12-23">2026-12-23</time><span class="tag">DCA &amp; backtests</span><span>Revised 2026-12-23 · 16 pages</span></div>
     <h2 lang="en"><a href="pdf/missed-contributions.pdf">Catching Up After Missed Contributions</a></h2>
-    <p class="subtitle">定投中断后，补齐漏买的份额要多留多少钱？</p>
-    <p class="summary">在总预算 18,000、每月最多补缴 1,875、每月价格涨跌不超过 10% 的算例中，按表补缴并额外预留 329.60，足以覆盖原预算下事后可行的全部路径。</p>
+    <p class="subtitle">The Value of Flexibility Under Monthly and Total Spending Limits</p>
+    <p class="summary">In a twelve-month example with a budget of 18,000, a monthly cap of 1,875 and price changes limited to 10%, a monthly schedule with 329.60 extra covers every path feasible in hindsight under the original budget.</p>
     <div class="actions">
-      <a class="pdf" href="pdf/missed-contributions.pdf">阅读 PDF ↗</a>
-      <a href="https://github.com/smallyunet/papers/tree/main/papers/missed-contributions">源码与复现</a>
+      <a class="pdf" href="pdf/missed-contributions.pdf">Read PDF ↗</a>
+      <a href="https://github.com/smallyunet/papers/tree/main/papers/missed-contributions">Source &amp; replication</a>
       <a href="cite/missed-contributions.bib" download>BibTeX ↓</a>
     </div>
   </div>
@@ -45,13 +44,13 @@
 <article id="information-decay" data-topic="funding">
   <a class="preview" href="pdf/information-decay.pdf"><img src="previews/information-decay.png" width="340" height="480" alt="How Quickly Does Funding Information Decay? (PDF)"></a>
   <div>
-    <div class="by"><time datetime="2026-12-22">2026-12-22</time><span class="tag">资金费率</span><span>修订于 2026-12-23 · 12 页</span></div>
+    <div class="by"><time datetime="2026-12-22">2026-12-22</time><span class="tag">Funding rates</span><span>Revised 2026-12-23 · 12 pages</span></div>
     <h2 lang="en"><a href="pdf/information-decay.pdf">How Quickly Does Funding Information Decay?</a></h2>
-    <p class="subtitle">跨交易所的资金费率信息衰减有多快？</p>
-    <p class="summary">在两组永续合约数据中，把同一资产在两家交易所之间的费率差历史加入基准模型后，次日平均绝对误差分别降低约 13% 和 15%。到第二天，改善幅度已接近减半。</p>
+    <p class="subtitle">Evidence from Cross-Venue Perpetual Futures</p>
+    <p class="summary">Adding a pair’s recent history to a peer-based forecast reduces next-day absolute error by about 13% and 15% across two panels. By day two, the gains have roughly halved.</p>
     <div class="actions">
-      <a class="pdf" href="pdf/information-decay.pdf">阅读 PDF ↗</a>
-      <a href="https://github.com/smallyunet/papers/tree/main/papers/information-decay">源码与复现</a>
+      <a class="pdf" href="pdf/information-decay.pdf">Read PDF ↗</a>
+      <a href="https://github.com/smallyunet/papers/tree/main/papers/information-decay">Source &amp; replication</a>
       <a href="cite/information-decay.bib" download>BibTeX ↓</a>
     </div>
   </div>
@@ -59,13 +58,13 @@
 <article id="overlapping-backtests" data-topic="dca">
   <a class="preview" href="pdf/overlapping-backtests.pdf"><img src="previews/overlapping-backtests.png" width="340" height="480" alt="Sharp Coverage Bounds for Overlapping Backtests (PDF)"></a>
   <div>
-    <div class="by"><time datetime="2026-12-21">2026-12-21</time><span class="tag">定投与回测</span><span>修订于 2026-12-23 · 19 页</span></div>
+    <div class="by"><time datetime="2026-12-21">2026-12-21</time><span class="tag">DCA &amp; backtests</span><span>Revised 2026-12-23 · 18 pages</span></div>
     <h2 lang="en"><a href="pdf/overlapping-backtests.pdf">Sharp Coverage Bounds for Overlapping Backtests</a></h2>
-    <p class="subtitle">重叠回测中的历史分位数能覆盖多少未来风险？</p>
-    <p class="summary">用 30 年月度数据做 241 次十年期回测。在循环不变假设下，历史第 95 百分位对下一个十年的最坏边际覆盖率仅为 70%。</p>
+    <p class="subtitle">Rolling Quantiles and the Risk of a Future Investment Horizon</p>
+    <p class="summary">Thirty years of monthly data yield 241 overlapping ten-year backtests. Under cyclic invariance, the worst-case marginal coverage of the historical 95th percentile for the next decade is 70%.</p>
     <div class="actions">
-      <a class="pdf" href="pdf/overlapping-backtests.pdf">阅读 PDF ↗</a>
-      <a href="https://github.com/smallyunet/papers/tree/main/papers/overlapping-backtests">源码与复现</a>
+      <a class="pdf" href="pdf/overlapping-backtests.pdf">Read PDF ↗</a>
+      <a href="https://github.com/smallyunet/papers/tree/main/papers/overlapping-backtests">Source &amp; replication</a>
       <a href="cite/overlapping-backtests.bib" download>BibTeX ↓</a>
     </div>
   </div>
@@ -73,13 +72,13 @@
 <article id="value-averaging" data-topic="dca">
   <a class="preview" href="pdf/value-averaging.pdf"><img src="previews/value-averaging.png" width="340" height="480" alt="Performance Reversals in Value Averaging (PDF)"></a>
   <div>
-    <div class="by"><time datetime="2026-12-20">2026-12-20</time><span class="tag">定投与回测</span><span>修订于 2026-12-23 · 25 页</span></div>
+    <div class="by"><time datetime="2026-12-20">2026-12-20</time><span class="tag">DCA &amp; backtests</span><span>Revised 2026-12-23 · 25 pages</span></div>
     <h2 lang="en"><a href="pdf/value-averaging.pdf">Performance Reversals in Value Averaging</a></h2>
-    <p class="subtitle">现金储备如何改变价值平均与定额定投的排名？</p>
-    <p class="summary">在等额缴款、线性目标、禁止借款且定额定投也保留现金的条件下，固定价格路径并逐步增加初始现金，两种策略在 T 期后的终值排名最多反转 max(0, T − 2) 次。</p>
+    <p class="subtitle">A Sharp Bound on Ranking Changes and the Role of Cash Reserves</p>
+    <p class="summary">With equal deposits, a linear target, no borrowing and cash reserves for both strategies, varying the initial reserve on a fixed path can reverse the terminal wealth ranking at most max(0, T − 2) times over T returns.</p>
     <div class="actions">
-      <a class="pdf" href="pdf/value-averaging.pdf">阅读 PDF ↗</a>
-      <a href="https://github.com/smallyunet/papers/tree/main/papers/value-averaging">源码与复现</a>
+      <a class="pdf" href="pdf/value-averaging.pdf">Read PDF ↗</a>
+      <a href="https://github.com/smallyunet/papers/tree/main/papers/value-averaging">Source &amp; replication</a>
       <a href="cite/value-averaging.bib" download>BibTeX ↓</a>
     </div>
   </div>
@@ -87,8 +86,8 @@
 </main>
 <footer>
   <span>© Yu Wang</span>
-  <a href="SHA256SUMS">校验 PDF</a>
-  <a href="https://github.com/smallyunet/papers/archive/refs/heads/main.zip">下载全部论文与源码 ↓</a>
+  <a href="SHA256SUMS">PDF checksums</a>
+  <a href="https://github.com/smallyunet/papers/archive/refs/heads/main.zip">Download papers and source ↓</a>
 </footer>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Yu Wang · Working papers
 
-[中文目录](https://smallyunet.github.io/papers/) · [English catalog](https://smallyunet.github.io/papers/en.html) · [BibTeX](docs/cite) · [PDF checksums](docs/SHA256SUMS)
+[Browse papers](https://smallyunet.github.io/papers/) · [BibTeX](docs/cite) · [PDF checksums](docs/SHA256SUMS)
 
 These working papers are ordered by the date of the first draft. Each PDF points to the latest public revision. Dates refer to manuscripts and do not indicate journal publication or peer review.
 
