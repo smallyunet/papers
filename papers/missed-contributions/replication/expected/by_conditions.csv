@@ -1,0 +1,9 @@
+case,band,original,windows,threshold,monthly,difference
+history,0,0,253,8,10,-2
+history,0,1,316,316,316,0
+history,1,0,833,45,30,15
+history,1,1,234,234,234,0
+par,0,0,245,15,15,0
+par,0,1,324,324,324,0
+par,1,0,751,68,54,14
+par,1,1,316,316,316,0

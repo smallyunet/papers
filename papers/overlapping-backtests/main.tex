@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdfauthor={Yu Wang},pdftitle={Sharp Coverage Bounds for Overlapping Backtests: Rolling Quantiles and the Risk of a Future Investment Horizon}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\linespread{1.08}
+\newsavebox{\dataBox}
+\newenvironment{dataTable}[1]{\par\centering\small\renewcommand{\arraystretch}{1.18}\begin{lrbox}{\dataBox}\begin{tabular}{@{}#1@{}}\toprule}{\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\dataBox>\linewidth\resizebox{\linewidth}{!}{\usebox{\dataBox}}\else\usebox{\dataBox}\fi\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Sharp Coverage Bounds for Overlapping Backtests:\par\medskip\Large Rolling Quantiles and the Risk of a Future Investment Horizon\par}
+\bigskip
+{\large Yu Wang}\\
+\textit{Independent Researcher}\\
+\small\href{https://smallyunet.github.io/papers/}{\texttt{smallyunet.github.io/papers}}\\23 December 2026\quad $\cdot$ \quad Revised working paper
+\end{center}
+\begin{abstract}
+Thirty years of monthly returns yield 241 overlapping ten-year backtests. How often will the loss over the next decade stay at or below the historical 95th percentile? For a fixed score of \(h\) consecutive observations, we derive the sharp marginal coverage bound at every rank under cyclic invariance when the total sample size is at least \(4h - 2\). For this monthly design the minimum over cyclically invariant laws and fixed scores is 70\%. With independent and identically distributed (IID) inputs the infimum is strictly higher. A two-tier score attains 71.5686\% to four decimal places, giving an upper bound on the unknown IID infimum. For the worst monthly loss, continuous IID inputs give exactly \(\frac{1037}{1407}\), or 73.70\%. Under simulated independent lognormal gross returns, the same percentile covers 84.72\% of terminal shortfalls from equal contributions and 81.52\% of reserve requirements under value averaging.
+
+  \emph{Keywords}   Rolling windows, prediction limits, order statistics, overlapping returns, risk calibration \\
+  \emph{JEL classification}   C14, C22, G11, G17
+\end{abstract}
+
+\section*{1   Introduction}
+
+A retirement plan estimates how much cash it will need over the next decade. It takes thirty years of monthly returns, starts a ten-year investment plan in every possible month and sorts the 241 cash requirements. It sets aside the 229th smallest amount. At most twelve historical plans required more. What protection has the plan bought?
+
+If the 241 estimates and the next requirement were independent draws from one continuous distribution, the answer would be \(\frac{229}{242}\), or 94.63\%. In the actual calculation, adjacent histories share 119 of 120 observations. Even a model in which every monthly return is independent leaves this overlap intact.
+
+The simplest example is the worst loss in any single month of a decade. The largest of the 241 estimates is the worst month in thirty years. With independent continuous losses, the worst month across the combined forty years falls in the next decade with probability one quarter. Even the historical maximum therefore gives only 75\% coverage.
+
+\section*{2   What the historical rank predicts}
+
+Let \(X_{1},\ldots,X_{N}\) be observations with \(N = n + h\), where \(n \geq h \geq 1\). A fixed measurable function \(f\) of an ordered block of \(h\) observations returns a real score. Larger values are worse. With \(m = n - h + 1\), write
+
+\begin{equation}S_{i} = f\left( X_{i},\ldots,X_{i + h - 1} \right)\quad(1 \leq i \leq m),\quad Y = f\left( X_{n + 1},\ldots,X_{N} \right).\label{eq-scores}\end{equation}
+
+Let \(S_{(k)}\) denote the \(k\)th smallest training score. We study the marginal probability
+
+\begin{equation}C = \Pr(Y \leq S_{(k)}),\quad 1 \leq k \leq m,\quad d = m - k.\label{eq-coverage}\end{equation}
+
+We use \(k = \left\lceil {pm} \right\rceil\) for the empirical \(p\)-quantile, with no interpolation. The probability averages over both history and future. Conditional protection after seeing a particular history would require a different argument. A score may depend on the order of returns and the whole trading path. It must be the same rule in every window. Selecting a rule with the training history and applying it retrospectively can violate this requirement.
+
+\subsection*{Three benchmarks for the same data length}
+
+For a 360-month history and a 120-month horizon, \(N = 480\), \(m = 241\), \(k = 229\) and \(d = 12\). Three different arguments give three distinct numbers.
+
+\textbf{Independent scores.} If all \(m + 1\) scores were IID and continuous, the test rank would be uniform, giving \(\frac{k}{m + 1} = 94.63\%\) after rounding. Independent monthly inputs alone do not justify that calculation.
+
+\textbf{A bound from the full circle.} Suppose the law of the \(N\) observations is invariant under circular shifts. Score all \(N\) possible starting points, wrapping around at the end. Each of the \(k\) lowest scores on this circle is covered because it has fewer than \(k\) strictly smaller competitors in total. Averaging over rotations gives \(C \geq \frac{k}{N}\), or 47.71\% in this example.
+
+\textbf{The effect of excluding intersecting blocks.} Each test start competes only against blocks contained in its complementary history. Section 3 proves that for \(N \geq 4h - 2\) this restriction raises the worst-case guarantee above the full-circle baseline by exactly
+\begin{equation}\frac{\max(0,h - 1 - d)}{N}.\label{eq-gain}\end{equation}
+Here the gain is \(\frac{107}{480}\), giving 70\%. A cyclically invariant law and a fixed score attain this bound. The improvement is positive for \(d < h - 1\), and vanishes for \(d \geq h - 1\).
+
+\subsection*{What is being optimized?}
+
+We keep the prediction rule fixed and vary the law and the measurable score. Theorem 1 concerns all cyclically invariant laws. Theorem 2 restricts the inputs to be IID. For either class a particular investment score can have higher coverage than the worst case. Estimating its conditional risk given the history is a separate problem.
+
+\subsection*{Related work}
+
+\textbf{Long-horizon prediction.} The empirical quantile method of \hyperref[zhou]{Zhou, Xu and Wu (2010)}, reviewed by \hyperref[ch]{Chudý, Karmakar and Wu (2020, §2.1.3 and Appendix D)}, uses quantiles of historical rolling aggregates to predict a future aggregate. A rolling mean is a special case of our score. Chudý and coauthors document undercoverage at long horizons. Our question is how low marginal coverage can fall at a fixed sample size for a specified order statistic.
+
+\textbf{Shift tests and predictive inference.} \hyperref[har]{Harris (2020, Lemma 1)} counts local high ranks in contiguous neighborhoods. \hyperref[ys]{Yuan and Shou (2024)} develop a related time-shift test for dependence. Here the neighborhood nearest to the test start is excluded because its blocks intersect the test block. This changes the counting problem.
+
+\hyperref[cwz]{Chernozhukov, Wüthrich and Zhu (2018)} use structured permutations with dependent observations. \hyperref[lwo]{Jiang et al. (2026, §5.1)} use circular scores and quantile comparisons for leave-a-window-out prediction. Our competitors are exactly the disjoint blocks, and each competitor uses the same fixed score. \hyperref[hy]{He and Yang (2026, §6)} obtain minimax calibration rates for classes of score maps with specified window spans. We give finite-sample constants for one rule. \hyperref[batch]{Lee, Tchetgen Tchetgen and Dobriban (2024)} study prediction for functions of future batches. Bounds for the rolling rule do not constrain procedures that can extrapolate beyond the observed scores.
+
+\textbf{Risk estimation.} \hyperref[fr]{Frankland et al. (2019)} compare the bias and mean squared error of cumulant estimates from overlapping and nonoverlapping observations. \hyperref[aich]{Aichele et al. (2026)} examine capital coverage for expected shortfall estimated from overlapping scenarios. We study one order statistic and one future exceedance. Sections 6 and 7 illustrate the distinction using cash requirements and investment shortfalls.
+
+\subsection*{The associated graph problem}
+
+Join two starts if their circular distance is at least \(h\). This is the circular complete graph with parameters \((N,h)\), retaining all \(N\) vertices. Its degree is \(m\). Section 3 shows that maximizing the failure count is equivalent to finding the largest induced subgraph in which successive removals of vertices of current degree at most \(d\) can empty the graph. Such a subgraph is called \(d\)-degenerate.
+
+Equivalently, activate an initial set and repeatedly activate any vertex with at least \(k = m - d\) active neighbors. Each activation removes a vertex of degree at most \(d\) from the inactive graph. The minimum initial size that activates the entire graph is therefore \(N\) minus the maximum failure count. For the general target set problem see \hyperref[ack]{Ackerman, Ben-Zwi and Wolfovitz (2010)}.
+
+\section*{3   A sharp bound under cyclic shifts}
+
+A law is \emph{cyclically invariant} if shifting all \(N\) entries one place around a circle preserves their joint law. Independent and identically distributed (IID) observations satisfy this condition. Strict stationarity alone need not suffice. For example, repeat the integers 1 through 10 in increasing order with a uniform random initial phase. With \(n = 3\), \(h = 1\) and the identity score, the fourth observation beats the preceding maximum seven times in ten.
+
+\par\medskip\noindent\textbf{Theorem 1 (sharp rolling-rank bound).} \emph{
+  If \(N \geq 4h - 2\) and the law is cyclically invariant, then
+  \begin{equation}C \geq 1 - \frac{B}{N},\quad B = \min(h + 2d,2h - 1 + d).\label{eq-bound}\end{equation}
+  For every admissible triple \((n,h,k)\) in this range, some cyclically invariant law and fixed score attain equality.
+}\par\medskip
+
+\subsection*{Why the circle appears}
+
+Number the starts \(0,\ldots,N - 1\) modulo \(N\). Treat each start in turn as the beginning of the test block. Its complement is a linear history of length \(n\). Exactly \(m\) windows fit inside it. Relative to the test start, their offsets are \(h,\ldots,N - h\). Thus a start fails if at most \(d\) disjoint blocks have scores greater than or equal to its own. Averaging the fraction of failed starts over the joint law gives \(1 - C\). This use of rotation in the proof leaves the original forecast rule unchanged.
+
+For an upper bound on the number of failures, break ties in any fixed manner. This can only increase the failure set. In the resulting strict order let \(F\) be the failed starts. Each member has at most \(d\) higher-ranked disjoint neighbors. This yields the following interpretation. Join starts when their blocks are disjoint. The induced graph on \(F\) can be reduced to the empty graph by repeatedly removing a vertex of degree at most \(d\), in increasing score order. Conversely, rank any such set above its complement in its removal order. Every member then fails.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{circle.pdf}
+\par\smallskip{\small \textbf{Figure 1.} An attaining order for \(N = 24\), \(h = 6\) and \(d = 2\). Rank 24 is the largest score. “Higher” counts only higher-ranked disjoint blocks. The ten shaded starts in the bottom row fail. The 13 training scores use rank 11. Start 7 has two higher disjoint neighbors, both on its left at 0 and 1.\par}
+\end{minipage}\par\medskip
+
+\subsection*{Proof of Theorem 1}
+
+Let \(A(x)\) contain the starts whose blocks intersect the block at \(x\), including \(x\) itself. If \(F\) is nonempty, the lowest member has at most \(d\) members of \(F\) outside its neighborhood of size \(2h - 1\). Thus \(|F| \leq 2h - 1 + d\). It remains to prove \(|F| \leq h + 2d\) when \(d < h - 1\).
+
+Read \(F\) in increasing order until the first start \(x\) disjoint from some earlier block. The earlier set \(P\) is pairwise intersecting. Any such set lies in \(h\) consecutive positions. Indeed, translating one member to zero puts the set in \(\lbrack - h + 1,h - 1\rbrack\). Its span is at most \(2h - 2 \leq N - h\), so a span of at least \(h\) would give disjoint endpoints. If no \(x\) occurs, this proves the bound.
+
+Otherwise rotate and, if needed, reflect the labels to put \(P\) in \(\lbrack 0,b\rbrack\) with both endpoints present, \(b < h\), and \(x = t\) with \(b < t < N\) and \(t \leq N + b - t\). Then \(t \geq h\), since a smaller \(t\) would intersect every earlier block.
+
+\textbf{Case 1.} Suppose \(N - t \geq 2h - 1\). At most \(d\) members of \(F\) lie outside \(A(0)\), since every member preceding 0 lies in \(P\). Among those inside, at most \(d\) later than \(x\) lie outside \(A(x)\). The remainder is contained in \(P \cup \left( A(0) \cap A(x) \right)\). The common neighborhood fits inside \(\lbrack t - h + 1,h - 1\rbrack\), interpreted as empty if reversed. The union fits in \(\lbrack 0,h - 1\rbrack\), giving at most \(h + 2d\) starts in total.
+
+\textbf{Case 2.} Suppose \(N - t < 2h - 1\), so \(N + b - t \geq t > 2h - 1\). If \(|F| \geq h + 2d + 1\), put \(c = h + 1 - |P| \geq 1\). At least \(|F| - |P| - d \geq d + c\) starts in \(F\) at or after \(x\) lie in \(A(x)\). Each \(z \in P\) must intersect at least \(c\) of them. Set \(L = 2h - 1 - N + t\) and \(R = 2h - 1 - t + b\). The clockwise distance between \(z\) and \(x\) is \(t - z\). Intersecting the two arcs of length \(2h - 1\) in each direction gives
+\begin{equation}|A(z) \cap A(x)| = \max(0,L - z) + \max(0,R - b + z).\end{equation}
+Since \(L + R \leq b\), at most one term is positive. At \(z = 0\), \(R - b < 0\), and at \(z = b\), \(L - b < 0\). The endpoints thus give \(L,R \geq c\). Any admissible \(z\) satisfies \(z \leq L - c\) or \(z \geq b - R + c\). Hence \(|P| \leq L + R - 2c + 2 \leq h + 1 - 2c < |P|\), a contradiction.
+
+\textbf{Attainment.} Let \(j = \min(d,h - 1)\). Give starts \(0,\ldots,B - 1\) the highest \(B\) ranks. Within this set rank the middle starts \(j,\ldots,B - j - 1\) in increasing order, then the two edge groups of size \(j\) in any order. Count higher disjoint starts on the line, since wrapping can only remove disjoint pairs. For \(d \leq h - 1\), a middle start \(i\) has \(\max(0,i - h + 1)\) such starts on the left and \(\max(0,2d - i)\) on the right. Each count is at most \(d\). If both are positive their sum is \(2d - h + 1 \leq d\). For \(d \geq h\), every middle start has only \(B - 2h + 1 = d\) disjoint starts in the set. Each edge group intersects internally and has at most \(j \leq d\) opponents in the other group. Thus all \(B\) starts fail. Rotate the rank vector uniformly and score each block by its first entry.   \(\square\)
+
+\subsection*{How much history buys a guarantee?}
+
+At the historical maximum, \(d = 0\) and the lower bound becomes \(\frac{n}{n + h}\). This conclusion extends to every \(n \geq h\) under cyclic invariance. Failed starts are pairwise intersecting. Apply the circle argument of \hyperref[kat]{Katona (1972)}. Fix one at zero. Among the other candidates \(1,\ldots,h - 1\) and \(1 - h,\ldots, - 1\), each pair \(i,i - h\) is disjoint, so there are at most \(h\) failures. For continuous IID inputs the block maximum attains this bound because the global maximum is uniform in location.
+
+Consequently, a threshold that never exceeds the training maximum needs at least nineteen horizons of history for a universal 95\% guarantee over IID laws and scores. At that length the maximum itself suffices. This is a worst-case statement about a class of rules. It gives no minimum sample size for fitting a correctly specified parametric model.
+
+For other ranks with \(N \geq 4h - 2\), a desired error rate \(\alpha\) is guaranteed for every cyclic law precisely when \(B \leq \left\lfloor {\alpha N} \right\rfloor\). For the running example, \(m = 241\), \(k = 229\), \(d = 12\) and \(B = 144\). The guarantee is \(1 - \frac{144}{480} = 0.70\). By \eqref{eq-bound}, raising the rank by one reduces the maximum failure count by two for \(1 \leq d \leq h - 1\) and by one for \(d \geq h\). The length condition matters. For \(N = 7\), \(h = 3\), \(d = 1\), disjointness gives a seven-cycle. Removing one vertex leaves a path, which can be deleted from its ends. Six failures are possible although \(h + 2d = 5\).
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{ranks.pdf}
+\par\smallskip{\small \textbf{Figure 2.} Coverage for \(n = 360\), \(h = 120\). The curves show IID continuous scores, rolling maxima of continuous IID inputs (Proposition 3), and the minimum under cyclic shifts, in descending order. The marked rank is 229. Only the last two curves use overlapping blocks.\par}
+\end{minipage}\par\medskip
+
+\subsection*{Computational check}
+
+For a subset \(S\) of starts let \(g(\varnothing) = 0\). Compute \(g(S)\) by minimizing, over \(v \in S\), the maximum of its degree within \(S\) and \(g\left( S \smallsetminus \left\{ v \right\} \right)\). This enumerates possible first removals independently of the construction. For \(2 \leq N \leq 16\) we checked 372 parameter triples. All 288 satisfying the length condition gave equality. In 28 shorter cases the exact count exceeded the construction. The proof above does not rely on these checks.
+
+\section*{4   Why independence changes the answer}
+
+The construction in Theorem 1 randomizes the origin of a single string. Under IID sampling, the same score must handle every ordering of the observations. Excluding one extremal string still leaves open the possibility that a sequence of scores approaches the circular bound. The next result gives a gap uniform over all such functions.
+
+\par\medskip\noindent\textbf{Theorem 2 (strict separation).} \emph{
+  Let \(N = 4h\), \(1 \leq d < \frac{h}{4}\) and \(r = \left\lfloor \frac{d}{2} \right\rfloor\). Over IID laws and fixed measurable scores,
+  \begin{equation}\inf C \geq 1 - \frac{h + 2d}{N} + \frac{\delta}{N(R)_{N}},\label{eq-gap}\end{equation}
+  where \(\delta = h + 2d - \max(4(r + d),h + 3r) > 0\), the falling factorial is \((R)_{N} = \frac{R!}{(R - N)!}\), and \(R\) is large enough that every coloring of the subsets of size \(2h\) of an \(R\)-element set with \(2^{h^{2} \cdot 2^{h}}\) colors admits a homogeneous subset of size \(4h\).
+}\par\medskip
+
+In the monthly example \(r = 6\) and \(\delta = 6\). The correction is positive but too small to affect a forecast. Appendix A derives a separate explicit correction without Ramsey numbers. Neither proof identifies the exact IID infimum.
+
+\subsection*{Proof strategy and homogeneous comparisons}
+
+We construct one ordering of a finite pool of IID observations for which at least \(\delta\) of the failures allowed by Theorem 1 are impossible. The pool size must be uniform over scores. We first reduce all relevant comparisons to signs of index differences, then show that cyclic readings of a block fall into ordered groups. This uses the sliding-window Ramsey approach of \hyperref[alon]{Alon and Feldheim (2014)} and is related to canonical edge orders studied by \hyperref[can]{Reiher et al. (2022)}.
+
+Take \(R\) indexed IID observations and give each an independent uniform label. Compare scores lexicographically, breaking ties by the label of the first observation in a block. The labels are almost surely distinct, and any strict failure survives this refinement.
+
+For each \(2h\)-subset of indices, sort by index and pair successive indices to form \(h\) columns. Give one member of each pair to vector \(v\) and the other to \(w\). For each of the \(2^{h}\) allocations and all \(h^{2}\) choices of the two starting columns, record the winner when each vector is read cyclically from its chosen starting column. The bits form a color. By finite Ramsey, there are \(4h\) indices for which every \(2h\)-subset has the same color.
+
+Arrange these \(4h\) indices in increasing order in \(h\) successive columns of four. A vector now chooses one index per column. Write \(g_{i}(v)\) for its refined score when read from column \(i\), called its phase. Whenever two vectors differ in every column, their union recovers the paired columns in sorted index order. Hence their comparison depends only on the phases and the signs of the index differences in each column. No ordering of the observations themselves is needed.
+
+\subsection*{Two ordering lemmas}
+
+Throughout these lemmas we compare only vectors that differ in every column. A pattern of signs can always be realized with fresh indices from the same columns.
+
+\par\medskip\noindent\textbf{Lemma 2.1 (one phase).} \emph{For a fixed phase, one oriented column decides all comparisons.}\par\medskip
+
+\textbf{Proof.} Orient the columns so that winning every coordinate wins the comparison. This is possible by choosing any winning sign pattern as the positive direction. A set of columns is winning if a vector winning exactly those coordinates beats its opponent. Of any complementary pair exactly one set wins. The empty set loses.
+
+For winning sets \(A,B\), arrange three distinct indices per column. In \(A \cap B\) use \(u > v > w\), in \(A\) alone use \(w > u > v\), in \(B\) alone use \(v > w > u\), and elsewhere use \(w > v > u\). Then \(u\) beats \(v\) and \(v\) beats \(w\), so \(A \cap B\) wins. The intersection of all winning sets is winning and nonempty. For any column \(p\) in it, the complement of its singleton loses. Thus the singleton wins and every winning set contains \(p\). The argument is the finite decisive-coalition argument familiar from social choice theory (see \hyperref[arrow]{Eastaugh, 2025}).   \(\square\)
+
+\par\medskip\noindent\textbf{Lemma 2.2 (several phases).} \emph{The phases partition into ordered layers. Every phase in a higher layer beats every phase in a lower layer. Within a layer a single oriented column determines the outcome, even across distinct phases.}\par\medskip
+
+\textbf{Proof.} Phase \(i\) dominates \(j\) if it beats \(j\) for every sign pattern. This relation is irreflexive and transitive. For transitivity insert a vector of the intermediate phase distinct from both others in each column. Choose an undominated \(i\), with decisive column \(p\).
+
+Suppose \(g_{j}(v) > g_{i}(w)\) for a pattern with \(v_{p} < w_{p}\) in the oriented order. Prescribe any desired pattern between \(v\) and \(z\). Choose \(w_{p}\) above both \(v_{p},z_{p}\). Elsewhere, the two prescribed comparisons involving \(v\) extend to a strict order on three indices. Homogeneity gives \(g_{j}(v) > g_{i}(w) > g_{i}(z)\). Thus \(j\) dominates \(i\), a contradiction. A loss by \(j\) with \(v_{p} > w_{p}\) similarly forces \(i\) to dominate \(j\), by placing \(w_{p}\) below both other indices.
+
+Each phase incomparable with \(i\) therefore compares to it by \(p\). Two such phases compare to each other by \(p\) as well. Insert a phase-\(i\) vector with intermediate index in column \(p\), realizing the sign pattern afresh. Inserting one with a lower index shows that each incomparable phase dominates all phases dominated by \(i\). This gives the highest layer. Repeat on the remaining phases.   \(\square\)
+
+\subsection*{Completing the proof of Theorem 2}
+
+\textbf{Constructing a circle.} Place columns \(1,\ldots,h\) in that order four times around the circle. Use each of the four indices in a column once, in an order to be chosen. A block of length \(h\) reads every column once, starting at its own phase. Two disjoint blocks differ in every column, exactly the comparisons covered by the lemmas.
+
+Each start has \(2h + 1\) consecutive disjoint competitors, including at least two of each phase. Read layers from the top until the cumulative number of phases first exceeds \(r\). Let \(a \leq r\) be the number of preceding phases and \(s\) the size of this layer. Every start below the layer has at least \(2(a + s) \geq 2(r + 1) > d\) higher disjoint competitors and cannot fail.
+
+\textbf{Small layers.} If \(s \leq d\), the preceding phases and this layer contain only \(4(a + s) \leq 4(r + d)\) starts. Any assignment of the four indices per column works.
+
+\textbf{Large layers.} If \(s > d\), place the two highest indices of the decisive column in the oriented order at opposite positions, separated by \(2h\). Fill all remaining positions arbitrarily. Each occurrence of this column belongs to one block per phase, hence to \(s\) blocks in the layer. Group those blocks by which occurrence they contain.
+
+The starts containing any one occurrence form an arc of \(h\) consecutive positions before restriction to the layer. The arcs for the two highest occurrences are opposite. Even their closest starts are \(h + 1\) steps apart. Consequently every block in the second group is disjoint from every block in the highest group and has \(s > d\) higher opponents.
+
+Pair the two highest groups by phase. The starts within each pair are \(2h\) apart. An \(h\)-block cannot meet both members of a pair, since the starts of all blocks it meets span only \(2h - 1\) consecutive positions. Each block in either lower group thus has at least \(s\) higher disjoint opponents. Only the highest group and the preceding phases can fail. This gives at most \(4a + s \leq h + 3r\) failures.
+
+\textbf{Averaging over orders.} Both bounds are below \(h + 2d\) since \(4r + 2d \leq 4d < h\) and \(3r < 2d\). Conditional on the labelled pool, draw an ordered \(N\)-tuple of distinct indices uniformly. At least one of the \((R)_{N}\) orders loses at least \(\delta\) failures, and the counting argument in Theorem 1 bounds the failures in every other order. Unconditionally the selected observations are IID. Cyclic averaging divides the expected failure count by \(N\). Removing the tie refinement cannot increase strict failures. This proves \eqref{eq-gap}.   \(\square\)
+
+\section*{5   How low can IID coverage go?}
+
+\subsection*{An exact benchmark}
+
+\par\medskip\noindent\textbf{Proposition 3 (worst single-period loss).} \emph{
+  Let the inputs be continuous IID losses and the score their block maximum. For \(n \geq 2h\) and \(0 \leq d < h\), the probability of failure is
+  \begin{equation}F_{d} = \frac{h}{N - d}\left( 1 + \frac{d}{N - d + 1} \right).\label{eq-max}\end{equation}
+}\par\medskip
+
+\textbf{Proof.} Transform each input by its distribution function. The next block maximum \(U\) has density \(hu^{h - 1}\). Given \(U = u\), any training observation exceeding \(u\) causes every window containing it to exceed \(u\). To affect at most \(d\) windows, exceedances must lie in the first or last \(d\) positions. Let \(a,b\) be the greatest depths of exceedances from the left and right ends, respectively, using zero for absence. The affected windows are a prefix of length \(a\) and a suffix of length \(b\). Their union has size at most \(d\) exactly when \(a + b \leq d\).
+
+No exceedance contributes \(u^{n}\). For \(a + b = j \geq 1\), one occupied end contributes \(2(1 - u)u^{n - j}\) and two occupied ends contribute \((j - 1)(1 - u)^{2}u^{n - j}\). Summing through \(d\) gives \(u^{n - d}\left\lbrack 1 + d(1 - u) \right\rbrack\). Integrating against the density gives \eqref{eq-max}.   \(\square\)
+
+For the monthly design this gives coverage \(\frac{1037}{1407}\), or 73.7029\%. It is tempting to suspect that a single extreme observation, which can affect a full horizon of windows, is the worst possible score. A rule with two priority levels above the ordinary maximum disproves that conjecture.
+
+\subsection*{An attainable value below 71.569\%}
+
+Take IID pairs \(\left( X_{i},V_{i} \right)\) with independent uniform coordinates on \(\lbrack 0,1\rbrack\). In each 120-month window locate the maximum of the first 113 observations of \(X\), numbering positions from one. Assign the score
+
+\begin{equation}f = \begin{cases}
+2 + V_{1} & \text{ at positions  }\ 15,\ 36,\ 78,\ 99 \\
+1 + V_{1} & \text{ at position  }57 \\
+\max\limits_{1 \leq i \leq 120}X_{i} & \text{ otherwise. }
+\end{cases}\label{eq-rule}\end{equation}
+
+The special tiers have probabilities \(\frac{4}{113}\) and \(\frac{1}{113}\). Selecting windows by the position of an extreme is the reversed-order analogue of the syncmer rule of \hyperref[du]{Dutta, Pellow and Shamir (2022)}. See also \hyperref[sp]{Spouge et al. (2024)} on count statistics. We use two priorities to construct a low-coverage example. The positions were chosen by exploration. No optimality of equal spacing is assumed.
+
+\subsection*{Exact evaluation by counting permutations}
+
+For \(t\) consecutive starts let \(C_{t}\) count both special tiers and \(B_{t}\) the lower special tier alone. Let \(P_{r}(z,w)\) sum \(z^{C}w^{B}\) over the permutations of \(r\) observations, counting all complete 113-blocks. For \(r < 113\) put \(P_{r} = r!\). For larger \(r\), let \(j\) be the one-based position of the global maximum. A special offset \(s\) contributes once when \(1 \leq j - s + 1 \leq r - 112\). Let \(e\) count these offsets among all five and \(b\) among the singleton \(57\), both functions of \((r,j)\). Splitting the permutation at its maximum gives
+\begin{equation}P_{r} = \sum_{j = 1}^{r}\binom{r - 1}{j - 1}z^{e}w^{b}P_{j - 1}P_{r - j}.\label{eq-poly}\end{equation}
+
+The binomial factor allocates ranks to the left. All windows straddling the maximum have their extreme there. All other windows lie on one side. Thus \(\frac{P_{t + 112}}{(t + 112)!}\) generates the joint law of \(\left( C_{t},B_{t} \right)\).
+
+Given \(\left( C_{m},B_{m} \right) = (c,b)\), the contribution of special future scores to failure is
+\begin{equation}\frac{4}{113}\min(1,\frac{13}{c - b + 1}) + \frac{1}{113}\min(1,\frac{\max(0,13 - c + b)}{b + 1}).\label{eq-mark}\end{equation}
+The two terms include the future tier probabilities. Conditional on all first coordinates, the labels at distinct starts remain IID. A test label has uniform rank within its tier. A lower-tier test must first allow for \(c - b\) higher opponents.
+
+The future tier depends only on relative ranks and is independent of the maximum of all 120 values. For an ordinary test, condition on this maximum. Let \(j\) count training maxima exceeding it. When \(j \leq 12\), the remaining starts form one interval of length \(m - j\) by Proposition 3. Conditional on the threshold and all locations exceeding it, the inputs used by this interval are independent uniforms truncated at the threshold. Their relative order is unchanged. The ordinary contribution is therefore
+\begin{equation}\frac{108}{113}\sum_{j = 0}^{12}\left( F_{j} - F_{j - 1} \right)\Pr(C_{m - j} \leq 12 - j),\quad F_{- 1} = 0.\label{eq-plain}\end{equation}
+
+\par\medskip\noindent\textbf{Proposition 4 (IID bracket).} \emph{
+  For \((n,h,k) = (360,120,229)\), the infimum \(C_{\text{iid}}\) over all IID laws and fixed scores satisfies
+  \begin{equation}0.70 + \frac{10^{- 1292}}{480} \leq C_{\text{iid }} < 0.715685640330.\label{eq-bracket}\end{equation}
+}\par\medskip
+The lower bound follows from Appendix A. Subtracting the expectation of \eqref{eq-mark} and the term in \eqref{eq-plain} from one gives \(0.7156856403294601\ldots\) by integer arithmetic and rational division. Appendix B specifies two checks. The correction certifies strict separation but is too small to matter numerically.
+
+\section*{6   Investment applications}
+
+\subsection*{Three scores from the same monthly returns}
+
+Let \(r_{i}\) denote the simple return in month \(i\) of a 120-month block. An investor contributes one unit at each month-end. We use the accumulation rules discussed by \hyperref[ed]{Edleson (1988)} and \hyperref[ki]{Kirkby, Mitra and Nguyen (2020)}. The first payment earns its first return in month two. Under dollar-cost averaging (DCA), invest every payment immediately. With \(W_{1} = 1\) and \(W_{i} = \left( 1 + r_{i} \right)W_{i - 1} + 1\), the loss score is \(120 - W_{120}\). It can be negative.
+
+Under value averaging (VA), target a risky position of \(i\) after payment \(i\). The existing holding earns \((i - 1)r_{i}\) above its previous target. After rebalancing, this amount is added to the cash balance. The least initial cash that permits every trade without borrowing is
+\begin{equation}L_{\text{VA}} = \max\limits_{1 \leq j \leq 120}\left( - \sum_{i = 2}^{j}(i - 1)r_{i} \right),\label{eq-va}\end{equation}
+with an empty sum equal to zero. Cash earns zero, sales stay in the account, and trading is frictionless. The last score is \(\max\limits_{1 \leq i \leq 120}\left( - r_{i} \right)\). It includes the first month. The other scores ignore its return but count its deposit. We keep the same calendar for all three. Coverage compares thresholds with their own future outcomes. It cannot rank these strategies by investment performance.
+
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{A refinement for the two cash-flow scores.} Under IID sampling the unused first return gives a slightly stronger guarantee. Keep every deposit in the definition of the score. Delete only \(X_1\) and \(X_{361}\) from the 480 returns. The remaining 359 historical returns and 119 test returns still form an IID sequence. Each original training window starting at \(i\) uses exactly the returns \(X_{i+1},\ldots,X_{i+119}\) after its initial deposit. Thus the same 241 scores are obtained by sliding a fixed 119-return function over the shortened history. The test uses \(X_{362},\ldots,X_{480}\) as before. Applying Theorem 1 with \(N=478\), \(h=119\) and \(d=12\) gives
+\[
+ C\geq 1-\frac{119+2(12)}{478}=\frac{335}{478}\approx 70.084\%.
+\]
+This lower bound need not be sharp for either strategy. The worst-month score uses the first return, and cyclic invariance alone does not justify deleting the two specified observations.
+\end{minipage}\par
+
+\subsection*{Independent trials}
+
+For each trial generate a 360-month history and an independent 120-month test. Log gross returns have standard deviation \(\sigma = \frac{0.16}{\sqrt{12}}\) and mean \(\log(1.006) - \frac{\sigma^{2}}{2}\). A second experiment draws individual months with replacement from the US series described below. A third draws independent blocks of twelve consecutive months with replacement, sampling uniformly from all feasible starts. History and test use separate draws. Block resampling preserves some within-year dependence and need not be invariant under a one-month rotation.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\smallskip{\small \textbf{Table 1.} Coverage in percent, 20,000 trials per row. Each score uses its own rank 229 and its own historical maximum.\par}
+
+\begin{dataTable}{lrrrrrr}
+Return model & DCA 95 & DCA max & VA 95 & VA max & Loss 95 & Loss max \\\midrule
+Lognormal & 84.72 & 90.76 & 81.52 & 83.45 & 73.68 & 74.90 \\
+US months & 84.15 & 90.15 & 82.74 & 84.48 & 76.73 & 78.01 \\
+US year blocks & 83.71 & 90.23 & 81.26 & 82.98 & 76.94 & 78.20 \\
+\end{dataTable}
+
+\par\smallskip{\small “Loss” denotes the worst month. “95” refers to the empirical percentile. Each row uses the same paths across columns. Single-cell standard errors are at most 0.312 percentage points. Historical draws can tie.\par}
+\end{minipage}\par\medskip
+The continuous worst-month simulation is within 0.03 percentage points of Proposition 3. Even the largest historical reserve misses about one in six future requirements under the lognormal model.
+
+\subsection*{Historical forecasts and the choice of dates}
+
+We reconstruct US market returns from 1,204 monthly observations in the \hyperref[french]{Kenneth R. French Data Library}, July 1926 through October 2026. Adding the Mkt-RF and RF columns and dividing by 100 gives the monthly simple return. All forecasts use a single vintage of these research portfolio data. They omit trading costs and cannot reproduce the information available before later data revisions.
+
+The first test starts in July 1956 and the last in November 2016. In each case the previous 360 months determine the threshold. The test occupies the next 120 months. Among the 725 starts the DCA score is covered 569 times (78.48\%), the VA reserve 518 times (71.45\%) and the worst month 537 times (74.07\%). Using the training maximum raises these counts to 599, 528 and 563.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{history.pdf}
+\par\smallskip{\small \textbf{Figure 3.} Monthly forecast origins, July 1956 to November 2016. The threshold is recalculated at each origin. A long run of misses may reflect one market episode shared by many test periods.\par}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\smallskip{\small \textbf{Table 2.} Counts covered at ranks 229 of 241, 343 of 361 and 457 of 481, respectively. The last three columns (†) use the same 485 test starts, July 1976 through November 2016.\par}
+
+\begin{dataTable}{lrrrrrrr}
+History & Tests & DCA & VA & Loss & DCA† & VA† & Loss† \\\midrule
+30 years & 725 & 569 & 518 & 537 & 420 & 389 & 363 \\
+40 years & 605 & 582 & 535 & 477 & 467 & 464 & 357 \\
+50 years & 485 & 462 & 464 & 466 & 462 & 464 & 466 \\
+\end{dataTable}
+
+\end{minipage}\par\medskip
+Comparing all available starts confounds the history length with the test period. On common dates, extending history from thirty to forty years raises reserve coverage from 389 to 464 cases, yet worst-month coverage falls from 363 to 357. Changing the rank can displace the observation that sets the limit.
+
+The 725 tests are highly dependent. Taking every 120th start gives only six or seven nonoverlapping test periods per offset, and their calibration histories still overlap. Across the 120 offsets, the DCA fraction ranges from 50.0\% to 85.7\%, and the reserve fraction from 66.7\% to 83.3\%. These are descriptive ranges. A binomial confidence interval based on 725 independent trials would be misleading.
+
+\section*{7   What calibration can change}
+
+The bound in Theorem 1 concerns a threshold that is itself an observed order statistic. To see what extra information buys, suppose a model can generate independent complete histories and future paths. In each path subtract the historical threshold from the realized future score. Use the 19,001st smallest of 20,000 such residuals as a fixed additive adjustment in a fresh test.
+
+If the 20,001 residuals are exchangeable, the chance that the new residual does not exceed the adjustment is at least \(\frac{19001}{20001}\). To see this, break all ties uniformly, apply uniformity of the new rank and then restore the ties. This guarantee averages over the calibration paths. It requires exchangeability at the level of complete simulations.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\smallskip{\small \textbf{Table 3.} Coverage in percent after calibration on a separate lognormal sample. Each simulated evaluation uses 20,000 new paths. The last row uses the 725 historical starts.\par}
+
+\begin{dataTable}{lrrr}
+Test source & DCA & VA & Worst month \\\midrule
+Lognormal & 94.93 & 95.29 & 94.80 \\
+US months & 92.35 & 96.38 & 83.61 \\
+US year blocks & 91.17 & 93.64 & 83.30 \\
+US history & 82.90 & 82.21 & 83.17 \\
+\end{dataTable}
+
+\par\smallskip{\small The adjustments are 27.402 contribution units for DCA, 16.018 for VA and 2.440 percentage points for the worst month. Conditional on the fitted adjustments, simulation error does not include the randomness of the calibration sample.\par}
+\end{minipage}\par\medskip
+The DCA adjustment exceeds two years of contributions. For VA it adds just over sixteen monthly payments to the estimated cash requirement. These are changes to the threshold. They do not measure realized losses. The exchangeability argument applies to the lognormal experiment under the stated model. The other rows measure sensitivity to changing the return law.
+
+\subsection*{Simulation uncertainty}
+
+The primary experiment uses a PCG64 generator with seed 212002. Each row of Table 1 uses 20,000 independent paths and Table 3 reevaluates those same paths after calibration. The adjustments use 20,000 separate paths. For paired comparisons we divide the sample standard deviation of the indicator differences by the square root of the path count.
+
+Under lognormal returns, using the historical maximum in place of the empirical 95th percentile increases DCA coverage by 6.045 percentage points (paired standard error 0.169 points). The corresponding gain for VA is 1.930 points (0.097). For a fixed calibration sample, the additive adjustment raises worst-month coverage by 21.120 points (0.289). Calibration uncertainty would require varying that sample as well.
+
+An independent implementation used cumulative prices and weighted prefix sums, with 10,000 additional paths per model from Philox, seed 67321. Across the 18 entries of Table 1, the largest absolute difference was 0.94 percentage points. Every difference was within 1.88 combined standard errors, using the sum of the two estimated variances. These checks share paths across columns and serve as numerical diagnostics.
+
+\subsection*{Exact checks for discrete returns}
+
+The worst-month score gives a way to check resampling without simulation. Measure losses in integer basis points. Conditional on a future maximum of \(x\) and a fixed adjustment \(\Delta\), a training maximum counts against strict failure whenever it is at least \(x - \Delta\). If \(G\) is the empirical distribution function of monthly losses, write \(u = \Pr(X < x - \Delta)\) for a fresh monthly loss \(X\). The strict inequality accounts for ties. Set \(\Delta = 0\) for both unadjusted rules. By the endpoint count in Proposition 3, under independent monthly resampling the failure probability is
+
+\begin{equation}\sum_{x}\left( {G(x)}^{120} - {G\left( x^{-} \right)}^{120} \right)u^{360 - d}\left( 1 + d(1 - u) \right),\label{eq-emp}\end{equation}
+
+where \(x\) ranges over the support and \(u\) depends on \(x\). Take \(d = 12\) for the historical percentile and \(d = 0\) for the historical maximum. Use the unrounded adjustment for the calibrated percentile. At 244.0154 basis points, it makes the integer cutoff \(x - 244\).
+
+For annual blocks let \(H\) be the distribution function of the maximum among the twelve months of a uniformly chosen historical block. The test mass becomes \({H(x)}^{10} - {H\left( x^{-} \right)}^{10}\). The 28 interior training blocks must have maxima below the cutoff. In the first and last training blocks let \(A\) and \(B\) be the greatest depths of a loss at or above the cutoff, measured from the left and right ends respectively, or zero if absent. Independence of the thirty draws gives conditional failure probability
+\begin{equation}{\Pr(\text{block maximum} < x - \Delta)}^{28}\sum_{a + b \leq d}\Pr(A = a)\Pr(B = b).\end{equation}
+We count both directions separately over the 1,193 possible historical blocks. The replication code uses integers throughout the count and divides only at the end.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\smallskip{\small \textbf{Table 4.} Worst-month coverage in percent under the empirical laws. Each pair gives exact enumeration (rounded) and the 20,000-path estimate. The adjustment is held fixed.\par}
+
+\begin{dataTable}{lrrrrrr}
+Resampling & 95 exact & 95 sim. & Max exact & Max sim. & Adj. exact & Adj. sim. \\\midrule
+Months & 77.266 & 76.730 & 78.612 & 78.010 & 84.024 & 83.610 \\
+Year blocks & 77.280 & 76.935 & 78.628 & 78.195 & 83.463 & 83.295 \\
+\end{dataTable}
+
+\end{minipage}\par\medskip
+The two unadjusted exact coverage rates at rank 229 differ by about 0.015 percentage points. The larger simulated difference is readily explained by Monte Carlo variation.
+
+\section*{8   Conclusion}
+
+The empirical 95th percentile of 241 overlapping scores has a sharp 70\% guarantee under cyclic invariance in the monthly example. For the worst month under continuous IID returns, coverage is 73.70\%. The examples with cash flows show why the score matters even when the return model is fixed.
+
+Theorem 2 excludes the cyclic minimum under IID sampling for the stated interior ranks. The example in Section 5 leaves an interval narrower than 1.569 percentage points. Closing it requires a stronger constraint on joint rankings or a more adverse construction. Optimizing positions alone cannot identify the unrestricted infimum.
+
+\section*{Appendix A   An explicit gap for the monthly case}
+
+We give a second proof for \(N = 480\), \(h = 120\), \(d = 12\). For a common score law \(S\), replace a realized score \(s\) by \(U = \Pr(S > s) + V\Pr(S = s)\), using an independent uniform label \(V\) at the block start. This randomized tail probability is uniform on \(\lbrack 0,1\rbrack\), with smaller values worse. Disjoint blocks remain independent and their scores after transformation are almost surely distinct. Thus no strict failure is lost, almost surely. Overlapping blocks can tie. Every input carries its label through all replacements, insertions and copies below.
+
+\subsection*{A.1   An intermediate number of hits}
+
+On a circle of 240 IID observations call a start a hit if \(U \leq \frac{1}{10}\). Write \(H\) for the hit count and \(J\) for the number of opposite pairs with two hits. Opposite blocks are independent, so \(EH = 24\), \(EJ = 1.2\) and \(J \geq \max(0,H - 120)\). Put
+\begin{equation}\beta = \Pr(H \notin \left\{ 12,132 \right\}),\quad M = \Pr(13 \leq H \leq 131).\end{equation}
+The variable \(J - \frac{H - 12}{10}\) has mean zero. It is at least \(- 10.8\) on the middle event, at least zero at 12 and 132, and at least \(0.1\) elsewhere. Thus \(0 \geq 0.1(\beta - M) - 10.8M\), so \(\beta \leq 109M\).
+
+Suppose \(\beta < 10^{- 6}\). For any circle length \(l \geq 240\), replacing one observation independently changes the hit count by a nonmultiple of 120 with probability at most \(2\beta\). Indeed, the change uses only the replaced input, its replacement and the 119 neighbors on each side. Its law is the same as on the 240-circle. Replace all inputs successively. Independent copies of the count modulo 120 then differ with probability at most \(2l\beta\). Their coincidence probability is a sum of squared masses, bounded by the largest mass. Thus a most probable residue \(c_{l}\) has mass at least \(1 - 2l\beta\).
+
+Inserting one independent input at a fixed seam changes only windows using the insertion or crossing the old seam. The change depends only on that input and the 119 inputs on each side, so its law is independent of \(l\). For \(240 \leq l < 480\), the change modulo 120 equals \(c_{l + 1} - c_{l}\) with probability at least \(1 - 2(2l + 1)\beta > \frac{1}{2}\). All these differences coincide. As there are 240 steps, \(c_{480} = c_{240} = 12\).
+
+Now cut two independent 240-circles and exchange the connections to form one 480-circle. The change in total hits is symmetric about zero. It depends only on four independent end segments of length 119, and exchanging the two right segments negates it. The two original counts each have residue 12 except with probability at most \(\beta\). The new count has that residue except with probability at most \(960\beta\). Thus the change in residue equals \(12 - 12 - 12 = - 12\) with probability at least \(1 - (960 + 2)\beta > \frac{1}{2}\). The opposite residue is distinct. This contradiction gives \(M \geq \frac{10^{- 6}}{109} > 9 \cdot 10^{- 9}\).
+
+\subsection*{A.2   Copying two arcs}
+
+Let \(A,B,C,D\) be independent words of 120 inputs. Write \(AB\) for the 120 starts beginning in \(A\) and continuing into \(B\) as needed. For a relation \(E(A,B)\) of probability \(\rho\), the probability of
+\begin{equation}E(A,B),\quad E(C,B),\quad E(C,D),\quad E(A,D)\end{equation}
+jointly is at least \(\rho^{4}\). Write \(p(A,C)\) for the conditional probability that a fresh second word pairs with both \(A\) and \(C\). The probability of the four events is \(E\left\lbrack {p(A,C)}^{2} \right\rbrack \geq \left( Ep(A,C) \right)^{2}\). In turn \(Ep(A,C)\) is the mean square of the probability of a match given the second word, at least \(\rho^{2}\). In the large circle the arcs are \(AB,BC,CD,DA\). The second and fourth use the reverse halves of \((C,B)\) and \((A,D)\) respectively.
+
+On the 240-circle let \(q,v\) be the 13th and 72nd smallest \(U\) values. Put \(\ell = 10^{- 40}\) and \(w = 10^{- 240}\). We seek a uniform lower bound on the probability of at most 143 failures on the 480-circle.
+
+\textbf{Separated ranks.} If the middle event of A.1 with \(v - q > w\) has probability at least \(10^{- 9}\), round \(q\) up to the grid of step \(w\). At this threshold there are 13 to 71 hits. There are fewer than \(10^{314}\) choices of threshold and binary pattern. One relation has probability at least \(10^{- 323}\). Copying gives a repeated pattern with probability at least \(10^{- 1292}\). Every 241 consecutive positions contain at least 13 hits. All failures must therefore be hits, at most 142 in total.
+
+\textbf{Nearby ranks.} Otherwise the middle event with \(v - q \leq w\) has probability at least \(8 \cdot 10^{- 9}\). Except on a set of probability less than \(10^{- 11}\), the starts in \(\lbrack q,q + \ell\rbrack\) fit in 120 consecutive positions. Here and below membership in a numerical interval refers to the value of \(U\).
+
+To verify the exception bound, if the starts do not fit, some two or three of their input blocks have empty common intersection. Indeed, a circular gap of at least 121 would give a fit. A gap of 120 gives an opposite pair. Otherwise start at one selected point and take the first selected point at or beyond half a turn and its predecessor. The three circular gaps are at most 120. For three such blocks each input belongs to at most two. On a fixed band of width \(2\ell\), apply \hyperref[finner]{Finner’s inequality (1992)} with all exponents 2 to the three hit indicators. Their product has expectation at most the product of their \(L^{2}\) norms, at most \((2\ell)^{\frac{3}{2}}\). Equivalently apply Cauchy-Schwarz one independent input at a time to the at most two factors using it. The opposite pair satisfies the same bound by independence. Covering all possible bands before selecting the random \(q\) by a grid of step \(\ell\) gives
+\begin{equation}\left( 240^{3} + 240^{2} \right)\left( \frac{1}{\ell} + 1 \right)(2\ell)^{\frac{3}{2}} < 10^{- 11}.\end{equation}
+
+\subsection*{A.3   Counting failures in the nearby case}
+
+Discard also \(q \geq 0.1 - \ell\) on the middle event, at cost at most \(240\ell\) by uniformity. By rotation we can require all starts with values in the entire band \(\lbrack q,q + \ell\rbrack\) to lie in the forward arc \(AB\), since the union over the 240 rotations covers the fitting event. The remaining probability is at least \(10^{- 11}\).
+
+Round \(q\) up to a grid of step \(\frac{\ell}{2}\) and add one step to obtain \(u\). Then \(q + w \leq u \leq q + \ell \leq 0.1\). Record \(a,b\), the counts at or below \(u\) in \(AB,BA\) respectively. We have \(a + b \leq 131\). All \(b\) values in the reverse arc lie strictly below \(q\), so \(b \leq 12\) and at most \(12 - b\) forward values are strictly below \(q\). At least 60 values in the forward arc lie in \(\lbrack q,q + w\rbrack\). Record the position \(t\) of the 13th such value in spatial order. Both the prefix through \(t\) and the remaining suffix contain at least 13 hits at threshold \(u\).
+
+There are at most \(\left( \frac{2}{\ell} + 1 \right) \cdot 121 \cdot 13 \cdot 120 < 10^{46}\) choices for \((u,a,b,t)\). A fixed choice defines a relation of probability at least \(10^{- 57}\). Copy it as in A.2, at probability at least \(10^{- 228}\). To see why this is enough, consider the first 240 positions of any run of 241. If the run begins in a reverse arc, the first 240 contain a full forward arc. If it begins at local position \(j\) of a forward arc, they contain its suffix from \(j\) onward and the prefix of the next forward arc through \(j - 1\). When \(j \leq t\), the suffix includes everything after \(t\). When \(j > t\), the prefix includes everything up to \(t\). In either case at least 13 competitors are hits. Hence a failure must itself be a hit.
+
+The two forward arcs depend on disjoint input pairs. Unconditionally, the probability that any two of their values across arcs differ by at most \(w\) is at most \(120^{2} \cdot 2w < 10^{- 235}\). Subtract this unconditional probability from the copying bound. No independence given copying is needed. Both values of \(q\) belong to their forward arcs. The two values of \(q\) differ by more than \(w\). The arc with smaller \(q\) has at least 60 values strictly below the other \(q\). Every block in one forward arc is disjoint from every block in the other. Thus the larger-\(q\) arc can contribute at most \(12 - b\) failures. In total there are at most
+\begin{equation}a + (12 - b) + 2b \leq 143\end{equation}
+failures with probability at least \(10^{- 229}\) in this case. Taking the weaker of the two cases and applying Theorem 1 to every other realization gives an expected failure count at most \(144 - 10^{- 1292}\). Division by 480 proves the lower bound of Proposition 4.   \(\square\)
+
+\section*{Appendix B   Numerical certificate}
+
+\subsection*{B.1   Exact permutation counts}
+
+For each length through 353, store the coefficients in \eqref{eq-poly} as integers indexed by the two counts. At each length their sum must be the factorial of that length. For each of the 13 terms in \eqref{eq-plain}, sum over both tiers subject to the total-count cutoff. Use the full bivariate table at length 353 for \eqref{eq-mark}. With exact fractions the resulting coverage \(c\) satisfies
+\begin{equation}715685640329 < 10^{12}c < 715685640330.\end{equation}
+
+The file \texttt{tag.py} uses zero-based indices. The lower special tier is index 56. For an independent check, take \(n = 6\), \(h = 3\), \(d = 1\), with upper and lower tiers at the first and second positions of the three-period maximum. Integrating label ranks and enumerating all \(9!\) orders gives coverage \(\frac{6541}{10800}\), identical to the recursion.
+
+\subsection*{B.2   Independent calculation}
+
+The file \texttt{rational.py} computes coverage directly. It stores the distribution of the upper and lower special counts \((a,b)\) for \(t\) starts, beginning with unit mass at \((0,0)\) for \(t = 0\). Given that the global maximum occurs at position \(j\) among \(t + 112\) inputs, the numbers of complete windows to its left and right are
+\begin{equation}\max(0,j - 113)\quad\text{ and }\quad\max(0,t - j).\end{equation}
+The two relative orders are conditionally independent. Convolve their count laws and add the promotions caused by windows containing \(j\). Average over the uniform location \(j\), combining mirror locations because each tier is symmetric under reflection. The two expected counts must be \(\frac{4t}{113}\) and \(\frac{t}{113}\).
+
+For a future upper-tier score the probability of coverage given \((a,b)\) is \(\frac{\max(0,a - 12)}{a + 1}\). For the lower special tier count the integers \(x\) from 0 through \(b\) with \(a + x > 12\), then divide by \(b + 1\). For an ordinary test with \(j \leq 12\) exceedance windows, use the probability that the total number of promotions in \(241 - j\) starts exceeds \(12 - j\). All outcomes with more than 12 exceedance windows cover an ordinary test.
+
+\subsection*{B.3   Independent weights for the ordinary tier}
+
+Fix a set of \(p\) training observations exceeding the future maximum. The probability that exactly this set exceeds it is \(\frac{h}{N\binom{N - 1}{p}}\), by assigning the top \(p\) observations to those positions and the next to the test block. For \(1 \leq j < h\) affected windows, an exceedance set confined to one end can be chosen in \(2\binom{j - 1}{p - 1}\) ways for \(1 \leq p \leq j\). For two occupied ends and \(2 \leq p \leq j\), there are \((j - 1)\binom{j - 2}{p - 2}\) choices. The two depths sum to \(j\) and both deepest positions are required. For \(j = 0\) use only the empty set. These counts recover the weights in \eqref{eq-plain}. Combining the three tier probabilities gives the same exact fraction as the integer recurrence.
+
+\section*{References}
+
+\par\noindent\hangindent=1.4em Ackerman, E., O. Ben-Zwi and G. Wolfovitz (2010). \href{https://doi.org/10.1016/j.tcs.2010.08.021}{Combinatorial model and bounds for target set selection}. \emph{Theoretical Computer Science} 411, 4017-4022.\par\phantomsection\label{ack}
+\par\noindent\hangindent=1.4em Aichele, M., I. Cialenco, D. Jelito and M. Pitera (2026). \href{https://arxiv.org/abs/2610.41624}{Expected shortfall estimation and capital coverage under overlapping scenarios}. arXiv:2610.41624.\par\phantomsection\label{aich}
+\par\noindent\hangindent=1.4em Alon, N., and O. N. Feldheim (2014). \href{https://doi.org/10.1214/ECP.v19-3341}{A note on general sliding window processes}. \emph{Electronic Communications in Probability} 19, article 66.\par\phantomsection\label{alon}
+\par\noindent\hangindent=1.4em Chernozhukov, V., K. Wüthrich and Y. Zhu (2018). \href{https://proceedings.mlr.press/v75/chernozhukov18a.html}{Exact and robust conformal inference methods for predictive machine learning with dependent data}. \emph{Proceedings of Machine Learning Research} 75, 732-749.\par\phantomsection\label{cwz}
+\par\noindent\hangindent=1.4em Chudý, M., S. Karmakar and W. B. Wu (2020). \href{https://doi.org/10.1007/s00181-019-01689-2}{Long-term prediction intervals of economic time series}. \emph{Empirical Economics} 58, 191-222.\par\phantomsection\label{ch}
+\par\noindent\hangindent=1.4em Dutta, A., D. Pellow and R. Shamir (2022). \href{https://doi.org/10.1371/journal.pcbi.1010638}{Parameterized syncmer schemes improve long-read mapping}. \emph{PLOS Computational Biology} 18(10), e1010638.\par\phantomsection\label{du}
+\par\noindent\hangindent=1.4em Eastaugh, B. (2025). \href{https://doi.org/10.1017/S1755020324000054}{Arrow’s theorem, ultrafilters, and reverse mathematics}. \emph{Review of Symbolic Logic} 18, 439-462.\par\phantomsection\label{arrow}
+\par\noindent\hangindent=1.4em Edleson, M. E. (1988). Value averaging: A new approach to accumulation. \emph{AAII Journal} 10(7), August.\par\phantomsection\label{ed}
+\par\noindent\hangindent=1.4em Finner, H. (1992). \href{https://doi.org/10.1214/aop/1176989534}{A generalization of Hölder’s inequality and some probability inequalities}. \emph{Annals of Probability} 20, 1893-1901.\par\phantomsection\label{finner}
+\par\noindent\hangindent=1.4em Frankland, R., A. D. Smith, J. Sharpe, R. Bhatia, S. Jarvis, P. Jakhria and G. Mehta (2019). \href{https://doi.org/10.1017/S1357321719000151}{Calibration of VaR models with overlapping data}. \emph{British Actuarial Journal} 24, e23.\par\phantomsection\label{fr}
+\par\noindent\hangindent=1.4em Harris, K. D. (2020). \href{https://arxiv.org/abs/2012.06862}{A shift test for independence in generic time series}. arXiv:2012.06862.\par\phantomsection\label{har}
+\par\noindent\hangindent=1.4em He, S., and Y. Yang (2026). \href{https://arxiv.org/abs/2611.12004}{Conformal prediction for multi-step forecasting: Conditional coverage and sharp score calibration rates}. arXiv:2611.12004.\par\phantomsection\label{hy}
+\par\noindent\hangindent=1.4em Jiang, H., R. F. Barber, A. Pananjady and Y. Xie (2026). \href{https://arxiv.org/abs/2605.30292}{Leave a window out: Modifying the jackknife for predictive inference in time series}. arXiv:2605.30292.\par\phantomsection\label{lwo}
+
+\par\noindent\hangindent=1.4em Katona, G. O. H. (1972). \href{https://doi.org/10.1016/0095-8956(72)90054-8}{A simple proof of the Erdős-Chao Ko-Rado theorem}. \emph{Journal of Combinatorial Theory, Series B} 13, 183-184.\par\phantomsection\label{kat}
+\par\noindent\hangindent=1.4em Kirkby, J. L., S. Mitra and D. Nguyen (2020). \href{https://doi.org/10.1016/j.ejor.2020.04.055}{An analysis of dollar cost averaging and market timing investment strategies}. \emph{European Journal of Operational Research} 286, 1168-1186.\par\phantomsection\label{ki}
+\par\noindent\hangindent=1.4em Lee, Y., E. Tchetgen Tchetgen and E. Dobriban (2024). \href{https://arxiv.org/abs/2409.13990}{Batch predictive inference}. arXiv:2409.13990.\par\phantomsection\label{batch}
+\par\noindent\hangindent=1.4em Reiher, C., V. Rödl, M. Sales, K. Sames and M. Schacht (2022). \href{https://doi.org/10.1112/jlms.12648}{On quantitative aspects of a canonisation theorem for edge-orderings}. \emph{Journal of the London Mathematical Society} 106, 2773-2803.\par\phantomsection\label{can}
+\par\noindent\hangindent=1.4em Spouge, J. L., P. Das, Y. Chen and M. Frith (2024). \href{https://doi.org/10.1089/cmb.2024.0508}{The statistics of parametrized syncmers in a simple mutation process without spurious matches}. \emph{Journal of Computational Biology} 31, 1195-1210.\par\phantomsection\label{sp}
+\par\noindent\hangindent=1.4em Yuan, A. E., and W. Shou (2024). \href{https://doi.org/10.1371/journal.pbio.3002758}{A rigorous and versatile statistical test for correlations between stationary time series}. \emph{PLOS Biology} 22, e3002758.\par\phantomsection\label{ys}
+\par\noindent\hangindent=1.4em Zhou, Z., Z. Xu and W. B. Wu (2010). \href{https://doi.org/10.1109/TIT.2009.2039158}{Long-term prediction intervals of time series}. \emph{IEEE Transactions on Information Theory} 56, 1436-1446.\par\phantomsection\label{zhou}
+
+\subsection*{Data, code and disclosures}
+\par\noindent\hangindent=1.4em French, K. R. \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data\_Library/f-f\_factors.html}{Data Library, Fama/French three factors, US monthly series}. October 2026 vintage. The replication materials identify the input by checksum and include the monthly forecast origins, simulation settings, arithmetic checks and figure code.\par\phantomsection\label{french}
+\par\noindent\hangindent=1.4em \textbf{Research status.} Revised working paper, December 2026. The numerical examples were selected through exploratory searches. The IID construction certifies an attainable value. Its optimality remains open.\par
+
+  \par\noindent\hangindent=1.4em \textbf{Related work.} Wang, Y. (2026). \emph{Performance Reversals in Value Averaging: A Sharp Bound on Ranking Changes and the Role of Cash Reserves}. Working paper. The studies share cash-flow conventions and some monthly data. The earlier paper varies initial reserves on a fixed path. Here the target is future coverage.\par
+\par\noindent\hangindent=1.4em \textbf{Use of artificial intelligence.} OpenAI Codex assisted with the literature search, mathematical arguments, construction of examples, programming, numerical checks, drafting and typesetting. The author is responsible for the manuscript.\par
+\end{document}

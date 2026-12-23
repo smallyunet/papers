@@ -1,0 +1,30 @@
+# Yu Wang · Working papers
+
+[中文目录](https://smallyunet.github.io/papers/) · [English catalog](https://smallyunet.github.io/papers/en.html) · [BibTeX](docs/cite) · [PDF checksums](docs/SHA256SUMS)
+
+These working papers are ordered by the date of the first draft. Each PDF points to the latest public revision. Dates refer to manuscripts and do not indicate journal publication or peer review.
+
+| First draft | Revised | Paper | Materials |
+|---|---|---|---|
+| 2026-12-23 | 2026-12-23 | [Catching Up After Missed Contributions](https://smallyunet.github.io/papers/pdf/missed-contributions.pdf) | [Source, checks and worksheet](papers/missed-contributions) |
+| 2026-12-22 | 2026-12-23 | [How Quickly Does Funding Information Decay?](https://smallyunet.github.io/papers/pdf/information-decay.pdf) | [Source and public replication](papers/information-decay) |
+| 2026-12-21 | 2026-12-23 | [Sharp Coverage Bounds for Overlapping Backtests](https://smallyunet.github.io/papers/pdf/overlapping-backtests.pdf) | [Source and replication](papers/overlapping-backtests) |
+| 2026-12-20 | 2026-12-23 | [Performance Reversals in Value Averaging](https://smallyunet.github.io/papers/pdf/value-averaging.pdf) | [Source and replication](papers/value-averaging) |
+
+## Replication
+
+Each paper has a self-contained LaTeX source directory. The figures are included, so no market data are needed to compile the PDFs. To reproduce calculations, work in a fresh copy of the relevant paper, starting in its `replication/` directory. Scripts write derived files and may overwrite earlier results. Use Python 3.10 with assertions enabled. Install the local `requirements.txt` where supplied.
+
+For the three investment papers, each row of `monthly.json` gives the local filename, source URL and SHA-256 digest of a Kenneth French Data Library archive. Value averaging also uses Bitstamp responses listed in `crypto-source.json`. Place the unmodified inputs under the specified filenames in `replication/data/`. The original URLs may now return a different vintage. A checksum mismatch means the input has changed and the exact historical calculations cannot be verified with that file.
+
+- **Missed contributions** — Use a C++17 compiler with 128-bit integer support. Run `sh theory.sh` without market data. With the four ZIP files, run `sh empirical.sh data`, then `python3 recovery.py manual/runs.csv`. Compare the two resulting breakdowns with [expected](papers/missed-contributions/replication/expected). The [Chinese worksheet](papers/missed-contributions/worksheet.html) can be opened locally.
+- **Funding spreads** — Follow the [public data instructions](papers/information-decay/replication/README.md) to obtain Tony Lau’s archive. Run `sh public.sh` and then `python3 ../supplement/recompute.py .`. Compare the public rows to [the horizon estimates](papers/information-decay/supplement/estimates.csv). The separate ten-venue snapshot is excluded. The public scripts alone cannot reproduce that panel.
+- **Overlapping backtests** — Run `sh reproduce.sh` with the US monthly ZIP. The last step checks numerical entries against the LaTeX manuscript.
+- **Value averaging** — Run `sh reproduce.sh` with both sets of inputs. The package includes the example paths and certificates used in the computational checks.
+
+## Updating the collection
+
+1. Put the manuscript and figures in `papers/<slug>/`. Use a stable folder name, a `main.tex` file and a plain-text `pdftitle={...}` entry. Keep the same slug across revisions to preserve links.
+2. Edit [catalog.json](catalog.json) and the table above. Preserve the initial date when revising a paper. Set the new revision date and check the page count.
+3. Run `python3 build.py` with Tectonic and Poppler’s `pdftoppm` installed. Use `--offline` with a populated TeX cache or `--site-only` to reuse existing PDFs and previews.
+4. Check the generated pages, citations and PDFs. Review the staged files for personal information and third-party data. Commit sources and generated files together. GitHub Pages serves `docs/` from `main`. The Git history tracks public revisions from this collection’s first release onward.

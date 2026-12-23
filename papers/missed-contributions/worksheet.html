@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>中断定投 ｜ 十二个月补缴卡</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:#192e34;font:16px/1.62 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:960px;margin:auto;padding:26px 18px}small{font-weight:650;color:#156856;letter-spacing:2px}h1{font-size:clamp(24px,4vw,34px);margin:4px 0 0}h2{font-size:19px;margin:0 0 8px}p{margin:5px 0 14px}
+header p,footer,.hint{color:#51666b;font-size:14px}
+section{background:white;padding:20px;border-radius:13px;border:1px solid #dce2db;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{display:block;font-size:14px}select,input{display:block;background:#f8f9f6;color:inherit;font:inherit;font-size:16px;padding:9px;border:1px solid #bccbc2;border-radius:6px;width:100%;margin:5px 0}
+#result{margin:12px 0 0;background:#145447;color:#fff;padding:15px 20px;border-radius:10px}strong{display:block;font-size:29px}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;text-align:left;border-bottom:1px solid #e4e9e7}th{color:#51666b;font-size:13px}.active{background:#d9f3df}button{background:#fff;border:1px solid #c9d4cf;border-radius:6px;padding:7px 12px;cursor:pointer;font:inherit;font-size:14px}
+@media(max-width:620px){.grid{grid-template-columns:1fr;gap:4px}td{font-size:14px}section{padding:12px}}
+@media print{body{background:white;font-size:12px}main{padding:0}section{margin:6px 0;padding:10px}input,select{font-size:12px;padding:3px}button{display:none}#result{color:black;background:white;padding:4px}th,td{padding:2px 6px}strong{font-size:16px}.grid{grid-template-columns:1fr 1fr}}
+</style><main><header><small>定投中断研究　/　月度计算卡</small><h1>这个月额外补多少？</h1><p>每月补缴上限 1,875 元，恢复当月计为第 1 月。先完成正常定投，再单独计算漏投部分。下方预填的是第 3 月演示，可替换为自己的账本数据。</p></header>
+<section>
+<div class="grid"><label>规则与起始补缴预算<select id="mode"><option value="25">四段式 · 25 元档 · 18,350 元</option><option value="125">四段式 · 125 元档 · 18,375 元</option><option value="card">逐月系数表 · 25 元档 · 18,330 元</option></select></label>
+<label>当前补缴月（1 至 12）<input type="number" id="t" min="1" max="12" value="3"></label>
+<label>剩余补缴预算 C（元）<input type="number" id="c" min="0" value="14600" step="any"></label>
+<label>未补份额 × 当前价格 G（元）<input type="number" min="0" id="g" value="15600" step="any"></label></div>
+<button id="reset">载入所选规则的第 3 月示例</button>
+<div id="result" aria-live="polite"></div></section>
+<section><h2>手算步骤</h2>
+<p>① 含本月还剩 n 个月。算出 S = 1,875 × n − C，以及 d = G − C。负的 d 照常保留。</p>
+<p>② 前两个月尽量补满。第 3 至 11 月按表计算建议少缴额 Y。第 12 月用剩余现金尽量补齐。每月最多缴 1,875 元，也不能超过余额和 G。</p>
+<table><thead><tr><th>月份</th><th>建议少缴额 Y（元）</th></tr></thead><tbody id="schedule"></tbody></table>
+<p id="step"></p><p>④ 月末记下剩余现金和未补份额。下一月用新价格重算 G。追平即停。</p></section>
+<footer>此页离线计算，不保存或发送输入。保证只适用于恢复时缺口和原预算均为 18,000 元、随后 11 次价格变化在 ±10% 内、原预算事后可追平的路径。需按所选方案从第 1 月执行。切换规则时请重新核对账本。未考虑税费、滑点和成交延迟。模型按连续金额，显示到分。</footer>
+</main><script>
+const el=k=>document.getElementById(k);
+const card=[[0,.48,25],[.1,.375,-175],[.15,.395,-125],[.15,.425,-25],[.175,.70,-25],[.225,1,-50],[.375,2,-250],[.35,5.5,-65],[.325,3.25,150]];
+const easy=[[3,4,'0.45 × d'],[5,7,'S ÷ 10 + d ÷ 2'],[8,8,'S ÷ 5 + d'],[9,11,'S ÷ 3 + 3 × d']];
+const fmt=x=>x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function solve(mode,t,c,g){
+ const n=13-t,s=n*1875-c,d=g-c,lot=mode==='125'?125:25;
+ let y=0,r=s;
+ if(t===12){y=s;r=0}
+ else if(t>=3){
+  if(mode==='card'){const [u,k,b]=card[t-3];y=u*s+k*d+b}
+  else y=t<=4?.45*d:t<=7?s/10+d/2:t===8?s/5+d:s/3+3*d;
+  const low=Math.max(0,s-1875),high=Math.min(s,(n-1)*1875);
+  let best=Infinity;
+  for(let a=lot*Math.ceil(low/lot);a<=high;a+=lot){let dist=Math.abs(s-y-a);if(dist<=best+1e-9){r=a;best=dist}}
+  if(s<=high&&Math.abs(y)<=best+1e-9)r=s;
+ }
+ const paid=Math.max(0,Math.min(1875,g,c,1875-s+r));
+ return {s,d,y,r,paid};
+}
+function draw(){
+ const mode=el('mode').value,t=+el('t').value,c=+el('c').value,g=+el('g').value,n=13-t;
+ const rows=mode==='card'?card.map(([u,k,b],i)=>[i+3,i+3,(u?u+' × S + ':'')+k+' × d '+(b<0?'− ':'+ ')+Math.abs(b)]):easy;
+ el('schedule').innerHTML=rows.map(([i,j,v])=>'<tr class="'+(t>=i&&t<=j?'active':'')+'"><td>'+(i===j?i:i+' 至 '+j)+'</td><td>'+v+'</td></tr>').join('');
+ el('step').textContent='③ 取 R 为最接近 S − Y 的可选值。可选值在 max(0, S − 1,875) 和 min(S, 1,875 × (n − 1)) 之间，包括所有'+(mode==='125'?125:25)+' 元的整数倍，以及在此区间内的 S 本身。一样近就选较大的 R。本月先算 1,875 − S + R，再按第②步封顶。';
+ if(!Number.isInteger(t)||t<1||t>12||!el('c').value||!el('g').value||c<0||g<0||c>Math.min(1875*n,18000+(mode==='card'?330:mode==='125'?375:350))){el('result').textContent='请检查月份、余额和缺口。余额不能超过起始预算或剩余月限之和。';return}
+ let {s,d,y,r,paid}=solve(mode,t,c,g);
+ el('result').innerHTML='本月额外补缴<strong>'+fmt(paid)+' 元</strong>付款后余额 '+fmt(c-paid)+' 元 · 尚缺持仓现值 '+fmt(g-paid)+' 元<br>S = '+fmt(s)+'　d = '+fmt(d)+(t>=3&&t<=11?'　Y = '+fmt(y)+'　R = '+fmt(r):'');
+}
+for(const id of ['mode','t','c','g'])el(id).oninput=draw;
+el('reset').onclick=()=>{el('t').value=3;el('c').value=14250+(el('mode').value==='card'?330:+el('mode').value===125?375:350);el('g').value=15600;draw()};
+draw();
+</script></html>

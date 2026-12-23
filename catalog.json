@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "missed-contributions",
+    "date": "2026-12-23",
+    "revision": "2026-12-23",
+    "topic": "dca",
+    "pages": 16,
+    "zh": "定投中断后，补齐漏买的份额要多留多少钱？",
+    "summary_zh": "在总预算 18,000、每月最多补缴 1,875、每月价格涨跌不超过 10% 的算例中，按表补缴并额外预留 329.60，足以覆盖原预算下事后可行的全部路径。",
+    "summary_en": "In a twelve-month example with a budget of 18,000, a monthly cap of 1,875 and price changes limited to 10%, a monthly schedule with 329.60 extra covers every path feasible in hindsight under the original budget."
+  },
+  {
+    "slug": "information-decay",
+    "date": "2026-12-22",
+    "revision": "2026-12-23",
+    "topic": "funding",
+    "pages": 12,
+    "zh": "跨交易所的资金费率信息衰减有多快？",
+    "summary_zh": "在两组永续合约数据中，把同一资产在两家交易所之间的费率差历史加入基准模型后，次日平均绝对误差分别降低约 13% 和 15%。到第二天，改善幅度已接近减半。",
+    "summary_en": "Adding a pair’s recent history to a peer-based forecast reduces next-day absolute error by about 13% and 15% across two panels. By day two, the gains have roughly halved."
+  },
+  {
+    "slug": "overlapping-backtests",
+    "date": "2026-12-21",
+    "revision": "2026-12-23",
+    "topic": "dca",
+    "pages": 19,
+    "zh": "重叠回测中的历史分位数能覆盖多少未来风险？",
+    "summary_zh": "用 30 年月度数据做 241 次十年期回测。在循环不变假设下，历史第 95 百分位对下一个十年的最坏边际覆盖率仅为 70%。",
+    "summary_en": "Thirty years of monthly data yield 241 overlapping ten-year backtests. Under cyclic invariance, the worst-case marginal coverage of the historical 95th percentile for the next decade is 70%."
+  },
+  {
+    "slug": "value-averaging",
+    "date": "2026-12-20",
+    "revision": "2026-12-23",
+    "topic": "dca",
+    "pages": 25,
+    "zh": "现金储备如何改变价值平均与定额定投的排名？",
+    "summary_zh": "在等额缴款、线性目标、禁止借款且定额定投也保留现金的条件下，固定价格路径并逐步增加初始现金，两种策略在 T 期后的终值排名最多反转 max(0, T − 2) 次。",
+    "summary_en": "With equal deposits, a linear target, no borrowing and cash reserves for both strategies, varying the initial reserve on a fixed path can reverse the terminal wealth ranking at most max(0, T − 2) times over T returns."
+  }
+]

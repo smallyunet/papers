@@ -1,0 +1,8 @@
+card True lot 25 extra 0 offline surplus 356.37630532353353 end gap 1/100000
+card True lot 25 extra 2635/8 offline surplus 8.640505908484696e-05 end gap 1/100000
+card False lot 25 extra 0 offline surplus 386.6969679730608 end gap 1/100000
+card False lot 25 extra 1740049/5000 offline surplus 0.00012089420511472933 end gap 1/100000
+card False lot 125 extra 0 offline surplus 375.4461306955939 end gap 1/100000
+card False lot 125 extra 3616123/10000 offline surplus 0.00010561619360598892 end gap 1/100000
+extra path 25 at 330, final market-value deficit 10
+extra path 125 at 330, final market-value deficit 20

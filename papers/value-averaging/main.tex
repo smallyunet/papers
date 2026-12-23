@@ -1,0 +1,675 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdfauthor={Yu Wang},pdftitle={Performance Reversals in Value Averaging: A Sharp Bound on Ranking Changes and the Role of Cash Reserves}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\linespread{1.08}
+\newsavebox{\dataBox}
+\newenvironment{dataTable}[1]{\par\centering\small\renewcommand{\arraystretch}{1.18}\begin{lrbox}{\dataBox}\begin{tabular}{@{}#1@{}}\toprule}{\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\dataBox>\linewidth\resizebox{\linewidth}{!}{\usebox{\dataBox}}\else\usebox{\dataBox}\fi\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Performance Reversals in Value Averaging:\par\medskip\Large A Sharp Bound on Ranking Changes and the Role of Cash Reserves\par}
+\bigskip
+{\large Yu Wang}\\
+\textit{Independent Researcher}\\
+\small\href{https://smallyunet.github.io/papers/}{\texttt{smallyunet.github.io/papers}}\\23 December 2026\quad $\cdot$ \quad Revised working paper
+\end{center}
+\begin{abstract}
+How often can value averaging and dollar-cost averaging change rank on a fixed price path as the initial reserve grows? With equal deposits, a linear target, no borrowing and a cash reserve for dollar-cost averaging, the sharp bound is \(\max(0,T-2)\) strict reversals for \(T\) returns. The bound can be attained with arbitrarily small returns, although the wealth differences can then be tiny. We therefore require a lead of at least ten basis points of scheduled deposits on each side. With 59 returns bounded in absolute value by 10\% and reserves up to six deposits, we construct nine reversals and prove a computer-assisted upper bound of eleven. If we choose a positive target schedule jointly with the path and hold it fixed across reserves, the maximum is exactly twelve. With the linear target and the same lead and reserve limits, two of 1,468 overlapping five-year equity windows reverse twice. Neither belongs to the 236 windows satisfying the return cap. In 143 windows the winners at zero and six deposits differ. The direction of these switches depends on target growth.
+
+  \emph{Keywords}   Value averaging, dollar-cost averaging, cash reserves, liquidity constraints, terminal wealth \\
+  \emph{JEL classification}   G11, G51
+\end{abstract}
+
+\section*{1  Introduction\phantomsection\label{sec-1}}
+
+Consider a saver who deposits USD 1,000 each month and wants the market value of a stock portfolio to rise by USD 1,000 each month. After a loss the required purchase exceeds the new deposit. An initial reserve can finance the difference. If the next return is positive, the extra purchase helps. If the decline continues, the saver would have been better off keeping that dollar in cash. At a higher reserve, an entirely different set of purchases may become feasible.
+
+Does a reserve that first lets value averaging match dollar-cost averaging guarantee a tie or better at every higher balance? There are two ways this guarantee can fail. A saver already ahead at zero can lose that advantage. A saver initially behind can catch up and then fall behind again. We distinguish these cases throughout. A reversal refers to movement along the reserve axis, with the return sequence held fixed.
+
+In Europe over the five years starting in July 2004, value averaging leads with no reserve, trails with one and a half deposits, and leads again with four. Each lead exceeds ten basis points of scheduled contributions. We also construct the reverse pattern under bounded returns and examine whether it appears in the historical sample.
+
+\section*{2  Related work and research design\phantomsection\label{sec-2}}
+
+\hyperref[ref-edleson]{Edleson (1988)} proposed setting a target portfolio value at each investment date. Dollar-cost averaging (DCA) fixes the cash invested each period. Value averaging (VA) fixes the desired position and lets investment vary with the return on the existing holding. A fall in price therefore changes the required cash flow under VA. The source and timing of that cash determine the feasible trades.
+
+\hyperref[ref-marshall]{Marshall (2006)} compares internal rates of return across markets. \hyperref[ref-hayley]{Hayley (2013)} explains how cash flows that respond to past performance can affect measured returns. The distinction matters here because a sale can remove cash from the stock portfolio without removing it from the investor’s balance sheet. We count proceeds once and keep the timing of external contributions identical. The object of interest is the difference in total wealth on a common valuation date.
+
+\hyperref[ref-eng]{Eng and Wang (2007)} show how a side account accepting deposits and making loans can change the comparison in a mean-reverting market. \hyperref[ref-chen]{Chen and Estes (2010)} simulate retirement accounts with different target growth rates. \hyperref[ref-brown]{Brown (2021)} develops distributional recursions and allows extra funding in Algorithm 2. \hyperref[ref-kirkby]{Kirkby, Mitra and Nguyen (2020)} analyze investment schedules and timing. Here external funding stops at the stipulated deposits and the initial balance. We fix the realized returns and study the entire ranking as that balance varies.
+
+We derive the sharp upper bound on sign changes for a linear target. For economically meaningful differences, we give a pathwise algorithm and prove that repeated changes require both accumulated gains and accumulated losses. The attainable count depends on whether the target must grow by one deposit at every date. We also give exact maxima under two restrictions on return variation.
+
+\subsection*{2.1  Why the benchmark keeps cash\phantomsection\label{sec-2-1}}
+
+The main comparison gives the same cash endowment to both savers. The DCA investor leaves the initial reserve in cash and invests every scheduled deposit. The VA investor can use the reserve for purchases and returns sale proceeds to it. This convention measures the effect of allowing a target rule to deploy cash that the benchmark retains. It does not equalize exposure to the risky asset.
+
+The same comparison is available with fixed total resources. Give both savers \(M\) in cash. Allow VA to use \(B\) and segregate the remaining \(M - B\) at zero interest. DCA keeps \(M\) in cash. The difference is \(W_{T}(B) + (M - B) - \left( D_{T} + M \right) = F(B)\). Thus moving from zero to six can mean releasing six existing deposits for trades. \hyperref[sec-8]{Section~8} also lets DCA invest its reserve immediately.
+
+\subsection*{2.2  Scope of the evidence\phantomsection\label{sec-2-2}}
+
+The proofs concern feasible trades at quoted prices. The empirical exercise asks whether large reversals occur in historical data. It uses no forecast of future returns. The cash levels at which rankings change depend on the entire realized path and cannot be read as a trading rule known at inception.
+
+\section*{3  Cash constraints and terminal wealth\phantomsection\label{sec-3}}
+
+There are \(T + 1\) deposit dates indexed by \(0,\ldots,T\) and \(T\) intervening simple returns \(r_{t} > - 1\). Normalize each deposit to one. The target at date \(j\) is \(j + 1\). Both savers start with an additional reserve \(B \geq 0\). Initially cash earns zero, trades are costless, fractional holdings are allowed and borrowing is prohibited. \hyperref[sec-8]{Section~8} and \hyperref[app-B]{Appendix~B} examine departures from these assumptions.
+
+Let \(W_{t}(B)\) be VA wealth after the deposit at date \(t\) and \(D_{t}\) the DCA stock holding, excluding the reserve. Since VA invests the smaller of wealth and target, the self-financing recursions are
+\begin{equation}\begin{aligned}
+W_{0}(B) & = 1 + B,\quad D_{0} = 1, \\
+W_{t}(B) & = W_{t - 1}(B) + 1 + r_{t}\min(W_{t - 1}(B),t), \\
+D_{t} & = \left( 1 + r_{t} \right)D_{t - 1} + 1.
+\end{aligned}\label{eq-wealth}\end{equation}
+Our measure of relative performance is \(F(B) = W_{T}(B) - D_{T} - B\). The units are scheduled deposits. The last deposit cancels, and a costless final trade has no effect on terminal wealth. It can still affect whether the last target is feasible.
+
+\subsection*{3.1  The reserve required for execution\phantomsection\label{sec-3-1}}
+
+Suppose for the moment that every target is met. The cash balance after date \(j\) is \(B + \sum_{t = 1}^{j}tr_{t}\). To see this, the old holding \(t\) becomes \(t\left( 1 + r_{t} \right)\) and the new deposit pays for the unit increase in target. The remaining cash changes by \(tr_{t}\). Thus the least initial reserve that permits every target is
+\begin{equation}L = \max\limits_{0 \leq j \leq T}\left( - \sum_{t = 1}^{j}tr_{t} \right).\label{eq-reserve}\end{equation}
+The empty sum is zero. If \(B \geq L\), induction shows that the constrained portfolio meets all targets. Otherwise the first negative hypothetical cash balance identifies the first date on which the target cannot be reached. A positive final balance alone does not establish feasibility.
+
+\subsection*{3.2  When an extra dollar changes exposure\phantomsection\label{sec-3-2}}
+
+Write \(k_{j} = \inf\left\{ B \geq 0:W_{j}(B) \geq j + 1 \right\}\). For each date, the one-step wealth map is continuous, strictly increasing and unbounded, with slopes \(1 + r_{t}\) and 1. Its composition has the same properties. Thus \(k_{j}\) exists, and only reserves below it leave the investor short of the date-\(j\) target. In particular, \(k_{0} = 0\) and \(L = \max\limits_{j}k_{j}\).
+
+\par\medskip\noindent\textbf{Proposition 1.} \emph{The function \(F\) is continuous and piecewise linear. Away from its knots,
+\begin{equation}F'(B) = \prod_{0 \leq j < T:k_{j} > B}\left( 1 + r_{j + 1} \right) - 1.\label{eq-derivative}\end{equation}
+It is constant for \(B \geq K = \max\limits_{0 \leq j < T}k_{j}\), with \(K \leq L\).}\par\medskip\phantomsection\label{prop-1}
+
+\emph{Proof.} An additional dollar is invested when wealth is below the target. Its value then changes by the next risky gross return. When the target is affordable, that dollar stays in cash. Multiplying the one-step derivatives and subtracting the benchmark’s unit derivative gives~\eqref{eq-derivative}. Each date switches at most once. Above \(K\) the product is empty and equals one.   \(\square\)
+
+The derivative can change sign as individual gross returns leave the product. Two reserves that differ by only one deposit may therefore imply quite different marginal exposures. The VA investor’s own wealth always increases with the reserve. The benchmark may increase faster.
+
+\subsection*{3.3  The first crossing can be misleading\phantomsection\label{sec-3-3}}
+
+Define \(E = \inf\left\{ B \geq 0:F(B) \geq 0 \right\}\) and \(S = \inf\left\{ B \geq 0:F(u) \geq 0\text{  for every  }u \geq B \right\}\), with an empty infimum equal to infinity. If the fully funded strategy at least ties, \(0 \leq E \leq S \leq K \leq L\). If it loses, \(S = \infty\) even when VA wins for some smaller reserve. Both definitions allow ties, including a possible tie at zero.
+
+Even if VA wins at full funding, no fixed fraction of \(L\) below 100\% guarantees that VA at least ties. For \(0 < a < 1\) and \(0 < \lambda < 1\), take three returns \(- a,a,\lambda\frac{a}{1 - a}\). Substitution gives \(L = a\) and \(F(B) = a\left( \min(B,a) - \lambda a \right)\). Thus \(E = S = \lambda L\). Even when the crossing is unique and the fully funded strategy wins, the fraction needed to match DCA can be arbitrarily close to zero or one.
+
+Consider five successive returns of \(- 13\%, + 6\%, - 12\%, + 3\%\) and \(- 6\%\). At reserves \(0.01,0.13,0.25\) and \(0.37\), the exact differences, multiplied by 312,500,000, are \(- 302697,421839, - 770661\) and \(286839\). The ranking alternates three times (\hyperref[fig-1]{Figure~1}), even though the target increases by precisely one each period.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{example.pdf}
+\par\smallskip{\small \textbf{Figure 1.} \emph{Three reversals in five return periods.} The vertical axis gives the terminal wealth difference in basis points of six deposits. Dots mark strict crossings. The tie at zero adds no reversal. Even the largest gap in this example is less than five basis points.\par}
+\end{minipage}\par\medskip\phantomsection\label{fig-1}
+
+Here \(E = 0\), \(S \approx 0.3394\), \(K = 0.37\) and \(L = 0.55\). The first positive interval ends near 0.1724. Extra cash beyond \(K\) can still finance the last target without improving terminal wealth. \hyperref[sec-7-1]{Section~7.1} gives an example with \(E > 0\).
+
+\section*{4  A sharp bound for a fixed linear target\phantomsection\label{sec-4}}
+
+A strict reversal is a change of sign of \(F\) as \(B\) increases, after deleting ties. This definition counts neither a tangency nor an interval of zero differences as a separate reversal. We maximize over all positive price paths. Throughout this section the target is fixed at cumulative scheduled deposits.
+
+\par\medskip\noindent\textbf{Theorem 1.} \emph{For \(T\) return periods the sharp upper bound on strict reversals is \(\max(0,T - 2)\). For every \(\eta > 0\) the same maximum is attainable with \(\left| r_{t} \right| < \eta\) at every date. For fixed \(T\) the maximizing paths contain an open set in return space.}\par\medskip\phantomsection\label{thm-1}
+
+\subsection*{4.1  Upper bound\phantomsection\label{sec-4-1}}
+
+For \(T \geq 2\) there are at most \(T - 1\) distinct positive intermediate thresholds. If there are \(m\) of them, the nodes consisting of zero and these thresholds suffice to count sign changes by linearity. If \(m = T - 1\), every intermediate target is missed at zero. Both portfolios are then fully invested throughout, so \(F(0) = 0\) and at most \(m - 1\) changes remain. Otherwise \(m \leq T - 2\). For zero or one return the two strategies agree.
+
+This upper bound also holds for any fixed positive target sequence starting at one. Each wealth map remains strictly increasing and a missed target still implies full investment. The construction below establishes sharpness for the linear target.
+
+\subsection*{4.2  An auxiliary function with a uniform error bound\phantomsection\label{sec-4-2}}
+
+For the construction take \(T \geq 3\). Choose coefficients \(c_{t}\), returns \(r_{t} = \varepsilon c_{t}\) and reserve \(B = \varepsilon x\), where \(\varepsilon > 0\). Define
+\begin{equation}z_{0} = 0,\quad z_{j} = - \sum_{t = 1}^{j}tc_{t},\quad V = \sum_{t = 1}^{T}t\left| c_{t} \right|,\quad G(x) = \sum_{t = 1}^{T}c_{t}\min(x,z_{t - 1}).\end{equation}
+The \(z_{j}\) are auxiliary locations. They need not be the exact knots of the portfolio. We show for \(\varepsilon V \leq 1\) and positive gross returns that
+\begin{equation}\left| {F(\varepsilon x) - \varepsilon^{2}G(x)} \right| \leq 4\varepsilon^{3}V^{3}\quad(x \geq 0).\label{eq-uniform}\end{equation}
+
+Write \(Y_{j} = \min(W_{j},j + 1)\). The recursion~\eqref{eq-wealth} gives \(W_{j} = j + 1 + \varepsilon x + \varepsilon\sum_{t = 1}^{j}c_{t}Y_{t - 1}\). Since \(0 \leq Y_{t - 1} \leq t\), the shortfall \(t - Y_{t - 1}\) is at most \(\varepsilon V\). Replacing each holding in the sum by its target yields
+\begin{equation}\left| {W_{j} - \left( j + 1 + \varepsilon(x - z_{j}) \right)} \right| \leq \varepsilon^{2}V^{2}.\end{equation}
+For DCA, let \(e_{j} = D_{j} - (j + 1)\). Then \(e_{j} = \left( 1 + \varepsilon c_{j} \right)e_{j - 1} + \varepsilon jc_{j}\). Expanding the products bounds \(\left| e_{j} \right|\) by \(\varepsilon V\exp(\varepsilon V)\). Substituting into \(e_{j} + \varepsilon z_{j} = \varepsilon\sum_{t = 1}^{j}c_{t}e_{t - 1}\) gives
+\begin{equation}\left| {D_{j} - \left( j + 1 - \varepsilon z_{j} \right)} \right| \leq \exp(1)\varepsilon^{2}V^{2}.\end{equation}
+Taking a minimum with a constant is 1-Lipschitz. Since \(\min(x - z,0) + z = \min(x,z)\), the difference \(Y_{j} - D_{j}\) is within \(\left( 1 + \exp(1) \right)\varepsilon^{2}V^{2}\) of \(\varepsilon\min(x,z_{j})\). Summing against \(\varepsilon c_{j + 1}\) proves the bound, uniformly in the reserve.
+
+\subsection*{4.3  Attaining the bound\phantomsection\label{sec-4-3}}
+
+Put \(n = T - 1\) and \(m = \left\lfloor \frac{n}{2} \right\rfloor\). We seek \(0 = x_{0} < x_{1} < \ldots < x_{n}\) with \(G\left( x_{i} \right) = - 1\) at odd indices and \(G\left( x_{i} \right) \geq 1\) at positive even indices. The key step is to pair adjacent locations in reverse chronological order. Assign \(z_{1},\ldots,z_{n}\) the values
+\begin{equation}x_{2},x_{1},\quad x_{4},x_{3},\quad\ldots,\quad x_{2m},x_{2m - 1},\end{equation}
+appending \(x_{2m + 1}\) when \(n\) is odd. Set \(c_{t} = \frac{z_{t - 1} - z_{t}}{t}\) for \(1 \leq t \leq n\). We specify \(c_{T}\) separately. Write \(u_{i} = x_{2i} - x_{2i - 1}\) and \(v_{i} = x_{2i + 1} - x_{2i}\). The desired slopes on intervals ending at odd and even nodes are \(- a_{i}\) and \(b_{i}\), respectively. These auxiliary parameters never alter the investment target.
+
+\textbf{Boundary conditions.} For even \(n = 2m\), set \(a_{m} = b_{m} = 1\), \(u_{m} = 2m\), \(c_{T} = - 2\), and begin at \(i = m - 1\). For odd \(n = 2m + 1\), set \(a_{m + 1} = 1\), \(u_{m + 1} = 0\) and \(c_{T} = - 1\), and begin at \(i = m\). The zero is a placeholder.
+
+\textbf{Backward recursion.} For each remaining index down to 1, set
+\begin{equation}b_{i} = a_{i + 1},\quad u_{i} = v_{i} = 4ib_{i},\quad a_{i} = \frac{2u_{i} + u_{i + 1}}{2i + 1} - b_{i}.\label{eq-construction}\end{equation}
+Then \(a_{i} \geq (6i - 1)\frac{b_{i}}{2i + 1} \geq b_{i}\), so all slope magnitudes are at least one. Set \(x_{1} = \frac{1}{a_{1}}\) and add the successive positive gaps \(u_{i},v_{i}\) to obtain the ordered nodes.
+
+\textbf{Verification.} The slope to the right of \(x_{n}\) is zero. Moving from right to left across \(z_{j}\) adds \(c_{j + 1}\) to the slope. For a recursively defined pair the contributions at \(x_{2i}\) and \(x_{2i - 1}\) are
+\begin{equation}c_{2i} = \frac{u_{i}}{2i} = b_{i} + a_{i + 1},\quad c_{2i + 1} = \frac{- \left( u_{i} + v_{i} + u_{i + 1} \right)}{2i + 1} = - \left( a_{i} + b_{i} \right).\end{equation}
+Thus the slope moves from \(- a_{i + 1}\) to \(b_{i}\) and then to \(- a_{i}\). At the right boundary the odd case begins with slope \(- 1\). The even case begins with slopes \(1\) and \(- 1\) because the last two coefficients encountered are 1 and \(- 2\).
+
+Now \(G\left( x_{1} \right) = - 1\). The equality \(b_{i}u_{i} = a_{i + 1}v_{i}\) restores the value \(- 1\) at each successive odd node. At even nodes the value is \(- 1 + b_{i}u_{i} \geq 1\). When \(n = 2m\), the terminal node has value \(- 1 + 2m\).
+
+Here \(V \geq 1\). Choose \(0 < \varepsilon \leq \frac{1}{16V^{3}}\). By the uniform bound~\eqref{eq-uniform},
+\begin{equation}( - 1)^{i}F\left( \varepsilon x_{i} \right) \geq \frac{3\varepsilon^{2}}{4} > 0\quad(1 \leq i \leq T - 1).\label{eq-signs}\end{equation}
+These are actual compounded wealth differences. They force \(T - 2\) reversals. Taking also \(\varepsilon \leq \frac{\eta}{2V}\) enforces the return cap. Continuity at the finitely many witness reserves preserves the strict inequalities under sufficiently small return perturbations. This completes the proof.   \(\square\)
+
+\textbf{Implication for a finite reserve.} The same construction works inside any positive reserve limit \(M\) by taking \(\varepsilon \leq \frac{M}{x_{n}}\). It also certifies \(T - 2\) changes for any strictly positive required lead up to \(\frac{3\varepsilon^{2}}{4}\) at each fixed horizon. This guarantee depends on \(T\). The construction gives no assurance that a fixed dollar lead remains attainable as the horizon increases.
+
+\section*{5  Requiring a minimum economic lead\phantomsection\label{sec-5}}
+
+The construction can make every return small, but the certified margins shrink quadratically in \(\varepsilon\). A saver may care little about a change in rank worth a few cents. We measure the lead on each side in units of scheduled deposits. For a fraction \(\delta > 0\) let \(d = \delta(T + 1)\). A reserve limit \(M\) restricts \(B\) to \(\lbrack 0,M\rbrack\), where \(M = \infty\) is allowed.
+
+\par\medskip\noindent\textbf{Definition.} \emph{A path has at least \(m\) material reversals if there are \(0 \leq B_{0} < \ldots < B_{m} \leq M\) and \(s \in \left\{ - 1,1 \right\}\) such that
+\begin{equation}s(-1)^{i}F\left( B_{i} \right) \geq d\quad(i = 0,\ldots,m).\label{eq-lead}\end{equation}
+Let \(N_{d}\) be the largest such number of reversals, with zero assigned if no pair qualifies.}\par\medskip
+
+For 60 deposits of USD 1,000, a ten-basis-point threshold requires a lead of USD 60 in one direction followed by USD 60 in the other. The threshold concerns the magnitude of a wealth difference. It is neither an annual return nor a statistical significance level.
+
+\subsection*{5.1  Exact counts on an observed path\phantomsection\label{sec-5-1}}
+
+Sort the distinct values of zero and \(\min(k_{j},M)\) for \(1 \leq j < T\) into \(b_{0},\ldots,b_{q}\). Write \(y_{i} = F\left( b_{i} \right)\). Label each node positive for \(y_{i} \geq d\), negative for \(y_{i} \leq - d\), and neutral otherwise. Remove neutral labels and count adjacent changes in the remaining list.
+
+\par\medskip\noindent\textbf{Proposition 2.} \emph{This count equals \(N_{d}\). Moreover, the largest positive threshold \(A_{m}\) admitting at least \(m\) reversals, set to zero if none exists, can be computed in \(O\left( m(q + 1) \right)\) operations once the nodes are known.}\par\medskip\phantomsection\label{prop-2}
+
+\emph{Proof.} A linear segment cannot select a sign beyond the range of its endpoints. If both signs occur on the segment, they occur in endpoint order. The tail after the final node is either constant or outside the permitted range. Hence the compressed node sequence is sufficient, and its nodes themselves witness attainability.
+
+For \(s \in \left\{ - 1,1 \right\}\) let \(H_{j}^{s}(i)\) be the best minimum signed lead across alternating subsequences ending at node \(i\) with sign \(s\) and \(j\) changes. Then
+\begin{equation}H_{0}^{s}(i) = sy_{i},\quad H_{j}^{s}(i) = \min(sy_{i},\max\limits_{k < i}H_{j - 1}^{- s}(k)).\label{eq-optimal}\end{equation}
+An empty maximum is \(- \infty\). Conditioning on the preceding node proves the recursion. Take \(A_{m} = \max(0,\max\limits_{s,i}H_{m}^{s}(i))\). Running prefix maxima give the stated cost.   \(\square\)
+
+For two reversals, fix a middle node. The best opposite lead to its left and the best to its right, together with the lead at the node itself, determine the largest common margin. Scanning both directions computes this statistic without a reserve grid. In particular, writing \(\lbrack v\rbrack_{+} = \max(0,v)\), we have
+\begin{equation}A_{2} = \left\lbrack \max\limits_{0 \leq i \leq q,s \in \left\{ - 1,1 \right\}}\min(sy_{i},\max\limits_{j < i}\left( - sy_{j} \right),\max\limits_{k > i}\left( - sy_{k} \right)) \right\rbrack_{+}.\label{eq-second}\end{equation}
+For this path, a second reversal is possible exactly when \(0 < d \leq A_{2}\). This equivalence allows us to vary the economic threshold without rerunning the trades.
+
+\subsection*{5.2  What a cash limit rules out\phantomsection\label{sec-5-2}}
+
+Write \(U_{T}(d,M)\) for the maximum of \(N_{d}\) over positive price paths. Because VA wealth is strictly increasing, \(F(v) - F(u) > - (v - u)\) for \(v > u\). A move from a lead of \(d\) to a deficit of \(d\) needs a reserve increase strictly greater than \(2d\). Among \(m\) reversals at least \(\left\lfloor \frac{m}{2} \right\rfloor\) are downward. For finite \(M > 0\) and \(T \geq 3\),
+\begin{equation}U_{T}(d,M) \leq \min(T - 2,2\left\lceil \frac{M}{2d} \right\rceil - 1).\label{eq-cash}\end{equation}
+For a fixed reserve cap and a fixed positive fraction of contributions, the right-hand side eventually falls to one as the horizon grows.
+
+This last bound is attained when \(0 < M \leq 2d\) and returns are unrestricted. Choose \(0 < a < \min(M,1)\) and \(g > \max(\frac{2d}{a},\frac{a}{2 - a})\). Set the first three returns to \(- a,g,h\), where \(h = a\frac{g}{2\left( (2 - a)g - a \right)}\), and set later returns to zero. The target is affordable after the second return for every reserve. Substitution gives \(F(B) = g\min(B,a) - a\frac{g}{2}\). The points 0 and \(a\) witness one reversal. This also resolves \(T = 3\) for any positive reserve cap when returns are unrestricted. \hyperref[app-A]{Appendix~A} establishes the complete unrestricted four-return case.
+
+\subsection*{5.3  Adding a bound on returns\phantomsection\label{sec-5-3}}
+
+Use natural logarithms unless a base is specified. Suppose \(\left| r_{j} \right| \leq \rho < 1\). Put \(H = \sum_{t = 2}^{T}\left| {\log(1 + r_{t})} \right| \leq - (T - 1)\log(1 - \rho)\). By \hyperref[prop-1]{Proposition~1} the total variation of \(\log W'_{T}\) across reserve levels is at most \(H\). Each return leaves the product at most once.
+
+Take two successive moves of opposite sign, with reserve widths \(u\) for the rise and \(v\) for the fall. Put \(a = 2d\). We have \(v > a\). In each interval choose a linear piece whose wealth slope is at least \(1 + \frac{a}{u}\) for the rise or at most \(1 - \frac{a}{v}\) for the fall. The log slopes differ by at least
+\begin{equation}\log(1 + \frac{a}{u}) - \log(1 - \frac{a}{v}) \geq f(u + v),\quad f(z) = 2\log(\frac{z + a}{z - a}).\end{equation}
+For fixed \(z = u + v\), differentiation gives the minimum at \(u = \frac{z - a}{2}\). The function \(f\) is decreasing and convex. Choose one such piece per move. Consecutive log differences sum in absolute value to at most \(H\). The \(m - 1\) adjacent pairs have combined width at most \(2M\), counting interior widths twice. Jensen’s inequality gives
+\begin{equation}H \geq (m - 1)f\left( \frac{2M}{m - 1} \right),\quad d(m - 1) \leq M\tanh(\frac{H}{4(m - 1)})\label{eq-joint-width}\end{equation}
+for \(m \geq 2\). With \(T = 59\), \(\rho = 0.10\), \(M = 6\) and \(d = 0.06\), this calculation permits 13 reversals. It omits the final return of the log slope to zero and treats rising and falling log slopes symmetrically. Both omissions can be avoided.
+
+\subsection*{5.4  Separate requirements on gains and losses\phantomsection\label{sec-5-4}}
+
+Take \(m \geq 2\) alternating moves, ordered by reserve. Let \(p\) be the number of falls in \(F\) and put \(C = \frac{M}{2d} - p\). For finite \(M\) define
+\begin{equation}Q(n,C) = \left( 1 + \frac{n}{C} \right)^{n},\quad P = \prod_{t = 2}^{T}\max(1,1 + r_{t}),\quad N = \prod_{t = 2}^{T}\max(1,\frac{1}{1 + r_{t}}).\end{equation}
+These products measure accumulated gains and inverse losses separately. The initial risky position is fixed. The first return can shift later thresholds but never enters the marginal product as a factor.
+
+\par\medskip\noindent\textbf{Theorem 2.} \emph{Necessarily \(C > 0\). If the first move rises, then
+\begin{equation}P \geq Q(m,C),\quad N \geq Q(m - 1,C).\label{eq-directions}\end{equation}
+If the first move falls, interchange \(P\) and \(N\). The result also holds for the fixed target sequences in \hyperref[sec-4-1]{Section~4.1}.}\par\medskip\phantomsection\label{thm-2}
+
+\emph{Proof.} Let \(u_{i}\) be the width of move \(i\) and put \(x_{i} = \frac{u_{i}}{2d}\) for a rise and \(x_{i} = \frac{u_{i}}{2d} - 1\) for a fall. Thus \(x_{i} > 0\) and \(\sum_{i}x_{i} \leq C\). On each move choose an interior linear piece as in \hyperref[sec-5-3]{Section~5.3}. Its log wealth slope \(\ell_{i}\) has the sign of the move and
+\begin{equation}\left| \ell_{i} \right| \geq \varphi(x_{i}),\quad\varphi(x) = \log(1 + \frac{1}{x}).\end{equation}
+Indeed, for a fall the slope is at most \(1 - \frac{2d}{u_{i}} = \frac{x_{i}}{1 + x_{i}}\). Append \(\ell_{m + 1} = 0\) by taking a piece beyond all thresholds, even if it lies beyond \(M\).
+
+Moving to the right removes individual log returns from the marginal product. Across the disjoint steps between selected pieces, total downward movement of the log slope is at most \(\log P\), and total upward movement at most \(\log N\). Simultaneous exits can only reduce these movements.
+
+If the first move rises, all odd steps from \(\ell_{i}\) to \(\ell_{i + 1}\) go down. Together they cover each \(\left| \ell_{i} \right|\) exactly once, since the signs alternate and the appended term is zero. Even steps cover precisely indices 2 through \(m\). Hence
+\begin{equation}\log P \geq \sum_{i = 1}^{m}\varphi(x_{i}),\quad\log N \geq \sum_{i = 2}^{m}\varphi(x_{i}).\end{equation}
+For either sum of \(n\) terms, convexity and monotonic decrease give a lower bound \(n\varphi(\frac{C}{n})\). Exponentiation proves the claim. Starting with a fall exchanges the two directions.   \(\square\)
+
+\textbf{Joint bound.} Adding the two log inequalities counts the first term once and all others twice. Since \(\varphi(x) = \int_{0}^{1}\frac{1}{x + t}dt \geq \frac{1}{x + \frac{1}{2}}\) by convexity, Cauchy–Schwarz with weights \(w_{1} = 1\) and \(w_{i} = 2\) for \(i > 1\) gives
+\begin{equation}\log(PN) \geq \sum_{i = 1}^{m}\frac{w_{i}}{x_{i} + \frac{1}{2}} \geq \frac{\left( 1 + (m - 1)\sqrt{2} \right)^{2}}{C + \frac{m}{2}}.\label{eq-joint}\end{equation}
+This refinement uses a common width budget for the two directions.
+
+\subsection*{5.5  What the bound implies for sixty deposits\phantomsection\label{sec-5-5}}
+
+Write \(U_{T}(d,M,\rho)\) for the maximum under the additional restriction \(\left| r_{t} \right| \leq \rho\) for \(0 < \rho < 1\). If the required products in \hyperref[thm-2]{Theorem~2} are \(q_{+}\) and \(q_{-}\), the counts of positive and negative returns among dates 2 through \(T\) must be at least \(n_{+}\) and \(n_{-}\) respectively, where
+\begin{equation}n_{+} = \left\lceil \frac{\log(q_{+})}{\log(1 + \rho)} \right\rceil,\quad n_{-} = \left\lceil \frac{\log(q_{-})}{- \log(1 - \rho)} \right\rceil.\end{equation}
+Necessarily \(n_{+} + n_{-} \leq T - 1\). Each period can supply at most one sign. The checks below compare integer powers of rational numbers, avoiding rounding at equality.
+
+\par\medskip\noindent\textbf{Corollary 1.} \emph{For the linear target with 59 returns, a six-deposit reserve cap, a 10\% absolute return cap and ten bp on each side,
+\begin{equation}9 \leq U_{59}(0.06,6,0.10) \leq 11.\label{eq-linear}\end{equation}}\par\medskip\phantomsection\label{cor-1}
+
+For 13 moves starting with a rise, \(p = 6\) and \(C = 44\). At least 36 positive and 28 negative returns are necessary. If the first move falls, \(p = 7\) and \(C = 43\) require at least 31 positive and 33 negative returns. Either case needs 64 dates where only 58 are available. Thus any fixed schedule starting at one allows at most twelve moves. \hyperref[thm-3]{Theorem~3} excludes twelve for the linear target. \hyperref[fig-2]{Figure~2B} illustrates the nine moves certified by the ten reserve levels below.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering \emph{Reserve levels and signed leads on the nine-reversal path}
+
+\begin{dataTable}{lrrrrrrrrrr}
+Node & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\\midrule
+Reserve & 0.000 & 0.342 & 0.825 & 1.513 & 2.065 & 2.809 & 3.556 & 4.374 & 5.274 & 6.000 \\
+Lead (bp) & 10.105 & \(-\)10.009 & 10.010 & \(-\)10.018 & 10.103 & \(-\)10.055 & 10.083 & \(-\)10.004 & 10.083 & \(-\)10.030 \\
+\end{dataTable}
+
+\par\smallskip{\small Reserves and leads are rounded for display. The minimum absolute lead is about 10.00376 bp. \hyperref[app-B-3]{Appendix~B.3} describes exact verification.\par}
+\end{minipage}\par\medskip\phantomsection\label{tab-witness}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{construction.pdf}
+\par\smallskip{\small \textbf{Figure 2.} \emph{Two ways to attain alternating leads.} For \(T = 5\), the auxiliary nodes in chronological order are \(x_{2},x_{1},x_{4},x_{3}\). Ordered by reserve, the slopes are \(- 3,1, - 1,1\) and node values are \(- 1,3, - 1,3\). Panel B shows the actual compounded differences for the bounded path. Dots give the ten witnesses. The shaded band is ±10 bp.\par}
+\end{minipage}\par\medskip\phantomsection\label{fig-2}
+
+\subsection*{5.6  Exact results with additional variation limits\phantomsection\label{sec-5-6}}
+
+A per-period cap allows large accumulated movements over five years. We now restrict cumulative variation as well. Include date 1 in the following two easily measured quantities. Write \(R_{t} = 1 + r_{t}\) and define
+\begin{equation}P_{\ast} = \prod_{t = 1}^{T}\max(1,R_{t}),\quad V_{\ast} = \prod_{t = 1}^{T}\max(R_{t},\frac{1}{R_{t}}).\label{eq-variation}\end{equation}
+The logarithm of \(P_{\ast}\) sums positive log returns. The logarithm of \(V_{\ast}\) sums absolute log returns. They satisfy \(P_{\ast} \geq P\) and \(V_{\ast} \geq PN\). Neither quantity is the terminal buy-and-hold return.
+
+\par\medskip\noindent\textbf{Corollary 2.} {\itshape Keep the four parameters of \hyperref[cor-1]{Corollary~1}. Impose just one of the following additional restrictions at a time.
+
+\textbf{Accumulated gains.} If \(P_{\ast} \leq A\) with \(3.67 \leq A \leq 3.70\), the maximum is eight.
+
+\textbf{Total variation.} If \(V_{\ast} \leq A\) with \(5.00 \leq A \leq 5.93\), the maximum is six.}\par\medskip\phantomsection\label{cor-2}
+
+\emph{Proof.} For nine moves starting with a rise, \(C = 46\) requires \(P \geq \left( \frac{55}{46} \right)^{9}\). Starting with a fall gives \(C = 45\) and \(P \geq \left( \frac{53}{45} \right)^{8}\). Both exceed 3.70. An eight-reversal path has \(P_{\ast} \approx 3.66655354 < 3.67\) with a minimum lead exceeding 10.0016 bp.
+
+For seven moves \(C\) is 47 or 46. The joint bound~\eqref{eq-joint} gives
+\begin{equation}\log V_{\ast} \geq \frac{\left( 1 + 6\sqrt{2} \right)^{2}}{47 + \frac{7}{2}} > 1.781.\end{equation}
+Already \(\sum_{k = 0}^{8}\frac{1.781^{k}}{k!} > 5.93\), so seven moves violate the cap.
+A six-reversal path has \(V_{\ast} \approx 4.98005107 < 5.00\) and a minimum lead exceeding 10.0016 bp. The rational certificates for the two paths verify every inequality, including the variation limits.   \(\square\)
+
+The two intervals were chosen after finding the witnesses. They give sufficient ranges for sharpness, without identifying the widest such ranges or calibrating them to historical returns. The upper bounds here use only the respective cumulative constraint. The same exact maxima therefore hold if the monthly cap is relaxed while positive gross returns are retained. They also extend to every \(T \geq 59\) at fixed dollar lead \(d = 0.06\) by appending zero returns to the witnesses. This extension does not hold the threshold fixed as a percentage of contributions.
+
+Without either additional restriction, the gap in \hyperref[cor-1]{Corollary~1} remains. \hyperref[thm-2]{Theorem~2} counts the returns required in each direction but does not enforce the chronological order in which a trading rule can generate their thresholds.
+
+\subsection*{5.7  Why the linear target rules out twelve\phantomsection\label{sec-5-7}}
+
+\par\medskip\noindent\textbf{Theorem 3 (computer-assisted).} \emph{Under the conditions of \hyperref[cor-1]{Corollary~1}, a linear target cannot produce twelve material reversals.}\par\medskip\phantomsection\label{thm-3}
+
+\emph{Proof overview.} A large change in the marginal value of cash requires several dates to leave the product in \hyperref[prop-1]{Proposition~1}. \hyperref[thm-2]{Theorem~2} counts those changes but allows the dates to leave at arbitrary reserves. Under a linear target, the first three thresholds satisfy
+\begin{equation}k_{1} \leq 0.10,\quad k_{2} \leq 0.30,\quad k_{3} \leq 0.60.\label{eq-early}\end{equation}
+These are upper bounds on the losses on fully funded positions of one, two and three deposits. There is a further restriction at zero. Unless at least one target at dates 1 through 58 is affordable there, VA holds exactly the DCA portfolio and cannot have a head start in either direction.
+
+Suppose twelve moves exist. Select a piece with the most favorable slope in each move. Count the dates leaving the marginal product between consecutive pieces and after the last one. \hyperref[app-C-1]{Appendix~C.1} computes a lower bound on the reserve width from these integer counts. It allows each date to contribute the largest possible change in the desired direction, regardless of its actual return.
+
+Three deductions follow. At least 56 of the 58 possible exits are needed. The first qualifying lead must already be present at zero in the required direction. Finally, the first two moves together use more than 0.60 deposits. Thus one or two of \(k_{1},\ldots,k_{58}\) equal zero. The factors associated with \(k_{1},k_{2},k_{3}\) are absent on moves three through twelve.
+
+\hyperref[app-C-2]{Appendix~C.2} treats those early dates separately. For each possible range of thresholds and returns it bounds how much of the first two moves they could finance. The remaining dates still have to generate ten more moves. In all cases the combined lower bound exceeds six deposits, even with rounding in favor of feasibility. \hyperref[app-C-3]{Appendix~C.3} lists the cases and numerical bounds. This contradicts the reserve limit.   \(\square\)
+
+\textbf{What remains unknown.} Nine moves are certified. Whether ten or eleven are possible remains open. The calculation discards most restrictions on the timing of later exits. Retaining just the return counts cannot resolve this question, as the following construction shows.
+
+\subsection*{5.8  The exact maximum with freely chosen targets\phantomsection\label{sec-5-8}}
+
+\par\medskip\noindent\textbf{Theorem 4.} {\itshape Keep the four numerical constraints of \hyperref[cor-1]{Corollary~1}. Allow any fixed positive targets \(a_{j}\) with \(a_{0} = 1\). The maximum over schedules and paths is twelve. With the same return and reserve caps and a fixed lead of 0.06 deposits, the minimum horizon for twelve moves is 58 returns.}\par\medskip\phantomsection\label{thm-4}
+
+\emph{Proof.} \hyperref[sec-5-5]{Section~5.5} rules out thirteen at either horizon. For sharpness take 58 returns. Let \(d' = 0.0602\) and begin with \(r_{1} = 0\) and \(r_{2} = - 0.10\). Split the remaining 56 returns into twelve consecutive blocks of lengths
+\begin{equation}\left( n_{1},\ldots,n_{12} \right) = (5,5,5,5,4,5,5,5,4,5,5,3).\end{equation}
+Within block \(i\) use the same gross return \(g_{i}\) throughout. Use 0.9 for odd blocks, 1.1 for even blocks through block 10, and 1.092 for block 12.
+
+Define the suffix products and reserve boundaries by
+\begin{equation}p_{i} = \prod_{h = i}^{12}g_{h}^{n_{h}},\quad b_{0} = 0,\quad b_{i} = b_{i - 1} + \frac{2d'}{\left| {p_{i} - 1} \right|}.\label{eq-blocks}\end{equation}
+Direct rational multiplication gives \(( - 1)^{i}\left( p_{i} - 1 \right) > 0\), \(p_{1} > 0.72\) and \(5.9969 < b_{12} < 5.9970\). Set \(a_{1} = 2 - \frac{10d'}{p_{1}} \in (0,2)\). For every return \(t\) in block \(i\) set \(a_{t - 1} = W_{t - 1}\left( b_{i} \right)\), computed using only previously assigned targets. This is a positive number fixed for all investors. Take the terminal target to be 59.
+
+Strict increase of wealth makes \(b_{i}\) the exact threshold for every date in its block. At zero, cash of \(2 - a_{1}\) avoids the loss in period 2, so \(F_{2}(0) = 0.10\left( 2 - a_{1} \right) = \frac{d'}{p_{1}}\), where \(F_{t} = W_{t} - D_{t} - B\). All subsequent holdings at zero are fully invested, so \(F(0) = d'\). On \(\left( b_{i - 1},b_{i} \right)\) the active factors are exactly blocks \(i\) through 12. Hence \(F' = p_{i} - 1\) and \(F\left( b_{i} \right) = ( - 1)^{i}d'\) at all thirteen boundaries. Appending a zero return preserves every difference and gives more than ten bp on each side for 60 deposits.
+
+\textbf{Minimum horizon.} The first two rows of \hyperref[tab-c1]{Table~C.1} apply to any fixed positive schedule starting at one. With \(T \leq 57\) there are at most 56 potential exits. If one intermediate threshold is zero, at most 55 remain, which the first row excludes. Otherwise \(F(0) = 0\) and a preceding move of at least 0.06 is needed. The second row excludes this even with 58 exits. This argument holds the lead fixed in deposit units as the horizon varies.   \(\square\)
+
+The schedule may decline. We construct it jointly with the path and then fix it for all reserves. This establishes attainability without assuming that an investor could predict the returns.
+
+\subsection*{5.9  Concave investment rules\phantomsection\label{sec-5-9}}
+
+Consider a wider class of policies. At date \(j\) invest \(Y_{j}(w)\) of current wealth \(w\) in the risky asset. Assume \(0 \leq Y_{j}(w) \leq w\), with each function bounded, nondecreasing, concave and 1-Lipschitz. Take \(Y_{0}(w) = \min(w,1)\). The choice \(Y_{j}(w) = \min(w,a_{j})\) includes every schedule in \hyperref[thm-4]{Theorem~4}. The rules may depend on past returns, with the same function used for all reserves on a given path.
+
+\par\medskip\noindent\textbf{Theorem 5.} \emph{In this class the maximum under the numerical constraints of \hyperref[cor-1]{Corollary~1} is twelve. Without a minimum lead there is no finite bound on the number of strict reversals even with three returns, any positive reserve limit and any positive return cap.}\par\medskip\phantomsection\label{thm-5}
+
+\emph{Proof.} The wealth map \(w \mapsto w + 1 + r_{t}Y_{t - 1}(w)\) is strictly increasing and Lipschitz. Its right derivative gives the marginal product
+\begin{equation}W'_{T, +}(B) = \prod_{t = 2}^{T}\left( 1 + r_{t}Y'_{t - 1, +}\left( W_{t - 1}(B) \right) \right).\label{eq-concave}\end{equation}
+Each allocation derivative decreases weakly to zero by concavity and boundedness. Wealth grows without bound in \(B\) at each fixed date because allocations are bounded. Each log factor therefore moves monotonically to zero, within the interval between zero and \(\log(1 + r_{t})\). Absolute continuity gives an interior derivative at least as favorable as the average on each move. The proof of \hyperref[thm-2]{Theorem~2} applies with the final log slope taken as a limit. \hyperref[thm-4]{Theorem~4} supplies equality.
+
+For strict changes take returns \(0,a, - a\) with \(0 < a < 1\) below the cap. Put
+\begin{equation}f(B) = \frac{1 - e^{- B}}{2},\quad h(B) = e^{- B}\sin(\omega B),\quad\varepsilon = \frac{1}{16(1 + \omega)^{2}}\end{equation}
+for \(\omega > 0\). Invest all wealth up to 2 at date 1 and up to \(D_{2} = 3 + 2a\) at date 2. Above these cutoffs define
+\begin{equation}Y_{1}(2 + B) = 2 + f(B),\quad X(B) = D_{2} + B + af(B),\end{equation}
+\begin{equation}Y_{2}\left( X(B) \right) = D_{2} + f(B) + \varepsilon h(B).\end{equation}
+Here \(X = W_{2}\) increases onto \(\lbrack D_{2},\infty)\). The second rule has slope \(\frac{f' + \varepsilon h'}{1 + af'}\) in \((0,1)\) and its curvature has the sign of
+\begin{equation}f'' + \varepsilon\left( (1 + af')h'' - af''h' \right).\end{equation}
+This is negative since \(\left| h^{(j)} \right| \leq (1 + \omega)^{j}e^{- B}\) for \(j = 1,2\) and \(f'' = - \frac{e^{- B}}{2}\). Both joins preserve concavity. The rules are bounded and feasible. The date-2 advantage is \(af(B)\). The last return subtracts \(a\left( f(B) + \varepsilon h(B) \right)\), so \(F_{3}(B) = - a\varepsilon h(B)\) alternates arbitrarily often on any fixed positive interval as \(\omega\) grows. The leads vanish with \(\varepsilon\).   \(\square\)
+
+\section*{6  Data and empirical design\phantomsection\label{sec-6}}
+
+We use monthly US, Japanese, European and emerging-market equity returns from the Kenneth R. French Data Library. We add the market excess return and the risk-free rate, both reported in percent, and divide the sum by 100. Regional portfolios are value weighted and denominated in US dollars. The US series begins in July 1926, emerging markets in July 1989, and Japan and Europe in July 1990. The common equity sample runs from July 1990 through December 2025, a total of 426 monthly observations. We truncate all series at the same year-end.
+
+A five-year window contains 60 month-end deposits. The first deposit is made at the end of the first month, so it earns the subsequent 59 returns. We compute \(426 - 60 + 1 = 367\) paths per market and 1,468 market–window observations in total. This convention reconciles the deposit count in the empirical tables with the return count in \hyperref[thm-1]{Theorem~1}. We also use 36 and 120 deposits.
+
+Of the 1,468 paths, 236 satisfy the 10\% absolute monthly return cap in \hyperref[cor-1]{Corollary~1}. Of these, 217 also have \(P_{\ast} \leq 3.70\) and 204 have \(V_{\ast} \leq 5.93\). These groups overlap. Without a reserve cap, one of these 236 paths reverses once at ten bp and none reverses twice. The five-year tables retain all 1,468 paths.
+
+\subsection*{6.1  Outcome definitions\phantomsection\label{sec-6-1}}
+
+For each path we compute all the reserve knots and always include the endpoint of a finite reserve range. We use limits of 6, 12 and 24 monthly deposits and the unbounded case. In the latter the last knot suffices for the cash benchmark. We divide the wealth difference by scheduled deposits and multiply by 10,000. A basis point (bp) refers to terminal wealth relative to contributions, without annualization.
+
+The main outcome is the number of windows with at least two changes in leadership. A separate comparison asks only whether the winner differs between zero and six deposits, with both endpoints outside or on the boundary of the neutral band. The first counts repeated changes within the permitted range. The second measures the consequences of switching between two specified funding plans. They need not select the same windows.
+
+We selected a lead of ten basis points for an interpretable monetary example and examine thresholds from one to 500 bp. The analysis is exploratory. Neither the threshold nor the sample splits were preregistered. We report several thresholds because no single amount captures the cost of changing strategy for every saver.
+
+\subsection*{6.2  Dependence and replication\phantomsection\label{sec-6-2}}
+
+Rolling observations share most of their monthly returns. The four markets also experience common shocks. Counts describe a collection of windows and do not estimate the number of independent events. We examine all 60 starting offsets for non-overlapping five-year blocks and report the sensitivity to the starting month. We also isolate windows beginning in 2010 or later.
+
+An independent calculation reads the frozen equity inputs as fractions and propagates the linear pieces forward. It verifies the main counts without inverting thresholds. The floating-point implementation treats base-case thresholds below \(10^{- 9}\) and absolute node margins below \(10^{- 8}\) in deposit units as zero. \hyperref[app-B]{Appendix~B} details the checks.
+
+\section*{7  Historical reversals\phantomsection\label{sec-7}}
+
+Of 1,468 five-year equity windows, 72 (4.90\%) have at least two strict reversals when initial cash is unrestricted. Forty-nine (3.34\%) remain at ten bp. The maximum number of changes on one path falls from four to two. The largest count permitted by \hyperref[thm-1]{Theorem~1} for this horizon is 57. That gap illustrates how little an extremal result alone says about a historical sample.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering \textbf{Table 1.}  \emph{Five-year windows with at least two reversals}
+
+\begin{dataTable}{lrrrrrrr}
+Reserve cap & Strict & 5 bp & 10 bp & 25 bp & 50 bp & 100 bp & Max. \(A_{2}\) \\\midrule
+6 deposits & 18 & 6 & 2 & 0 & 0 & 0 & 16.34 \\
+12 deposits & 52 & 41 & 26 & 8 & 0 & 0 & 40.20 \\
+24 deposits & 70 & 60 & 47 & 28 & 7 & 1 & 120.26 \\
+Unlimited & 72 & 62 & 49 & 28 & 7 & 1 & 120.26 \\
+\end{dataTable}
+
+\par\smallskip{\small The six threshold columns count market–windows. Strict ignores exact ties. Positive thresholds apply to each side of a change. The last column reports the largest two-reversal threshold across the 1,468 windows in bp of scheduled deposits.\par}
+\end{minipage}\par\medskip\phantomsection\label{tab-1}
+
+The cap in \hyperref[tab-1]{Table~1} has a large effect because a second material reversal often occurs far from the first. Among the 49 qualifying paths without a cap, the median reserve at which a second ten-bp reversal first appears is 11.59 deposits. The interquartile range is 9.92 to 14.10 and the full range is 3.37 to 24.93. These quantities condition on an observed second reversal. They do not identify an optimal initial balance.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{historical.pdf}
+\par\smallskip{\small \textbf{Figure 3.} \emph{Threshold sensitivity and the two six-deposit cases.} Panel A varies the lead required on each side. The dotted line marks ten bp. Panel B shows terminal VA wealth minus DCA wealth. The shaded band runs from \(-\)10 to +10 bp. EM denotes emerging markets.\par}
+\end{minipage}\par\medskip\phantomsection\label{fig-3}
+
+In \hyperref[fig-3]{Figure~3B}, the European path beginning in July 2004 has a VA lead of 24.35 bp at zero reserves. DCA leads by at least ten bp from 1.248 to 1.800 deposits. VA regains a ten-bp lead at 3.528 deposits. In the emerging-market path beginning in January 2008, the corresponding DCA interval is 0.804 to 2.664 deposits. VA regains its lead at 3.367. Both paths end with VA ahead at six deposits. An endpoint comparison alone misses both episodes.
+
+\subsection*{7.1  Which strategy leads first?\phantomsection\label{sec-7-1}}
+
+A sequence of two reversals can start on either side of zero. To measure the risk of extrapolating from a first win, define a VA win by \(F \geq d\) and a loss by \(F \leq - d\). “First later” means that VA first achieves a win at a strictly positive reserve. This event includes starts inside the neutral band. It differs from the first weak win \(E\) in \hyperref[sec-3-3]{Section~3.3}.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering \textbf{Table 2.}  \emph{Sequence of wins and losses along the reserve axis}
+
+\begin{dataTable}{lrrrrrr}
+Cap & At zero & First later & Win then loss & Later loss & Multiple & Start ahead¹ \\\midrule
+6 & 597 & 93 & 91 & 0 & 2 & 2 \\
+12 & 597 & 135 & 96 & 0 & 26 & 26 \\
+24 & 597 & 140 & 96 & 0 & 47 & 47 \\
+Unlimited & 597 & 140 & 96 & 0 & 49 & 49 \\
+\end{dataTable}
+
+\par\smallskip{\small All counts use the same 1,468 windows and a ten-bp threshold. “At zero” counts VA wins at zero. “Win then loss” requires some VA win followed by a loss at a higher reserve. “Later loss” counts such cases within “First later”. ¹ Multiple reversals starting with a VA win at zero.\par}
+\end{minipage}\par\medskip\phantomsection\label{tab-2}
+
+Of the 597 windows where VA wins at zero (\hyperref[tab-2]{Table~2}), 91 have a material loss at a higher reserve no greater than six. Both paths with two reversals start in this group. Without a limit, all 49 multiple reversals still start with VA ahead at zero. Among the 140 windows where VA needs a positive reserve for its first material win, none subsequently reaches a material loss. This sample distinction is invisible in a count of crossings alone.
+
+\textbf{Synthetic counterexample.} With 59 returns bounded by 10\%, VA margins at reserves 0, 3 and 6 can be \(- 18.2570\), \(+ 12.9159\) and \(- 13.3098\) bp. Thus \(E > 0\) and a loss follows the first crossing. \hyperref[app-B-3]{Appendix~B.3} gives the path. It is excluded from the historical counts.
+
+\subsection*{7.2  Concentration in calendar time\phantomsection\label{sec-7-2}}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{timing.pdf}
+\par\smallskip{\small \textbf{Figure 4.} \emph{Starting years of the 49 multiple reversals.} Each cell counts five-year windows with two or more ten-bp reversals at any reserve. Blank cells denote zero. Adjacent windows within a row share 58 monthly returns.\par}
+\end{minipage}\par\medskip\phantomsection\label{fig-4}
+
+Japan contributes 33 of 49 windows (\hyperref[fig-4]{Figure~4}). The latest qualifying window starts in January 2008. None of the 532 windows starting in 2010 or later qualifies even without a cap. The clustering limits the evidence for recurrence across independent episodes.
+
+\section*{8  Funding decisions and robustness\phantomsection\label{sec-8}}
+
+At ten bp, there are 152 windows with a reversal somewhere between zero and six. In 143 the endpoints themselves have opposite leaders. In 57 of those cases VA moves from behind to ahead, while in 86 it moves from ahead to behind. Among the nine remaining paths, two reverse twice and seven have an endpoint inside the neutral band.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering \textbf{Table 3.}  \emph{Market composition and endpoint comparisons}
+
+\begin{dataTable}{lrrrrrr}
+Market & Multi, \(\infty\) & Multi, 6 & Gain & Loss & Cash wins & Invest wins \\\midrule
+United States & 4 & 0 & 6 & 10 & 77 & 63 \\
+Japan & 33 & 0 & 13 & 58 & 141 & 139 \\
+Europe & 6 & 1 & 14 & 12 & 162 & 71 \\
+Emerging markets & 6 & 1 & 24 & 6 & 214 & 117 \\
+\textbf{Total} & \textbf{49} & \textbf{2} & \textbf{57} & \textbf{86} & \textbf{594} & \textbf{390} \\
+\end{dataTable}
+
+\par\smallskip{\small Each market contributes 367 windows. Multi counts two or more reversals. Gain and loss refer to VA changing from a material loss to a material win, or vice versa, as the reserve moves from zero to six. The last columns count VA wins at six deposits when DCA retains or immediately invests the initial reserve. All columns use ten bp.\par}
+\end{minipage}\par\medskip\phantomsection\label{tab-3}
+
+Releasing six deposits improves VA’s relative margin by at least ten bp in 955 windows and reduces it by at least ten bp in 144. The median change is +28.30 bp, with fifth and 95th percentiles of \(-\)91.77 and +170.98 bp. A gain often leaves the winner unchanged. Japan contributes 58 of the 86 switches from a win to a loss (\hyperref[tab-3]{Table~3}).
+
+\subsection*{8.1  The use of idle cash\phantomsection\label{sec-8-1}}
+
+If DCA invests the reserve at inception, its extra terminal wealth relative to the cash benchmark is \(B\left( \prod_{t = 1}^{T}\left( 1 + r_{t} \right) - 1 \right)\). Subtracting this quantity from \(F\) preserves the piecewise linear representation but changes the slopes. The constant tail and cash-based width bound no longer apply in general.
+
+At six deposits, VA wins 594 windows (40.46\%) against the cash benchmark and 390 (26.57\%) against the invested benchmark. Losses number 832 and 1,044, respectively, leaving 42 and 34 neutral cases. All four markets have fewer VA wins, with Japan changing only from 141 to 139. In emerging markets the median margin moves from +1.09\% to \(-\)2.45\% of scheduled contributions.
+
+The invested comparison changes risky exposure and assumes no emergency liquidity requirement. It cannot establish a welfare ranking. We value the full six deposits even on paths where VA reaches every target with substantially less cash.
+
+\subsection*{8.2  Growth of the target portfolio\phantomsection\label{sec-8-2}}
+
+The linear target assumes no growth on past targets. Following the question raised by \hyperref[ref-chen]{Chen and Estes (2010)}, let the annual target rate be \(g\) and take \(a_{0} = 1\),
+\begin{equation}a_{j} = (1 + g)^{\frac{1}{12}}a_{j - 1} + 1.\label{eq-growth}\end{equation}
+Only the target changes. Deposits remain one, DCA keeps its reserve in cash and borrowing remains prohibited. \hyperref[sec-4-1]{Section~4.1} still bounds strict changes. We make no claim that its construction attains the bound for each positive \(g\).
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering \textbf{Table 4.}  \emph{Five-year rankings under alternative targets}
+
+\begin{dataTable}{lrrrr}
+Annual target rate & Gain & Loss & Switches & Multiple \\\midrule
+0\% & 57 & 86 & 143 & 2 \\
+3\% & 119 & 88 & 207 & 5 \\
+6\% & 197 & 89 & 286 & 8 \\
+9\% & 264 & 92 & 356 & 9 \\
+12\% & 260 & 95 & 355 & 7 \\
+\end{dataTable}
+
+\par\smallskip{\small Same 1,468 windows. Gain and loss are opposite endpoint switches from zero to six deposits, each with at least ten bp on both sides. Multiple counts at least two changes anywhere within the interval.\par}
+\end{minipage}\par\medskip\phantomsection\label{tab-4}
+
+At a 3\% target rate, more endpoint comparisons switch in favor of VA than against it (\hyperref[tab-4]{Table~4}). At 6\% the number of switches doubles relative to the linear case. Faster target growth can keep additional capital invested after an advance. The direction of the resulting wealth difference still depends on subsequent returns. These exploratory scenarios do not select an optimal rate.
+
+\subsection*{8.3  Horizons, interest, costs and sampling\phantomsection\label{sec-8-3}}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering \textbf{Table 5.}  \emph{Funding limits across horizons}
+
+\begin{dataTable}{lrrrrrr}
+Deposits & Windows & Any & Multi & Recent N & Recent multi & Scaled multi \\\midrule
+36 & 1,564 & 200 & 22 & 628 & 1 & 7 \\
+60 & 1,468 & 152 & 2 & 532 & 0 & 2 \\
+120 & 1,228 & 40 & 0 & 292 & 0 & 0 \\
+\end{dataTable}
+
+\par\smallskip{\small Any and Multi count at least one and at least two ten-bp changes under a six-deposit limit. Recent windows start in 2010 or later. Scaled multi uses the full common sample and caps of 3.6, 6 and 12, respectively, equal to 10\% of scheduled contributions.\par}
+\end{minipage}\par\medskip\phantomsection\label{tab-5}
+
+The common six-deposit limit in \hyperref[tab-5]{Table~5} mixes changes in horizon with changes in relative funding. Scaling the cap reduces the three-year count from 22 to seven. There are no ten-year cases under either limit. Without a reserve cap three ten-year windows qualify.
+
+For five-year windows and six deposits, crediting cash at the monthly risk-free rate reported in each factor file gives six multiple reversals. Charging 10 or 50 bp per trade gives three each. Interest and fees are separate experiments. Using \(0.001(60 + B)\) as the required lead at reserve \(B\) leaves two baseline cases.
+
+\subsection*{8.4  Calendar alignment and short histories\phantomsection\label{sec-8-4}}
+
+Across 60 offsets for non-overlapping five-year blocks, 58 offsets capture neither of the two six-deposit cases. Two capture one each. The share of windows with opposite endpoint leaders ranges from zero to 29.17\%. The offsets are themselves dependent, so this range describes sensitivity to calendar alignment.
+
+As a short-history check we use month-end closes from Bitstamp’s dollar pairs for bitcoin and ether. The first complete monthly returns are February 2016 and September 2017, respectively. Neither series exhibits two ten-bp reversals in the three- or five-year windows even without a reserve cap. Only 60 and 41 overlapping five-year windows are available.
+
+\section*{9  Conclusion\phantomsection\label{sec-9}}
+
+A reserve that covers every future purchase answers an execution question. A reserve that yields a first win answers a different question, and the win may disappear at higher balances. Keeping track of the entire set of winning intervals avoids assuming a single crossing.
+
+With a linear target and \(T\) returns, \(\max(0,T - 2)\) strict reversals are attainable even under an arbitrarily small positive return cap. A specified lead consumes both reserve width and cumulative movement in returns. In the bounded five-year example the maximum for the linear target is one of nine, ten or eleven. Freely chosen targets and the larger class of concave rules both have maximum twelve. Concave rules alone impose no finite bound on strict changes.
+
+In the five-year equity sample with a linear target, cash benchmark and ten-bp lead, 140 windows first give VA a material win at a positive reserve. None shows a material loss at a larger reserve. All 49 windows with multiple reversals begin with a VA win at zero. The distinction matters for interpreting the risk of using the first crossing, and the synthetic paths establish that either order is possible.
+
+The 143 switches between zero and six deposits under the linear target are sensitive to the growth assumption. Investing unused cash immediately also changes the comparison materially. A useful backtest should specify the target, the alternative use of the reserve, the economically relevant band and the attainable intervals. Realized rankings alone do not determine how much cash a saver should commit in advance.
+
+\subsection*{Limitations}
+
+The equity data are historical index returns. We exclude executable fund quotes, taxes, bid–ask spreads, security selection, minimum order sizes and individual liquidity shocks. The benchmark reflects a financing choice. Investors cannot know the required reserve in advance.
+
+For the linear target the exact maximum in \hyperref[cor-1]{Corollary~1} remains open. The examples prove existence and the historical counts describe a dependent sample. Neither supplies a probability for future reversals.
+
+  \textbf{Data and code availability.} The public repository includes input URLs and checksums, build instructions and Python code for the tables, figures and computational proofs. Exact historical replication requires separately obtained data matching those checksums. The \hyperref[references]{references} identify the data providers.
+
+  \textbf{Use of artificial intelligence.} OpenAI Codex assisted with developing the mathematical arguments and proofs, finding numerical examples, writing and testing the code, and drafting and typesetting the paper. The author is responsible for the content and conclusions.
+
+\section*{Appendix A  The four-return boundary\phantomsection\label{app-A}}
+
+\par\medskip\noindent\textbf{Proposition 3.} \emph{With four returns, no cap on the reserve and unrestricted positive gross returns, the maximum number of material reversals is two for \(0 < d < \frac{1}{2}\) and one for \(d \geq \frac{1}{2}\). With five deposits the cutoff is 10\% of scheduled contributions.}\par\medskip\phantomsection\label{prop-3}
+
+\textbf{Attainment.} Take simple returns \(\left( - 1 + e, - 1 + e,\frac{5}{2}, - 1 + e \right)\) with \(e > 0\). As \(e\) decreases to zero the margins at reserves 0, 1 and 3 converge to \(\frac{1}{2}, - \frac{1}{2},\frac{9}{2}\). Continuity gives two reversals for each \(d < \frac{1}{2}\). The construction in \hyperref[sec-5-2]{Section~5.2} gives one for every finite positive \(d\).
+
+\textbf{Necessity.} Suppose two reversals occur. We have \(k_{1} \leq 1\). If \(k_{i} > 0\), the investor holds exactly the target at \(B = k_{i}\). The surplus over the next target is \((i + 1)r_{i + 1}\). Thus a move to a larger next knot requires a negative return, and a move to a smaller knot requires a positive return. At a positive knot associated with just one date, divide the wealth slope by the corresponding gross return. A strict local minimum therefore requires a negative associated return, and a strict local maximum a positive one.
+
+\textbf{Three distinct positive knots.} Write \(x < y < z\). Since \(F(0) = 0\), the three nodes must alternate. If \(k_{1} = z\), then \(r_{2} > 0\), so the last segment rises. The first change is downward across a width less than one, implying \(2d < 1\). If \(k_{1} = x\), then \(r_{2} < 0\) and the signs must be \(- , + , -\). If \(k_{2} = z\), then \(r_{3} > 0\) forces a rising last segment. If \(k_{2} = y\), then \(r_{3} < 0\) precludes a local maximum there. Both contradict the signs.
+
+If \(k_{1} = y\), a downward first change again gives \(2d < 1\). For the pattern \(- , + , -\), we need \(r_{2} > 0\), \(k_{2} = x\), \(k_{3} = z\) and \(r_{4} < 0\). Since the second target is missed at zero, \(\left( 2 + r_{1} \right)\left( 1 + r_{2} \right) < 2\), so \(1 + r_{2} < 2\). The middle slope of \(F\) is \(\left( 1 + r_{2} \right)\left( 1 + r_{4} \right) - 1 < 1\). Its width is at most one, giving \(2d < 1\).
+
+\textbf{Two distinct positive knots.} Write \(x < y\). Alternation now requires a nonzero starting margin. Thus exactly one intermediate knot is zero. If \(k_{1} > 0\), then \(x \leq 1\). When \(k_{2} = 0\), at zero reserve \(W_{2} = D_{2} \geq 3\) and \(k_{3} > 0\) requires \(r_{3} < 0\). Thus \(F(0) = \left( 3 - D_{2} \right)r_{3}\left( 1 + r_{4} \right) \geq 0\). When \(k_{3} = 0\), the return associated with the largest knot is positive, so the last segment rises. Either way the first change is downward, giving \(2d < x \leq 1\).
+
+Finally, if \(k_{1} = 0\), write \(r_{1} = c \geq 0\), \(r_{2} = - p\), with \(0 < p < 1\) and \(k_{2} = 2p - c > 0\). Put \(u = \left( 1 + r_{3} \right)\left( 1 + r_{4} \right)\). Then \(F(0) = cpu\), and the initial slope is \(u - 1\). Thus \(d \leq cpu\) and \(2d \leq (1 - u)(2p - c)\). If \(d \geq \frac{1}{2}\), then \(0 < c < 2\), \(u > \frac{1}{2c}\) and \(1 - u > \frac{1}{2 - c}\). Adding gives \(1 > \frac{1}{2c} + \frac{1}{2 - c} > 1\), a contradiction. Fewer knots cannot give two changes.   \(\square\)
+
+\section*{Appendix B  Computation and extensions\phantomsection\label{app-B}}
+
+\subsection*{B.1  Computing the knots\phantomsection\label{app-B-1}}
+
+To recover \(k_{i}\), start with \(w = i + 1\) and move backward through \(j = i,\ldots,1\). At each step let \(v = w - 1\). Replace \(w\) by \(\frac{v}{1 + r_{j}}\) when \(v \leq j\left( 1 + r_{j} \right)\) and by \(v - jr_{j}\) otherwise. The final result is \(\max(0,w - 1)\). A backward step below the feasible range simply implies a zero initial threshold. This inversion costs \(O\left( T^{2} \right)\) time for all knots. Sorting the knots and taking suffix products gives every marginal slope. Integrating the slopes from \(F(0)\) gives all node values. Coincident knots have zero intervening width.
+
+For the alternative cash return, discount holdings, deposits and targets by the cumulative cash growth factor. Replace each risky gross return by the risky gross return divided by the contemporaneous cash gross return. The inverse uses the discounted deposit and previous target in place of 1 and \(j\). Convert the terminal difference back to nominal dollars before applying the contribution threshold.
+
+\subsection*{B.2  Proportional costs\phantomsection\label{app-B-2}}
+
+With fee \(0 \leq f < 1\) per unit of traded value, let \(Y\) be the post-trade risky position, \(C\) cash, \(Z = Y + \frac{C}{1 + f}\) and \(a\) the target. The rule gives \(Y = \min(Z,a)\). At the next date let \(V = (1 + r)Y\), \(a'\) be the new target and \(\lambda = \frac{1 - f}{1 + f}\). In units of purchasing power after paying the buy fee,
+\begin{equation}Z' = Z - Y + \frac{1}{1 + f} + V - (1 - \lambda)\max(V - a',0).\label{eq-fee}\end{equation}
+Selling converts a dollar of stock into \(\lambda\) dollars of future stock purchasing power. A purchase preserves \(Z\) at the transaction price. The map is increasing with potential slope changes at \(a\) and at \(\frac{a'}{1 + r}\) when the latter falls below \(a\). Inverting both kinds of knots and checking segment midpoints with an independent cash ledger avoids a reserve grid. DCA pays the same purchase fee. Both accounts are marked to market before the last rebalance, without an assumed liquidation fee.
+
+\subsection*{B.3  Computational certificates\phantomsection\label{app-B-3}}
+
+For \(T = 3,\ldots,12\), explicit rational return paths attain \(T - 2\) changes at ten bp of scheduled contributions. The twelve-return example has a minimum alternating lead of 10.90 bp and a one-period loss of 90\%. These are existence results. The supplement stores each finite decimal as an exact fraction and checks the holdings, cash and signs at the knots. For \hyperref[thm-1]{Theorem~1}, separate integer calculations check the construction through 40 returns and at 50, 60, 80 and 100 returns.
+
+For a finite cap, append the actual endpoint even beyond the last knot. When the benchmark invests the reserve, the adjustment in \hyperref[sec-8-1]{Section~8.1} continues to vary there. A second ledger invests every dollar of the reserve at inception and checks all endpoint values in both fee scenarios, the interest scenario and the baseline.
+
+\textbf{Bounded paths.} The search varied returns, reserve points and the dates at which wealth approached a target. It used gradient updates, discrete changes in those dates and constrained optimization. Additional runs minimized smooth approximations to the sum of positive or absolute log returns subject to a minimum lead. A candidate is accepted only after the following independent checks.
+
+\begin{enumerate}
+\item Read each decimal as a rational number. Verify the length, return cap, reserve ordering and endpoints.
+\item Compute shares, purchases, sales and residual cash at each reserve. Check nonnegative positions and cash. Recompute the terminal differences with the direct wealth recursion.
+\item Verify each requested signed lead against \(\frac{3}{50}\) exactly. For \hyperref[cor-2]{Corollary~2} multiply the appropriate rational factors and compare directly with the ends of the stated intervals.
+\item For the application of \hyperref[thm-2]{Theorem~2} in \hyperref[sec-5-5]{Section~5.5}, compare integer powers of \(\frac{11}{10}\) and \(\frac{10}{9}\) with the product requirements. \hyperref[app-C]{Appendix~C} separately bounds the rounding error in its integer calculation.
+\end{enumerate}
+
+For the path in \hyperref[fig-2]{Figure~2}, checking all 55 distinct knots and endpoints in the permitted interval gives exactly nine material reversals. The files \texttt{nine.json}, \texttt{variation8.json} and \texttt{variation6.json} give the paths in order of appearance. The search need not be repeated to verify existence. Failed searches provide no evidence of impossibility.
+
+\textbf{First positive crossing followed by a loss.} For the example in \hyperref[sec-7-1]{Section~7.1}, take all returns to be zero except at the following dates. Entries are simple returns in percent, with date 1 the first return.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering \textbf{Table B.1.}  \emph{Nonzero returns in the synthetic counterexample}
+
+\begin{dataTable}{lrrrrrrrrr}
+Date & 11 & 21 & 27 & 28 & 29 & 30 & 34 & 35 & 36 \\\midrule
+Return (\%) & \(-\)7 & \(-\)6 & 9 & \(-\)8 & 9 & \(-\)7 & \(-\)9 & \(-\)5 & \(-\)10 \\
+Date & 37 & 41 & 47 & 53 & 56 & 57 & 58 & 59 &  \\
+Return (\%) & \(-\)8 & \(-\)5 & 3 & 9 & 7 & 3 & 9 & 9 &  \\
+\end{dataTable}
+
+\end{minipage}\par\medskip\phantomsection\label{tab-b}
+
+\subsection*{B.4  Independent empirical checks\phantomsection\label{app-B-4}}
+
+For the four equity files a separate program splits each current affine wealth piece \(aB + b\) at \(\frac{t - b}{a}\) whenever the point lies in its interior. It propagates the resulting pieces using exact fractions, without calling the inverse algorithm or reading its outputs. It verifies the five-year multiple-reversal counts and the invested benchmark using the original reported decimal inputs. The growth-rate exercise uses floating point and a direct endpoint check.
+
+\section*{Appendix C  Excluding twelve moves\phantomsection\label{app-C}}
+
+\subsection*{C.1  A finite relaxation of the width problem\phantomsection\label{app-C-1}}
+
+Let \(s_{i} = s(-1)^{i - 1}\) be the direction of move \(i\), with \(s = 1\) for an initial rise. The first witness therefore has sign \(- s\). Each move requires a change of at least \(A = 0.12\). Use \(b = 1 + \frac{1}{L_{0}}\) with \(L_{0} = 12000\). On move \(i\) select an interior piece maximizing \(z_{i} = s_{i}\log_{b}W'_{T}\). The maximum is positive. Put \(z_{13} = 0\) on the final constant part of \(F\). Count exits of factors at positive thresholds, with multiplicity, from each selected piece to the next. Write \(n_{i}\) for these counts. The sum is at most 58, less one for each zero among \(k_{1},\ldots,k_{58}\).
+
+The required width and the possible log change satisfy
+\begin{equation}B_{i} - B_{i - 1} \geq \frac{A}{s_{i}\left( b^{s_{i}z_{i}} - 1 \right)},\quad z_{i} + z_{i + 1} \leq n_{i}\log_{b}q_{s_{i}},\end{equation}
+where \(q_{+} = \frac{11}{10}\) and \(q_{-} = \frac{10}{9}\). The second inequality follows by summing signed log returns of the exiting factors, even if some have the opposite sign.
+
+Put \(Z = 2L_{0}\), \(u_{i} = \min(Z,\left\lceil z_{i} \right\rceil)\), \(H_{+} = 1144\) and \(H_{-} = 1265\). Since \(b^{H_{s}} \geq q_{s}\), the rounded constraints are
+\begin{equation}u_{i} + u_{i + 1} \leq n_{i}H_{s_{i}} + 1\quad(i < 12),\quad u_{12} \leq n_{12}H_{s_{12}}.\label{eq-transitions}\end{equation}
+Rounding the two terms up costs at most one above the ceiling of their sum. Since the required width decreases with \(z_{i}\), evaluate the formula at \(u_{i}\) for a lower bound \(w_{s_{i}}\left( u_{i} \right)\), setting the width to zero at \(Z\). This last convention also covers all larger log slopes.
+
+Let \(D_{i}(n,j)\) be the minimum rounded width from \(i\) through 12 using at most \(n\) exits and \(1 \leq u_{i} \leq j\). Values above \(Z\) use column \(Z\). Empty minima exceed the cap. In the last row minimize \(w_{s_{12}}(u)\) over \(1 \leq u \leq \min(j,nH_{s_{12}})\). For earlier rows use
+\begin{equation}G_{i}(n,u) = \min\limits_{0 \leq k \leq n}D_{i + 1}\left( n - k,kH_{s_{i}} + 1 - u \right),\label{eq-channel}\end{equation}
+\begin{equation}D_{i}(n,j) = \min\limits_{1 \leq u \leq j}\left( w_{s_{i}}(u) + G_{i}(n,u) \right).\label{eq-dynamic}\end{equation}
+For reproducibility, \texttt{prefix\_bound.py} evaluates both initial directions. In~\eqref{eq-channel} the implementation separates the \(k = 0\) term from \(G_{i}\left( n - 1,u - H_{s_{i}} \right)\) for \(n > 0\). The latter accounts for every \(k \geq 1\). Each feasible sequence of slopes maps to a state with no greater width. Minimizing over these states therefore gives a necessary width, even for paths whose returns and reserves are irrational.
+
+\textbf{Replication check.} The separate program \texttt{direct\_bound.py} reads the same 31 boxes, sets \(L_{0} = 15000\), and minimizes over exit counts directly. It integrates cell areas in integer units before rounding the final width of each move. Both orientations pass all preliminary tests, and the 31 boxes again exclude twelve moves.
+
+\subsubsection*{Deductions from the relaxation}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering \textbf{Table C.1.}  \emph{Necessary reserve widths for twelve moves}
+
+\begin{dataTable}{lrr}
+Lower bound in deposits & Fall first & Rise first \\\midrule
+All twelve moves with 55 exits & 6.0755019 & 6.1380773 \\
+Preceding move of 0.06 with 58 exits in total & 6.6045510 & 6.6065984 \\
+Preceding move of any positive size with 57 exits & 6.2015386 & 6.1748454 \\
+First two moves if all twelve fit with 57 exits & 0.6348398 & 0.6427942 \\
+\end{dataTable}
+
+\end{minipage}\par\medskip\phantomsection\label{tab-c1}
+
+The first row of \hyperref[tab-c1]{Table~C.1} uses \(D_{1}(55,Z)\). If \(sF(0) \geq 0\), reaching the first witness requires a preceding move in direction \(- s\) of at least 0.06. Prepend one row to the recursion, halving its width cost. The second row rules this out. Thus \(- sF(0) > 0\). If all 58 thresholds were positive the two accounts would coincide at zero, so at most 57 exits remain. If \(- sF(0) < 0.06\), prepend a move with zero width cost but positive signed index, taking \(u = 1\) to relax its constraint. The third row rules this out too. We may therefore take \(B_{0} = 0\).
+
+For the last row enumerate \(1 \leq n_{1} \leq 57\) and \(1 \leq u_{2} \leq Z\), taking the largest permitted \(u_{1} = \min(Z,n_{1}H_{s} + 1 - u_{2}) \geq 1\). There must be an exit between opposite signed slopes. Keep pairs for which the first two widths plus \(G_{2}\left( 57 - n_{1},u_{2} \right)\) fit. Minimize the first two widths over those pairs. Hence \(B_{2} > 0.60\).
+
+\subsection*{C.2  Keeping early factors at their feasible reserves\phantomsection\label{app-C-2}}
+
+Set aside one or three positive thresholds no greater than 0.60, as specified in C.3. Remove their factors from the marginal product and subtract their number from the available exit count. Select new pieces using the remaining product. The first two signed log maxima may now be negative. At the original maximizing piece, at most three factors were removed, each contributing at most \(\max(H_{+},H_{-})\). Thus each new maximum is at least \(- 3\max(H_{+},H_{-})\). All later maxima are unchanged. The transition inequalities~\eqref{eq-transitions} still hold by subtraction of logs, regardless of sign.
+
+For each remaining budget \(N\), enumerate \(0 \leq n_{1} \leq N\) and every integer \(u_{2}\) from this negative lower bound through \(Z\). Use \(u_{1} = \min(Z,n_{1}H_{s} + 1 - u_{2})\). The reduced product throughout move \(i\) is bounded above by \(b^{u_{i}}\) on a rise and below by \(b^{- u_{i}}\) on a fall, unless the index is saturated, in which case allow zero width. For \(i \geq 3\) use the same recursion as before.
+
+\subsubsection*{Restoring the early factors}
+
+For each removed factor specify intervals \(\lbrack l,h\rbrack\) for its threshold and \(\lbrack r,t\rbrack\) for its simple return. Split \(\lbrack 0,6\rbrack\) at every \(l,h\). On a cell below \(l\) the gross factor lies in \(\lbrack 1 + r,1 + t\rbrack\). Between \(l\) and \(h\) include 1 in that interval. Above \(h\) use 1 alone. Multiply the favorable endpoints by the reduced product bound, using upper endpoints on a rise and lower endpoints on a fall. Call the result \(p\).
+
+Within each cell the signed rate of change is bounded above by \(\max(0,s_{i}(p - 1))\). From zero, integrate this bound until it supplies 0.12, then start the second move there and repeat. An earlier start can only help because the bound is nonnegative. If a move cannot finish by six, discard the state. Otherwise add the resulting lower bound for \(B_{2}\) to \(G_{2}\left( N - n_{1},u_{2} \right)\). A suffix alone exceeding six already excludes the state. Since adding exits cannot increase the minimum suffix cost, a failed suffix test also excludes every smaller remaining budget for that index.
+
+\subsection*{C.3  Covering the feasible cases\phantomsection\label{app-C-3}}
+
+There are one or two zero thresholds by C.1. All statements about cash here concern the account at zero initial reserve.
+
+\textbf{One zero at date \(j \leq 3\).} Cash there is \(0 \leq c \leq 0.1j\) since all earlier holdings were fully invested. The next target is missed, so \(r_{j + 1} < 0\). All later holdings through date 58 are fully invested. With \(G = \prod_{t = j + 2}^{59}\left( 1 + r_{t} \right)\) we have \(F(0) = - cr_{j + 1}G \geq 0.06\) by C.1. Hence \(G \geq 2\) and the initial wealth slope is at least \(0.9^{j - 1}G \geq 1.62\). Reaching a falling first piece requires at least three exits before it since \(1.1^{2} < 1.62\). This leaves fewer than 56, impossible.
+
+\textbf{Two zeros.} If \(k_{1} > 0\), remove this factor. Otherwise if \(k_{2} > 0\) remove that one. In both cases its threshold is at most 0.20, since \(k_{1} = 0\) implies a nonnegative first return. If both are zero, remove the factor at \(k_{3} \leq 0.30\). In this last case write \(c = r_{1} \geq 0\) and \(v = c + 2r_{2} \geq 0\). Then \(r_{3} < -\frac{v}{3}\) and
+\begin{equation}F_{3}(0) = - cr_{2}\left( 1 + r_{3} \right) - vr_{3} \geq 0.\end{equation}
+For \(r_{2} > 0\) use \(v^{2} \geq 8cr_{2}\) and otherwise both terms are nonnegative. Later returns preserve this sign, so only a first fall is possible. In each case split the removed return at zero and leave 55 exits in the reduced problem.
+
+\subsubsection*{One zero after date three}
+
+Remove the three factors with thresholds \(k_{1},k_{2},k_{3}\), leaving 54 exits. Split their associated returns \(r_{2},r_{3},r_{4}\) by sign, including zero at either endpoint. Use zero lower bounds and upper bounds
+\begin{equation}0.10,\quad a = 0.10 + 0.20\mathbf{1}_{r_{2} < 0},\quad a + 0.30\mathbf{1}_{r_{3} < 0}.\end{equation}
+These follow by funding all losses up to each date. Use the negative branch bound also at zero if assigned to that branch. Two refinements suffice.
+
+\textbf{First rise with signs \(( - , + , + )\).} Split \(r_{3}\) at 0.05. Above that split use \(k_{3} \leq 0.18\). Indeed \(r_{1} < 0\) and \(r_{2} \leq 0\) give wealth slopes at most one at date 2. Thus \(k_{2} - k_{3} \geq W_{2}\left( k_{2} \right) - W_{2}\left( k_{3} \right) = \frac{3r_{3}}{1 + r_{3}} \geq \frac{1}{7}\).
+
+\textbf{First fall with \(r_{2},r_{3} \leq 0\).} When \(k_{3} \geq 0.37\) use \(\lbrack 0.37,0.60\rbrack\) and split \(r_{4}\) at \(- 0.07,0,0.05\). Otherwise put \(h_{t} = - r_{t}\). Then \(k_{3} = h_{1} + 2h_{2} + 3h_{3} \leq 0.37\) because each successive loss raises the fully funded deficit. At least one of \(h_{1} \leq 0.04\), \(h_{2} \leq 0.07\), \(h_{3} \leq 0.07\) holds. Use these three overlapping boxes for each sign of \(r_{4}\), bounding the other losses by 0.10 and updating \(k_{1} \leq h_{1}\), \(k_{2} \leq h_{1} + 2h_{2}\) accordingly.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering \textbf{Table C.2.}  \emph{Reserve widths after restricting early thresholds}
+
+\begin{dataTable}{lrrr}
+Cases after suffix screening & Boxes & Fall first & Rise first \\\midrule
+Two zeros, threshold \(\leq\) 0.20 & 4 & 6.0307722 & 6.0455589 \\
+Two zeros, third threshold \(\leq\) 0.30 & 2 & 6.0083572 & — \\
+One late zero, refined rise & 2 & — & 6.0685673 \\
+One late zero, refined fall, \(k_{3} \geq 0.37\) & 4 & 6.0035931 & — \\
+One late zero, refined fall, \(k_{3} \leq 0.37\) & 6 & 6.0077177 & — \\
+One late zero, remaining signs & 13 & 6.0531943 & 6.0915852 \\
+\end{dataTable}
+
+\par\smallskip{\small Entries are minimum total widths among retained states in each group. A dash indicates an inapplicable branch. All 31 boxes exclude feasibility.\par}
+\end{minipage}\par\medskip\phantomsection\label{tab-c2}
+
+\textbf{Checking the case count.} Each row of \texttt{prefix\_bound.csv} with a nonempty \texttt{early\_boxes} field specifies one box. The accompanying \texttt{boxes.csv} maps those rows to Table C.2. Direction \(+1\) denotes a first rise. A tuple lists the two threshold endpoints in hundredths of a deposit, followed by the two return endpoints in percentage points. Intervals are closed, so adjacent boxes can share a boundary. With two zeros there are \(2\times2\) direction and sign choices for the 0.20 bound and two signs for the fall at 0.30. With one late zero, start with eight sign triples per direction. Replace one rising triple by two boxes and two falling triples by \(4+6\) boxes. This leaves \(7+6=13\) unsplit triples and gives \(4+2+2+10+13=31\) boxes in all. Both computational checks use this same case split.
+
+\textbf{Integer arithmetic.} The program \texttt{prefix\_bound.py} brackets successive powers of \(b\) by multiplying on a scale of \(10^{12}\) and rounding outward at every step. For negative exponents invert the opposite endpoints. On a scale of \(10^{7}\), round favorable rates up, exhausted cell areas up and required widths down. Costs of ten deposits may stand for infeasibility. Power generation uses unbounded integers. The scaled rates are below \(11 \times 10^{7}\), and their products with cell lengths are below \(10^{16}\), within signed 64-bit range.
+
+\section*{References\phantomsection\label{references}}
+
+\par\noindent\hangindent=1.4em Brown, H. T. (2021). \href{https://scholarwolf.unr.edu/entities/thesis/6d91de67-7e7a-49a9-9362-f79f2dc15a4e}{Dollar-Cost and Value Averaging: Theory and Applications}. M.S. thesis, University of Nevada, Reno.\par\phantomsection\label{ref-brown}
+
+\par\noindent\hangindent=1.4em Chen, H., and J. Estes (2010). \href{https://doi.org/10.61190/fsr.v19i2.4967}{A Monte Carlo study of the strategies for 401(k) plans: Dollar-cost-averaging, value-averaging, and proportional rebalancing}. \emph{Financial Services Review} 19(2), 95–109.\par\phantomsection\label{ref-chen}
+
+\par\noindent\hangindent=1.4em Edleson, M. E. (1988). Value averaging: A new approach to accumulation. \emph{AAII Journal} 10(7), August.\par\phantomsection\label{ref-edleson}
+
+\par\noindent\hangindent=1.4em Eng, M. H., and Q. G. Wang (2007). \href{https://doi.org/10.1109/ICCA.2007.4376836}{Investment strategies for stock markets with mean reversion}. In \emph{Proceedings of the IEEE International Conference on Control and Automation}, 2619–2625.\par\phantomsection\label{ref-eng}
+
+\par\noindent\hangindent=1.4em Hayley, S. (2013). \href{https://valueaveraging.ca/research/VA\%20and\%20how\%20Dyamic\%20Strategies\%20bias\%20IRR.pdf}{Value averaging and how dynamic strategies bias the IRR and modified IRR}. Working paper, Cass Business School, 30 August.\par\phantomsection\label{ref-hayley}
+
+\par\noindent\hangindent=1.4em Kirkby, J. L., S. Mitra, and D. Nguyen (2020). \href{https://doi.org/10.1016/j.ejor.2020.04.055}{An analysis of dollar cost averaging and market timing investment strategies}. \emph{European Journal of Operational Research} 286(3), 1168–1186.\par\phantomsection\label{ref-kirkby}
+
+\par\noindent\hangindent=1.4em Marshall, P. S. (2006). \href{https://www.valueaveraging.ca/research/VA\_DCA\_Random\_\%20Analysis.pdf}{A multi-market, historical comparison of the investment returns of value averaging, dollar cost averaging and random investment techniques}. \emph{Academy of Accounting and Financial Studies Journal} 10(3), September.\par\phantomsection\label{ref-marshall}
+
+\subsection*{Data sources}
+
+\par\noindent\hangindent=1.4em French, K. R. Data Library. Monthly \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data\_Library/f-f\_factors.html}{US factors}, \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data\_Library/f-f\_3developed.html}{developed-market regional factors} and \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data\_Library/f-f\_5emerging.html}{emerging-market factors}. The analysis uses the market excess return and risk-free return only.\par
+
+\par\noindent\hangindent=1.4em Bitstamp. \href{https://www.bitstamp.net/api/}{Public market data API}. Daily OHLC observations for BTC/USD and ETH/USD, sampled at calendar month-end. Request parameters and input checksums accompany the replication files.\par
+\end{document}

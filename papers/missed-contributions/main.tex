@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{10}{8}{6}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Catching Up After Missed Contributions: The Value of Flexibility Under Monthly and Total Spending Limits}}
+\ifdefined\blind
+\hypersetup{pdfauthor={}}
+\else
+\hypersetup{pdfauthor={Yu Wang}}
+\fi
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\linespread{1.08}
+\newcommand{\noteText}[1]{\par\noindent{\small #1\par}\medskip}
+\newcommand{\result}[2]{\par\medskip\noindent\textbf{#1} \emph{#2}\par\medskip}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Catching Up After Missed Contributions\par\medskip
+\large The Value of Flexibility Under Monthly and Total Spending Limits\par}
+\bigskip
+\ifdefined\blind
+{\large Anonymous manuscript}\\
+\phantom{\textit{Independent Researcher}}\\
+\small\phantom{\texttt{author email}}\\
+\else
+{\large Yu Wang}\\
+\textit{Independent Researcher}\\
+\small\href{https://smallyunet.github.io/papers/}{\texttt{smallyunet.github.io/papers}}\\
+\fi
+23 December 2026\quad $\cdot$ \quad Revised working paper
+\end{center}
+\begin{abstract}
+How much extra cash lets a saver replace missed purchases whenever a planner with hindsight could do so under the original monthly and total spending limits? We characterize the optimal reserve using a finite tree of price paths. With twelve decisions, a shortfall and budget of 18,000, a monthly cap of 1,875 and price changes bounded by 10\%, an affordability rule requires exactly 1,101.70717\ldots{} in extra cash. A four-phase rule suffices with 350. A monthly table suffices with 329.60 and can fail at every reserve through 329.375. The optimum over all sequential rules lies between 273.5320 and 329.60. In 1,636 historical windows with varying shortfalls, 550 were feasible under the original budget. With 330 extra, the affordability rule and the table both recovered all 550. Among the 73 newly feasible windows, they recovered 53 and 40, respectively. The table left a smaller mean terminal shortfall across all windows.
+\par\medskip\noindent\emph{Keywords} \enspace Dollar-cost averaging, online conversion, budget augmentation, robust optimization\\
+\emph{JEL classification} \enspace G11, G51, C61
+\end{abstract}
+\begin{center}\includegraphics[width=\linewidth]{bounds.pdf}\end{center}
+\noteText{\textbf{Figure 1.} Sufficient additional cash in the twelve-date example. Amounts are rounded up to cents. The plotted policies all face the same set of eligible paths.}
+
+
+\clearpage\section*{1. Why waiting can be expensive}
+A saver misses six monthly purchases of 3,000 each. When contributions resume, the missing shares happen to be worth 18,000. The saver can devote 18,330 to catching up over a year, with a cap of 1,875 per month in addition to regular purchases. If prices rise, should the saver wait until the remaining cash could buy all missing shares at the current quote?
+
+Figure 2 shows the difficulty. After one full payment the price rises from 100 to 106.83. The remaining shares cost 17,226.71, against cash of 16,455. The affordability rule waits twice. Waiting would appear vindicated when the price reaches 85.98 in month six. Yet even a buyer at that low can spend only 1,875. The two unused opportunities have expired.
+\begin{center}\includegraphics[width=\linewidth]{path.pdf}\end{center}
+\noteText{\textbf{Figure 2.} An eligible path constructed in Appendix A. Both rules start with the same 18,330. The budget threshold spends all of it and ends short by 1,009.63 at the final price. The monthly table spends 18,148.56 and finishes in month eleven. The indexed prices are displayed at reduced precision.}
+
+With hindsight, nine full payments followed by 1,125 in month ten recover the shares for exactly 18,000. The monthly table approximates that early pace while retaining cash for later opportunities. Its decisions depend only on the month, the remaining cash and the current value of the missing shares.
+
+The paper quantifies this trade-off in three steps. We characterize the best possible sequential guarantee. We solve the affordability benchmark exactly. Finally, we construct simple rules and verify what they can promise, including on price paths absent from the historical sample.
+
+\section*{2. Related work and scope}
+\subsection*{2.1  Interrupted contributions}
+Kirkby, Mitra and Nguyen (2020) study wealth moments and the effects of purchase frequency under dollar-cost averaging. Our initial condition is an interruption that has already occurred. At resumption the number of missed shares is observable. Matching those shares is a replicating target with no forecast of expected returns.
+
+Interruptions need not occur independently of market conditions. Valdés-Prieto and Leyton (2025) document substantial differences in pension contribution gaps across the earnings distribution. An exercise that moves a six-month interruption across historical market indices cannot identify the distribution of interruptions experienced by households. Our exercise measures how a conditional recovery mechanism behaves on different price sequences.
+\subsection*{2.2  Online conversion and the choice of benchmark}
+El-Yaniv et al. (2001) analyze one-way trading against a better-informed benchmark. Schroeder and Kacem (2022) examine conversion with interrelated prices. Wang et al. (2025) study divisible online conversion under horizon uncertainty with limits on the amount converted per period. Their offline allocation problem supplies a particularly close comparison. With linear rewards and a known horizon, the corresponding allocation fills the highest conversion rates first.
+
+We fix a quantity target before the recovery period. Hindsight determines which price paths enter the mandate. On each such path a causal buyer must reach that target and can draw on a larger total budget. A competitive bound equal to a fraction of the hindsight quantity can leave the buyer short on a path where hindsight only just succeeds. The scalar of interest here is the additional budget needed to eliminate that shortfall everywhere on the fixed set.
+\subsection*{2.3  Simple policies in a multistage problem}
+Bertsimas, Goyal and Sun (2011) study the value of finite adaptability relative to static and fully adaptive solutions. Bemporad et al. (2002) show how explicit feedback laws can reduce the need for online optimization in constrained control. We share the objective of making decisions inexpensive at execution time.
+
+Our contribution is a set of results for this joint-budget recovery problem. In particular, the same benchmark admits a sharp threshold calculation, a lower bound for every causal policy and an upper bound for a rule executable from a small table. The geometric arguments use established convexity and separation principles. We do not claim priority for these techniques or for online allocation under a rate limit.
+
+\section*{3. A fixed recovery mandate}
+Let $c_j$ be a missed payment at total-return price $p_j$. At the first recovery price $P_1$, the value of missing shares and the subsequent conversion rates are
+\[D=P_1 \sum _j c_j/p_j, \quad  q_t=P_1/P_t, \quad  t=1,\ldots,N.\]
+We measure shares in units worth one at resumption. A catch-up payment $x_t$ buys $q_t x_t$ units. Common holdings and continued regular purchases cancel. Cash earns no interest. Purchases are divisible, with no sales, borrowing, fees, taxes or execution delay. Each payment follows observation of its execution price.
+
+Let $B_t>0$ be known monthly caps and $K$ the original aggregate budget. Prices obey $q_1=1$ and $0<a\le q_{t+1}/q_t\le b$, with $a\le 1\le b$. All sequences in this band are allowed. Define
+\[H(q,K)=\max_{\substack{0\le y_t\le B_t\\ \sum_t y_t\le K}}\sum_t q_t y_t,\qquad F=\{q: H(q,K)\ge D\}.\]
+Here and below $q$ ranges over the band. Exchanging expenditures between two dates shows that the planner with hindsight fills the largest $q_t$ first. The resulting $H$ is continuous, so $F$ is compact. We assume $F$ is nonempty. A causal policy $\pi $ selects $x_t$ from the observed prefix $q_{1:t}$, respects the caps and spends at most $W=K+E$ on every path. It must buy at least $D$ units on $F$. Write
+\[E^\star=\inf\{E\ge 0:\exists \pi,\ \forall q\in F,\ \sum_t q_t x_t^\pi \ge D\}.\]
+The budget inside $H$ stays at $K$ when the buyer receives extra cash. A policy can stop upon recovery and clip its final purchase. If a path loses eligibility it can simply respect the remaining cash limit. No future eligibility label enters a decision.
+\subsection*{3.1  Why the original budget may fail}
+Take three dates, unit caps, $K=2$ and $D=2.05$. Both $(1,1.05,0.96)$ and $(1,1.025,1.025)$ satisfy the 10\% price band and qualify. Let $x$ denote their common first payment. On the first path the quantity purchased is bounded above by
+\[0.96(2+E)+0.04x+0.09 = 2.01+0.96E+0.04x.\]
+On the second it is at most $1.025(2+E)-0.025x$. Hence $x\ge 1-24E$ and $x\le 41E$, requiring $E\ge 1/65$. This lower bound uses two paths alone. The monthly cap prevents the buyer from correcting an earlier decision at a single later quote.
+
+\section*{4. The optimal sequential budget}
+\subsection*{4.1  A recursion over qualifying continuations}
+For a quote prefix $p$ ending at $t$, write $V(p,z)$ for the least cash needed before the current purchase to cover residual demand $z$ on all qualifying continuations. Retain only prefixes admitting at least one such continuation. To test this condition, append successive maximal conversions and evaluate $H$. This works by coordinatewise monotonicity. With $r$ ranging over extendible next quotes, define
+\[G_p(u)=\sup_r V((p,r),u),\qquad V(p,z)=\min_{0\le x\le B_t}\{x+G_p(z-q_t x)\}.\]
+On the last date set $G_p (u)=0$ for $u\le 0$ and $+\infty $ otherwise. Backward induction gives zero cost for completed demands and $E^\star =\max (0,V((1),D)-K)$. Each current choice precedes the next quote. A different continuation may be used for each observed quote. The extended cost is convex, nondecreasing and lower semicontinuous in demand. These properties hold at termination, survive a supremum and are preserved by joint convexity and minimization over a compact interval. In particular finite minima are attained.
+\subsection*{4.2  A finite obstruction}
+A labeled tree starts with quote 1 and has one node per payment along each path. Its leaves represent paths in $F$. A node shares one payment among all its descendants. Let $W(T)$ minimize $W$ subject to the following constraints for nodes $v$ and root-to-leaf paths $P$,
+\[0\le x_v\le B_{t(v)},\quad \sum_{v\in P}x_v\le W,\quad \sum_{v\in P}q_v x_v\ge D.\]
+\result{Theorem 1.}{The optimal augmentation equals $[\max _T W(T)-K]_+$, where $T$ ranges over binary trees with at most $2^{\max(0,N-2)}$ leaves and one child at each penultimate node.}
+Coincident sibling quotes may have distinct later decisions in this program. Such a relaxation can only reduce the cost on that tree. The reverse inequality follows by constructing a tree on which even that relaxation cannot achieve a given insufficient budget. A maximizing tree certifies the required budget. Its payments alone do not specify a policy on paths outside the tree. Choosing the labels still involves continuous optimization.
+
+\subsection*{4.3  Proof and a numerical lower bound}
+\textbf{Proof of Theorem 1.} Every admissible policy works on every tree. For the converse, fix an insufficient budget. An incoming state consists of demand and cash. At a given prefix the acceptable states form the closed convex epigraph of $V$. Start with the singleton containing the initial state. Inductively, take a compact convex set of incoming states disjoint from the acceptable set. After all allowed current actions, the possible outgoing states form a compact convex set $J$ by projection. An action $x$ subtracts $(q_t x,x)$ and cannot exceed current cash or the cap.
+
+At the last date, disjointness itself rules out recovery on the single remaining quote. If $J$ is empty, any qualifying extension suffices. Otherwise $J$ and all next-quote epigraphs have empty common intersection. Compactness gives a finite obstructing subfamily. By the planar Helly theorem at most three sets suffice. Since every epigraph contains the origin, these include $J$ and at most two children.
+
+If one child suffices, pass it $J$. If both are needed, their intersections with $J$ are disjoint nonempty compact convex sets. Strictly separate the intersections by a line. Assign to each child the closed half of $J$ on the side containing the other intersection. Each assigned part misses its own child's acceptable set and together the parts cover $J$. Induction rules out every current action. At the penultimate node the least qualifying final quote exists by compactness. Its acceptable set is contained in all others, so a single last child suffices.
+
+Pad trees by duplicating subtrees. The domain of labels is compact and $W(T)$ is continuous. Indeed a quote perturbation of size $\eta $ loses at most $\eta  \sum _i B_i$ units per path. Add that quantity divided by $a^{t-1}$ to each date-$t$ payment, clipped to capacity. Either one increment covers the loss or every payment reaches capacity, which succeeds on an eligible path. The extra cost tends to zero. Reverse the perturbation to obtain continuity. A limiting tree now attains the required maximum. \hfill $\square $
+\subsection*{A lower certificate for every policy}
+Assign nonnegative weights $\lambda ,\mu $ to leaves and sum them over descendant leaves at each node. Summing the path constraints gives
+\[D\sum_{\text{leaves}}\lambda-W\sum_{\text{leaves}}\mu\le\sum_v B_{t(v)}(\lambda_v q_v-\mu_v)_+.\]
+The 87-leaf certificate in the supplement has positive total $\mu $. Exact rational evaluation gives $E^\star \ge 273.53202644$ for the example below. No optimality of the numerical search for this tree is required.
+
+\section*{5. What an affordability threshold costs}
+In the main instance, $N=12$, $D=K=18{,}000$, $B_t=B=1{,}875$ and $(a,b)=(10/11,10/9)$. The band limits each price change to $\pm$10\%. Hindsight can allocate nine full payments and one of 1,125, leaving two unused dates. These allocations have $\binom{12}{2}\times 10=660$ possible placements. Eligibility is the union of the corresponding 660 linear conditions on $q$, within the price band.
+\subsection*{5.1  Two benchmarks}
+A \textbf{fixed schedule} selects all amounts before observing subsequent quotes. It may trim the last purchase and stop once the target is met. If total spending never exceeds $W$, cutting the planned sequence at cumulative spending $W$ preserves success on every eligible path. Thus it suffices to minimize the sum of the planned amounts.
+
+The \textbf{budget threshold} compares cash $C$ to the current market value $G$ of the missing units. With $n$ dates left including today, its payment is
+\[x=\begin{cases}\min(B,C,G)&\text{if } C\ge G,\\\max(0,C-(n-1)B)&\text{if } C<G.\end{cases}\]
+The second line postpones as much spending as possible while preserving the ability to exhaust cash. If total cash exceeds capacity, the buyer can set the surplus aside.
+\result{Theorem 2.}{The budget threshold requires exactly $\frac{282206276500}{256153617}=1{,}101.707170\ldots$. The optimal fixed schedule requires between 1,123.5324757 and 1,123.5331321.}
+Appendix A gives the sharp path and the matching proof over the continuous band. Appendix B documents the fixed-schedule certificates. The threshold saves about 21.83 relative to a fixed schedule, even though its payments respond to prices.
+\subsection*{5.2  A discontinuity in actual outlay}
+On the path in Figure 2 an additional 1,101.70 leaves a terminal deficit worth about 0.01022. With 1,101.71 the threshold buys at the second and third quotes and succeeds after spending exactly 18,000. The change in the starting balance flips a decision. Cash held in reserve and cash ultimately spent are therefore distinct measures of implementation cost.
+
+\section*{6. A rule that allows partial deferral}
+The threshold makes an all-or-minimum decision. A different rule can spread the reduction from full payments over time. With $n$ dates remaining and current cash $C$, define
+\[S=n B-C, \quad  d=G-C.\]
+The amount $S$ is the total reduction needed from a schedule that fills every cap. The signed difference $d$ measures how much the shares would cost above cash today. It can be negative. If the buyer leaves reduction $R$ to future dates, today's payment before stopping is
+\[x=B-S+R, \quad  \max (0,S-B)\le R\le \min (S,(n-1)B).\]
+These inequalities enforce the monthly cap and leave a feasible balance for the remaining dates.
+\subsection*{6.1  Four phases}
+Pay the full cap on dates one and two, subject to the remaining target and cash. On dates three through eleven use Table 1 to compute a desired reduction $Y$ from the cap. On date twelve use the remaining cash up to the target. Stop when the shares are recovered.
+
+\par\medskip\noindent\textbf{Table 1. Four formulas for the reduction from a full payment}
+\begin{center}\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Months & Reduction $Y$ & Response to a 100 rise in $d$ \\
+\midrule
+3 and 4 & $0.45d$ & 45 \\
+5 through 7 & $S/10+d/2$ & 50 \\
+8 & $S/5+d$ & 100 \\
+9 through 11 & $S/3+3d$ & 300 \\
+\bottomrule\end{tabular*}\end{center}
+\noteText{Responses hold $S$ fixed and precede rounding and clipping. The rising sensitivity puts greater weight on current affordability as the deadline approaches.}
+Choose the allowed $R$ closest to $S-Y$. The candidates are the multiples of grid size $L$ inside the interval above, together with $S$ itself whenever feasible. Break ties toward the larger $R$. Pay $\min (G,C,B-S+R)$. For $L=25$ with 18,350 initially, or $L=125$ with 18,375, $S$ stays on the grid until completion.
+
+\textbf{Example.} With 14,600 remaining in month three and missing shares worth 15,600, the buyer has $S=4{,}150$ and $d=1{,}000$. The 25-unit grid gives $Y=450$, $R=3{,}700$ and a payment of 1,425. The threshold in Section 5 pays zero in this state.
+
+\subsection*{6.2  A nine-row monthly table}
+The second rule uses the same two quantities and rounding convention. It changes the coefficients each month. Compute $Y=u S+k d+\beta $ with the 25-unit grid. Only one row is used at each decision. The two initial purchases, terminal purchase and stopping rule remain unchanged.
+
+\par\medskip\noindent\textbf{Table 2. Coefficients for the monthly rule}
+\begin{center}\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Month & $u$ & $k$ & $\beta $ \\
+\midrule
+3 & 0 & 0.480 & 25 \\
+4 & 0.100 & 0.375 & $-$175 \\
+5 & 0.150 & 0.395 & $-$125 \\
+6 & 0.150 & 0.425 & $-$25 \\
+7 & 0.175 & 0.700 & $-$25 \\
+8 & 0.225 & 1.000 & $-$50 \\
+9 & 0.375 & 2.000 & $-$250 \\
+10 & 0.350 & 5.500 & $-$65 \\
+11 & 0.325 & 3.250 & 150 \\
+\bottomrule\end{tabular*}\end{center}
+\noteText{The intercept is in cash units. For a change in the currency scale, multiply all monetary inputs, intercepts and grid sizes by the same factor.}
+
+\textbf{Example.} After two full payments from 18,330, cash is 14,580. For $G=15{,}600$, $S=4{,}170$ and $d=1{,}020$. Thus $Y=514.60$. Rounding 3,655.40 to 3,650 gives a payment of 1,355. Rounding the payment itself would change the rule.
+
+\subsection*{6.3  How the coefficients were chosen}
+We examined partial payments from a numerical dynamic program and used the shape of those decisions to propose affine adjustments. A numerical search perturbed the coefficients and scored candidates using approximate bounds on the worst shortfall. We simplified coefficients, grouped adjacent dates for Table 1 and checked the resulting fixed rules by integer arithmetic. The certificates depend only on the displayed policies.
+
+The search was exploratory. The coefficients may change if the horizon, ratio of total to monthly limits, starting gap or price band changes. The stress paths informed rule development. Their later use measures performance on a known collection of difficult cases.
+
+\section*{7. Certifying the simple rules}
+For a specified rule let $E_{\rm rule}$ be the infimum of reserves at which that rule succeeds throughout $F$. A larger starting balance changes the rounding decisions. We therefore give a failure family for every budget through a lower endpoint and verify individual sufficient budgets separately.
+\result{Theorem 3.}{In the twelve-date example, the infimum for each rule belongs to the interval in Table 3. All budgets through the left endpoint fail on at least one eligible path. Each displayed upper endpoint and each listed round reserve suffices on every eligible path.}
+
+\par\medskip\noindent\textbf{Table 3. Bounds proved for the displayed coefficients}
+\begin{center}\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Rule and grid & Lower & Upper & Round reserve \\
+\midrule
+Four phases, 125 & 361.6123 & 362.50 & 375 \\
+Four phases, 25 & 348.0098 & 348.13 & 350 \\
+Monthly table, 25 & 329.3750 & 329.60 & 330 \\
+\bottomrule\end{tabular*}\end{center}
+\noteText{The widths are 0.8877, 0.1202 and 0.2250. The last width concerns the monthly table alone. The bounds for the best causal policy remain about 56.07 apart. To use a certified amount when more funds are available, keep the surplus outside the rule's ledger.}
+\subsection*{7.1  A pair of shortfalls}
+For analysis continue the planned purchases after recovery, allowing negative residual demand. This virtual sequence spends the entire assigned budget because the final $R$ is zero. Once the target is met, nonnegative future purchases preserve success. The real buyer can trim the crossing payment and stop.
+
+Alongside the buyer, follow one of the 660 offline sequences. Let $h$ denote its residual demand valued at today's price. If its current payment is $y$, put $C'=(n-1)B-R$. At the next price multiple $p \in  [0.9,1.1]$, the state evolves as
+\[S'=R, \quad  d'=p(d+C')-C', \quad  h'=p(h-y).\]
+Indeed, paying the same amount out of both $G$ and $C$ leaves their difference unchanged before repricing. Start from $d=-E$, $h=D$, $S=12B-K-E$. On the final step we may use an extra positive factor because only signs matter. A failure on an eligible path would give $d>0$ and $h\le 0$ after the final payment for some offline sequence. The verifier excludes even $d\ge 0$ together with $h\le 0$.
+
+\subsection*{7.2  Covering the full price interval}
+Group states by date, $S$, counts of the offline zero and partial payments already made, and intervals for $d$. A group may be split further by a history label. Represent each group by the region above a piecewise linear lower convex boundary in the $(d,h)$ plane, on the horizontal range of its vertices. Higher $h$ is safe to include because the buyer never consults $h$, and the map in $h$ is increasing.
+
+\textbf{Action regions.} For fixed $S$, the desired $S-Y$ is affine in $d$. Midpoints between consecutive allowed values of $R$ cut the horizontal axis into decision intervals. Clip the lower boundary to each interval, retaining vertices and intersections with its two ends. Include both actions at a tie. For a fixed action enumerate the possible offline payments $0$, $1{,}125$ and $1{,}875$, respecting the remaining counts.
+
+\textbf{Price transitions.} Apply the update in Section 7.1 to the retained points at both price endpoints. For fixed $p$ the update is affine in the two state coordinates. For fixed input it is affine in $p$. Write any input as a convex combination of lower vertices plus a nonnegative vertical increment. Apply the map at a common $p$ and then interpolate between the two endpoint images of each vertex. The resulting point belongs to the convex hull of the endpoint images plus the upward vertical ray. This argument includes intermediate prices even if the subsequent decisions differ.
+
+\textbf{Regrouping.} Cut the resulting boundary wherever it crosses a new interval for $d$. Add each intersection to both neighboring groups. Take the lower convex hull of all contributions to each group. The induction starts at a singleton. Every true state remains covered after clipping, mapping and merging.
+\subsection*{Arithmetic and the terminal check}
+Calculations use integer ticks of $10^{-5}$ cash units. Decision intervals expand outwards. Intersections round $h$ down. A mapped horizontal coordinate between ticks contributes at both adjacent ticks, each with $h$ rounded down. Interpolation therefore preserves the enclosure. The final split is at zero. The smallest stored $h$ on the nonnegative side is strictly positive in each run in Appendix C. This proves the upper statements of Theorem 3. A nonpositive bound would be inconclusive, since hull operations can add impossible states.
+
+\subsection*{7.3  Forcing failure below the bound}
+For the converse, select the post-payment reductions $R$ in advance and construct a price path causing the rule to choose them. This requires strict decisions because an equality can change the action. Set $q_1=1$, $q_2=10/11$. Let $g_t$ be the remaining units in resumption-date units just before purchase $t$. For dates three through eleven, choose $d_t$ so that the desired reduction left for the future is strictly inside the selected rounding cell. Solve
+\[q_t=g_t/(C_t+d_t), \quad  g_{t+1}=g_t-x_t q_t.\]
+Set $d_{12}=10^{-5}$. The final payment exhausts cash and leaves exactly that small positive shortfall at the final price. Appendix C gives the values and the qualifying offline allocations.
+
+\textbf{Why an interval follows from endpoint checks.} At the third date $g_3$ is fixed, while $C_3$, $x_3$ and $d_3$ are affine in $E$. Write $J=C_3+d_3$. It is positive at both endpoints. Then $q_3 J=g_3$ and $g_4 J=g_3(J-x_3)$. From the fourth date on the selected reductions fix all balances, payments and prescribed differences $d_t$. Consequently every $q_t J$ and $g_t J$ is affine in $E$.
+
+Multiply the adjacent price inequalities, residual-demand conditions and the offline qualification test by $J$. Each becomes an affine inequality. The third-date target stays strictly within half a grid step of the intended multiple, and the unrounded $S$ is farther away. These conditions and feasibility of the selected reduction follow by checking the two endpoints. Later actions have fixed inputs. Exact fractions thus establish a counterexample for each budget in the specified interval, completing the proof. \hfill $\square $
+\subsection*{7.4  The price of a simple rule}
+Combining Theorems 1 and 3 and the weighted tree gives
+\[273.5320 \le  E^\star  \le  329.60.\]
+The monthly table lowers the sufficient reserve by 772.11 relative to the threshold. This is 70.08\% of the extra cash and about 4.04\% of the entire threshold budget. Even if a better causal policy exists, it can save at most another 56.07 in this example. These are budget comparisons, independent of the probability or frequency of a particular price path.
+
+\section*{8. Historical replay}
+We reconstruct total-return indices in US dollars using the market excess return plus the risk-free return in the Kenneth French Data Library. The United States, Japan, Europe and emerging markets each contribute 426 months from July 1990 to December 2025. Each rolling window has six missed month-end purchases of 3,000 and twelve recovery purchases starting at the next month-end. There are 409 windows per market. Regular purchases after resumption cancel.
+
+The main replay values the actual missed shares at the resumption date. Its $D$ varies by window. A second exercise resets $D$ to 18,000 while retaining subsequent relative prices. Neither exercise uses the feasibility label to choose payments. The historical window starts are hypothetical and heavily overlapping. The four markets are correlated.
+
+\subsection*{8.1  What the numerical comparison measures}
+The numerical dynamic program (DP) locates $q_t$ on a scale of $125$ for standardized gaps or $36K/D$ for historical gaps. It tracks the sum of cell indices, the three lowest indices and the current index. Three suffice for pricing the 2.4 unused caps on the grid. It works backward with piecewise linear functions and uses their slopes to select a feasible continuous payment.
+
+The DP switches to the threshold upon a band violation, an out-of-range quote or an empty set of eligible grid continuations. It pays early for a covered continuation. Its results measure this implementation. The exact optimum for twelve dates remains unknown.
+
+\clearpage\noindent\textbf{Table 4. Actual missing shares across 1,636 windows}
+\begin{center}\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Policy & +330 & +350 & +375 & Mean gap, +330 \\
+\midrule
+Budget threshold & 603 & 606 & 611 & 1,819.75 \\
+Numerical DP & 596 & 601 & 607 & 1,690.64 \\
+Four phases, 125 & 596 & 597 & 603 & 1,675.29 \\
+Four phases, 25 & 593 & 597 & 602 & 1,675.52 \\
+Monthly table & 590 & 596 & 600 & 1,683.40 \\
+Pay early & 576 & 581 & 589 & 1,505.81 \\
+Equal payments & 551 & 557 & 561 & 1,678.87 \\
+\bottomrule\end{tabular*}\end{center}
+\noteText{The three central columns count complete recoveries at each reserve. The last column values remaining missing shares at the final price, assigning zero to success. It excludes the value of unspent cash. Pay early fills each cap until done or out of cash. Equal payments allocate one twelfth of the initial budget per date, subject to the cap and stopping rule.}
+
+At 18,330 even a planner with hindsight succeeds in only 623 windows. The threshold, table and numerical program each recover all 550 feasible at 18,000. In the 73 newly feasible windows they succeed 53, 40 and 46 times. Both threshold and table succeed in 36, only the threshold in 17, only the table in four and neither in 16. The threshold's net advantage of 13 windows (0.79 percentage points of the full sample) lies entirely outside the original recovery mandate. Paying early leaves the smallest mean gap.
+
+\subsection*{8.2  The subset covered by the theorem}
+Of 1,067 windows inside the price band, 234 qualify at the original budget with actual gaps. None starts at exactly 18,000. Resetting the gap to 18,000 gives 316 windows satisfying all theorem conditions. With 330 extra, all three proposed rules, the threshold and the numerical program recover in all 316. Across all 1,636 standardized windows the threshold and table recover 723 and 709, respectively. Varying the initial gap alone therefore cannot explain the difference.
+
+\subsection*{8.3  Stress paths}
+The test set comprises 87 leaves of the lower-bound tree, 1,306 eligible paths among all $2^{11}$ combinations of extreme returns, 3,641 qualifying paths from 6,000 simulations, each using eleven independent uniform draws on $[-10\%,10\%]$, and 3,641 paths moved to the feasibility boundary. For the last group we interpolate conversions toward the all-rising price path until $H=K$ for $D=K$. The linear ratio inequalities are preserved, and conversions decrease coordinatewise. The new paths are paired with their originals.
+
+\clearpage\noindent\textbf{Table 5. Failures among 8,675 eligible stress paths}
+\begin{center}\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Policy & +329.6125 & +330 & +350 & +375 \\
+\midrule
+Budget threshold & 110 & 110 & 89 & 64 \\
+Numerical DP & 0 & 0 & 0 & 0 \\
+Four phases, 125 & 1 & 0 & 0 & 0 \\
+Four phases, 25 & 2 & 1 & 0 & 0 \\
+Monthly table & 0 & 0 & 0 & 0 \\
+Pay early & 1,524 & 1,524 & 1,436 & 1,340 \\
+Equal payments & 1,730 & 1,728 & 1,503 & 1,322 \\
+\bottomrule\end{tabular*}\end{center}
+\noteText{The first reserve reproduces an earlier numerical calibration. Counts describe this constructed collection. They have no interpretation as population failure probabilities.}
+
+At 330 the threshold misses 46 tree paths, three extreme paths and 61 boundary paths. The coarser four-phase rule passes all 8,675 tests. Nevertheless, the construction in Section 7.3 gives a further eligible path on which that same rule finishes 20 short at the last price. A separately constructed path leaves the finer rule 10 short. Neither is in Table 5. The certificates can detect failures that a finite stress test misses.
+
+\section*{9. Discussion and conclusion}
+For the saver in the opening example, the first two full purchases have a simple interpretation. Some future payments can be reduced without losing the chance to catch up. Each early omission uses up part of this flexibility. Tracking the total amount that still needs to be cut from a full schedule makes the cost of waiting visible.
+
+At 330 extra the table recovers on the path in Figure 2. With actual historical gaps the threshold completes thirteen more windows but leaves a mean terminal shortfall larger by 136.35. To check sensitivity to timing, take starts 18 months apart within each market. Across the 18 possible offsets, the threshold recovers more often in eleven, ties in six and recovers less often in one. Its net advantage ranges from $-1$ to $+2$ windows per offset. The offsets share data and do not provide independent trials.
+
+The reserve here finances purchases only. Household emergency savings, ability to sustain regular contributions and the desirability of restoring a risky position lie outside the model. A household whose missing units have appreciated may start with $D$ far above $K$. Scaling the example to such a household requires preserving the ratios among $D$, $K$ and the monthly cap. Actual orders can also involve a later execution price or a minimum trade size. The certificates assume exact arithmetic and execution at the observed price.
+
+The example establishes a narrow bound for the cost of a particular hand calculation. It leaves two open problems. First, is any causal policy substantially cheaper than the monthly table? Second, how does the cheapest simple rule change when the gap at resumption differs from the missed contributions? The finite-tree characterization permits both questions to be studied with the same hindsight test, although its general size bound grows exponentially.
+
+\clearpage
+\section*{Appendix A. The sharp affordability threshold}
+Measure payments and units in multiples of 1,875. Write $D_0=K_0=9.6$ and $W_0=12-s$, where $0\le s\le2.4$. For $s=0$ every cap can be filled. Suppose the rule fails for $s>0$. An affordable date must have a full payment, since otherwise the purchase completes recovery. On an unaffordable date the rule spends just enough to leave no more than the remaining capacity. Thus it exhausts cash. Exactly $m=\lceil s\rceil$ payments are below one. In order, these are $m-1$ zeros and a payment of $m-s$. Call the dates $J$. The first payment is full.
+
+For residual units $g$ and normalized cash $C$, an affordable full purchase satisfies $(g-q_t)/(C-1)\le g/C$ whenever $C>1$. A zero payment leaves this ratio unchanged. Hence at each reduced payment $q_t<c(s)=(D_0-1)/(11-s)$. Equality is affordable.
+
+\subsection*{A.1  A single path excluding every smaller reserve}
+Put $a=10/11$, $b=10/9$ and define
+\begin{align*}
+ T&=1+a+a^2+a^3+0.6a^4, & U&=0.4a^4+a^5+a^6,\\
+ c&=c(s),& z&=[D_0-1-(2+b+b^2)c]/T .
+\end{align*}
+Solving $Uz=sc$ gives $s_*=1392776000/768460851$. Evaluate $c,z$ at this root. The path and a limiting payment vector are
+\[
+ q^*=(1,c,c,bc,b^2c,z,az,\ldots,a^6z),\qquad
+ x^*=(1,0,2-s_*,1,\ldots,1).
+\]
+Direct substitution gives $a\le c\le b$ and $ab^2c\le z\le b^3c$. A planner paying one on dates one through nine and 0.6 on date ten earns $D_0$ by the definition of $z$. Also $x^*\cdot q^*=D_0$ by the root equation. If $s>s_*$ the second and third quotes are below $c(s)$. The buyer skips date two and pays at most $\max(0,2-s)<2-s_*$ on date three. Every later payment is at most one, so the buyer fails. At $s=s_*$ the rule buys at equality. The vector $x^*$ is used only for comparison.
+
+\subsection*{A.2  The binding case for sufficiency}
+For $s\le s_*$, Appendix B rules out all pairs of qualifying allocations $y$ and reduction dates $J$ except the allocation just described with $J=\{2,3\}$. In that case a failed payment vector dominates $x^*$ and $q_i\le q_i^*$ on dates one through five. Put $R=\sum_{j=0}^6 a^j/T>1$. The numbers
+\[
+ e_j=(x^*_{6+j}-R y_{6+j})a^j,\qquad 0\le j\le6,
+\]
+sum to zero and change sign once from negative to positive. Since $q_{6+j}/a^j$ is nondecreasing, subtracting a common value at the sign change gives $\sum_j e_j q_{6+j}/a^j\ge0$. Thus the last seven purchases earn at least $R$ times the planner's tail. Using the negative coefficients on the first five dates gives
+\[
+ x^*\cdot q\ge RD_0+\sum_{i=1}^5(x_i^*-R)q_i
+ \ge RD_0+\sum_{i=1}^5(x_i^*-R)q_i^*=D_0 .
+\]
+Equality on the right follows from the geometric tail of $q^*$. This contradiction establishes sufficiency, subject to the finite checks below. The cash reserve is $1875(2.4-s_*)$.
+
+\section*{Appendix B. Rational certificates for Theorem 2}
+\subsection*{B.1  Excluding all other threshold failures}
+For a fixed $m=1,2$, let $\bar s=\min(m,s_*)$ and $L=\mathbf 1-y$. Eligibility under $y$ and failure under $x$ imply
+\[
+ L\cdot q\le\sum_t q_t-D_0<(\mathbf 1-x)\cdot q
+ \le s c(s)\le\bar s c(\bar s).
+\]
+The first test proves $L\cdot q\ge\bar s c(\bar s)$ for a given $y$, simultaneously eliminating all choices of $J$. In the second test fix $J$ and let $P_i$ be the dates paid in full before $i\in J$. The preceding reduced payments were zero. The failed affordability comparison implies
+\[
+ \sum_{t\in P_i}q_t+(12-\bar s-|P_i|)q_i\le D_0.
+\]
+Use these inequalities together with $-y\cdot q\le-D_0$ to prove $x(\bar s)\cdot q\ge D_0$, where the last reduction date receives $m-\bar s$. The actual payment vector dominates $x(\bar s)$.
+
+For either test write the extra inequalities as $Mq\le h$, and the objective as $v\cdot q$. For any nonnegative multiplier vector $\lambda$,
+\[
+ v\cdot q\ge (v+M^\top\lambda)\cdot q-\lambda\cdot h .
+\]
+Set $w=v+M^\top\lambda$. To minimize $w\cdot q$ over the band, start with $u=w_{12}$ and replace $u$ by $w_i+\min(au,bu)$ for $i=11,\ldots,1$. Each suffix minimum scales with its first quote, so an endpoint minimizes the next linear term. Since $q_1=1$, the result minus $\lambda\cdot h$ is a lower bound. The file \texttt{dual10.json} stores multipliers in billionths. Verification uses fractions.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+Reduced dates & First test & Second test & Appendix A.2 & Total\\\midrule
+1 & 7,260 & 0 & 0 & 7,260\\
+2 & 35,200 & 1,099 & 1 & 36,300\\\bottomrule
+\end{tabular}
+\end{center}
+The counts exhaust $660\binom{11}{m}$ cases for each $m$.
+
+\subsection*{B.2  Fixed schedules}
+For the proposed schedule in \texttt{commit10.json}, take $v=x$ and include the 22 band inequalities in $M$ along with $-y\cdot q\le-D_0$. Bound each term $w_i q_i$ below using $a^{i-1}$ for nonnegative coefficients and $b^{i-1}$ otherwise. All 660 tests yield at least $D_0$. For the lower bound take the seven eligible paths $q^j$ in that file and their nonnegative weights $\ell_j$. Summing the required purchases and using $0\le x_i\le1$ yields
+\[
+ \sum_i x_i\ge D_0\sum_j\ell_j-\sum_i\left(\sum_j\ell_j q_i^j-1\right)_+ .
+\]
+Subtracting $D_0$ and multiplying by 1,875 gives the two outward-rounded bounds in Theorem 2. \hfill$\square$
+
+\section*{Appendix C. Reproducing the rule certificates}
+\subsection*{C.1  Failure families}
+For each column below, select the listed $R_t$ for dates three through eleven and set $R_{12}=0$. The signs $\sigma_t$ specify which side of a rounding cell to approach. Solve
+\[
+ S_t-Y_t=R_t-\sigma_t(L/2-10^{-5})
+\]
+for $d_t$ using the coefficients of the chosen rule. For a zero sign use the explicit replacement given below. Then apply Section 7.3, starting with $C_3=14250+E$ and $g_3=18000-1875(1+10/11)$.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{crr rr rr}\toprule
+ &\multicolumn{2}{c}{Monthly, 25}&\multicolumn{2}{c}{Four phases, 25}&\multicolumn{2}{c}{Four phases, 125}\\
+Date & $R_t$ & $\sigma_t$ & $R_t$ & $\sigma_t$ & $R_t$ & $\sigma_t$\\\midrule
+3 & 3725 & $+$ & 3825 & $+$ & 3375 & $+$\\
+4 & 2900 & 0 & 3125 & $+$ & 2625 & 0\\
+5 & 2475 & $+$ & 2700 & 0 & 2250 & $+$\\
+6 & 2125 & $+$ & 2375 & $+$ & 2000 & $+$\\
+7 & 1775 & $+$ & 2075 & $+$ & 1750 & $+$\\
+8 & 1425 & $+$ & 1650 & $-$ & 1375 & $-$\\
+9 & 1100 & $+$ & 1175 & $-$ & 1000 & $-$\\
+10 & 750 & $+$ & 800 & $+$ & 750 & $+$\\
+11 & 350 & $-$ & 475 & $+$ & 500 & $+$\\\bottomrule
+\end{tabular}
+\end{center}
+In column order the replacements are $d_4=1703.094$, $d_5=237.50001$ and $d_4=1763.8888$. Set $d_{12}=10^{-5}$. With the 25 grid let the planner spend $(0,1125,0)$ on dates two through four. With the 125 grid use $(1125,0,0)$. Pay the full cap elsewhere. The rational checker verifies all conditions at zero and the corresponding lower endpoint in Table 3. To obtain the two additional stress paths, use the two four-phase columns at $E=330$ and change only $d_{12}$ to 10 and 20 respectively. Eligibility is checked again by sorting the quotes.
+
+\subsection*{C.2  Upper certificates}
+The last column below reports the smallest stored planner shortfall on the side $d\ge0$, after the extra positive rescaling. A positive value excludes failure. It measures separation in the computed enclosure and has no interpretation as spare purchasing cash.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Rule & Reserve & Bins & Lower bound on $h$\\\midrule
+Monthly, 25 & 329.60 & 32 & 0.00611\\
+Monthly, 25 & 330 & 16 & 0.40609\\
+Four phases, 25 & 348.13 & 16 & 0.01801\\
+Four phases, 25 & 350 & 8 & 1.88443\\
+Four phases, 125 & 362.50 & 250 & 0.15106\\
+Four phases, 125 & 375 & 8 & 10.63446\\\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage\section*{Reproducibility and disclosures}
+The supplement separates the exact checks from the empirical exercise. Run \texttt{sh theory.sh} in the replication directory to check the tree, threshold and fixed schedules and reproduce the rule certificates. The tree file gives the parent index, conversion rate and two masses at each node. Internal masses start at zero. The checks for the main example use the files labeled 10.
+
+For the replay use \texttt{sh empirical.sh} with the directory of four matching data archives as its argument. Then run \texttt{python3 recovery.py manual/runs.csv} for the eligibility and offset comparisons. The manifest gives names, source links and file digests. Returns come from the US, Japan and Europe three-factor files and the emerging markets five-factor file. The archives and individual historical paths are excluded. The stress simulations use seed 3177 and 52 bisection steps. A residual below $10^{-7}$ units counts as recovery in the replay. All formal certificates are independent of this tolerance.
+
+OpenAI Codex assisted with research design, literature search, mathematical arguments, programming, verification, drafting and typesetting. This working paper has not undergone external peer review.
+
+\section*{References}
+\begingroup\small
+\setlength{\parindent}{-1.2em}\setlength{\leftskip}{1.2em}
+\setlength{\parskip}{7pt}
+Bemporad, A., M. Morari, V. Dua and E. N. Pistikopoulos (2002). The explicit linear quadratic regulator for constrained systems. \href{https://www.sciencedirect.com/science/article/pii/S0005109801001741}{\emph{Automatica} 38, 3--20}.
+
+Bertsimas, D., V. Goyal and X. A. Sun (2011). A geometric characterization of the power of finite adaptability in multistage stochastic and adaptive optimization. \href{https://dspace.mit.edu/entities/publication/8d7dd9b8-28e7-4100-ac14-2228c618f129}{\emph{Mathematics of Operations Research} 36, 24--54}.
+
+El-Yaniv, R., A. Fiat, R. M. Karp and G. Turpin (2001). Optimal search and one-way trading online algorithms. \href{https://doi.org/10.1007/s00453-001-0003-0}{\emph{Algorithmica} 30, 101--139}.
+
+French, K. R. \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html}{\emph{Data Library}}. Monthly factors, July 1990 through December 2025.
+
+Kirkby, J. L., S. Mitra and D. Nguyen (2020). An analysis of dollar cost averaging and market timing investment strategies. \href{https://www.sciencedirect.com/science/article/pii/S0377221720304082}{\emph{European Journal of Operational Research} 286, 1168--1186}.
+
+Schroeder, P. and I. Kacem (2022). Optimal solutions for online conversion problems with interrelated prices. \href{https://doi.org/10.1007/s12351-020-00548-8}{\emph{Operational Research} 22, 423--448}.
+
+Vald\'es-Prieto, S. and S. Leyton (2025). Inequality in pension contribution gaps. \href{https://www.sciencedirect.com/science/article/pii/S0927537125001319}{\emph{Labour Economics} 97}.
+
+Wang, Y., H. N. Sigaroudi, B. Sun, O. Ardakanian and X. Tan (2025). Knowing When to Stop Matters: A Unified Algorithm for Online Conversion under Horizon Uncertainty. \href{https://arxiv.org/abs/2502.03817}{arXiv:2502.03817}.
+\par\endgroup
+\end{document}

@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdfauthor={Yu Wang},pdftitle={How Quickly Does Funding Information Decay? Evidence from Cross-Venue Perpetual Futures}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\linespread{1.08}
+\newsavebox{\dataBox}
+\newenvironment{dataTable}[1]{\par\centering\small\renewcommand{\arraystretch}{1.18}\begin{lrbox}{\dataBox}\begin{tabular}{@{}#1@{}}\toprule}{\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\dataBox>\linewidth\resizebox{\linewidth}{!}{\usebox{\dataBox}}\else\usebox{\dataBox}\fi\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries How Quickly Does Funding Information Decay?\par\medskip\Large Evidence from Cross-Venue Perpetual Futures\par}
+\bigskip
+{\large Yu Wang}\\
+\textit{Independent Researcher}\\
+23 December 2026\quad $\cdot$ \quad Revised working paper
+\end{center}
+\begin{abstract}
+How quickly does recent funding history lose predictive value? I forecast daily funding spreads between perpetual futures on the same asset at different venues. Adding a pair's recent history to its expanding median and peer spreads reduces next-day mean absolute error by 13.07\% in a ten-venue panel and 14.70\% in a public panel. The gains fall to 6.28\% and 7.54\% on day two and to 2.84\% and 1.83\% on day seven. The decline persists when forecasts are matched to the same payment. The latest day accounts for most of the decline in a two-order decomposition. Against a benchmark already using seven daily lags, the next-day advantage is only 1.03\% and 0.23\%. A separate comparison with frozen coefficients finds that actual hourly funding history reduces next-day error by 0.0098 basis points relative to a synthetic eight-hour history. Evidence for additional information weakens when both histories enter together. The exercise leaves the causal effect of settlement frequency open.
+
+Keywords: perpetual futures, funding spreads, forecast horizons, market microstructure, missing outcomes
+
+JEL: G14, G17, C53
+
+AI disclosure: OpenAI Codex assisted with literature searches, research design, programming, statistical analysis, interpretation, drafting and preparation of the manuscript. The analysis includes AI-assisted code and manuscript revisions.
+
+\end{abstract}
+
+\section*{1   Introduction}
+
+A forecast of cumulative funding over a week may succeed because the first payment is easy to predict. It could have little to say about the seventh day. This distinction matters to a hedger deciding whether to maintain a position or revisit it after the next settlement. I compare separate future days using the same forecast origin, then hold the realized payment fixed and vary the lead time.
+
+Perpetual futures have no scheduled expiry. Funding transfers between long and short positions help anchor the contract to an underlying reference price. Under the usual sign convention, longs pay shorts when funding is positive. The difference between two venues' payments measures one component of the cash flow on offsetting positions.
+
+A persistent difference between trading venues complicates the interpretation of a good forecast. A venue that attracts leveraged buyers may regularly pay more funding than another venue. A forecast that only recovers that historical difference can beat zero. Funding conditions can also move together across assets on the same venues. To ask what recent history adds for a particular asset, I use both its longer-run spread and the funding of other assets available on that venue pair.
+
+The main comparison uses one information set to forecast several individual days. For each day, I estimate the change in absolute forecast error when recent own-pair funding enters the model. The difference between days one and seven measures attenuation without estimating a cutoff. This contrast also permits a conservative check for selection on future data availability. Even when a payment is missing, the distance between two forecasts bounds their absolute-loss difference.
+
+\subsection*{Why settlement design matters}
+
+Two contracts can use similar formulas and still record different funding histories. Suppose the premium moves across a threshold during an eight-hour interval. Applying the funding rule each hour and then adding the payments need not yield the same result as applying it to the average premium. The earlier operations can preserve variation lost in a longer average. I use hourly Hyperliquid premiums to distinguish an information comparison with a common realized target from a simulation that also changes future payments.
+
+The decline in forecast gains is concentrated in the most recent daily observation. Averaging premiums before computing payments modestly worsens a particular next-day forecast, but combining both histories yields less conclusive evidence. An experiment that also changes future payments gives different results under different information delays. The data support a forecasting result. They leave the effect of changing the contract unresolved.
+
+\section*{2   Related research and scope}
+
+Inan (2026) studies next-settlement forecasts for Bitcoin contracts on Binance and Bybit using double autoregressive models. Liu (2026) studies the forecastability of cross-venue funding spreads and whether expected receipts cover execution costs. These studies motivate the choice of settled payments as a forecasting target. Their benchmarks, loss functions and horizons differ from those used here. This study does not claim superior performance over their published models.
+
+Zhivkov (2026) studies persistence, mean reversion and the convergence of funding spreads. A spread's autoregressive half-life and the horizon profile of incremental forecast accuracy answer different questions. A stable level can sustain a useful forecast even when recent deviations add little. I condition on the estimated historical level and allow slopes to vary by horizon. Breitung and Knüppel (2021) develop tests of predictive content at long horizons. I report paired differences at selected horizons and do not estimate a formal forecastability boundary.
+
+\subsection*{Market structure and measurement}
+
+Lau (2026) studies differences between Hyperliquid and centralized venues. I reuse the public archive accompanying that study, construct a panel of daily cross-venue differences, and build new forward targets and estimation windows. Evidence from that archive is a separate data exercise relative to the ten-venue sample. It is a reanalysis of existing observations and cannot count as independently collected evidence relative to Lau.
+
+He, Wang and Zhang (2026) examine how interval averaging, funding rules and constrained arbitrage affect feedback. Lim (2026) reconstructs funding from premiums and applies an alternative rule to an observed premium path. Erez and Smirnov (2026) examine the timing of funding information and rule changes across venues. These studies make clear that a formula substitution alone cannot establish novelty or an equilibrium effect.
+
+A particularly close antecedent is a public research note by molinamanlio (2026, section 3 and technical appendix 8.3). It applies the adjustment once to the average premium and compares mean payments. I use the same basic transformation. The additional question is whether it changes out-of-sample errors at different horizons when the realized target stays fixed.
+
+An earlier online research note (Funding Spy, 2026) compared forecasts of cumulative funding across horizons. It informed the hypotheses and used overlapping calendar dates. This paper changes the target, rebuilds the panel and adds peer controls, bounds for missing outcomes and a later evaluation of the rule comparison. The horizon choice and the decomposition in Section 5.1 are exploratory. No tests were publicly preregistered.
+
+\section*{3   Data and construction}
+
+For each asset, I subtract the day's settled rates on venue B from those on A, summing each leg separately. Multiplying decimal rates by 10,000 gives basis points. One basis point (bp) is 0.01\% of the reference notional. Alphabetical venue order fixes the sign in the main panels. The rule exercise always subtracts centralized funding from Hyperliquid funding. No future spread determines that ordering. Each observation is a pair at one forecast origin. The same contract can occur in many pairs.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small\textbf{Table 1. Common support for the horizon comparison}
+
+
+\begin{dataTable}{lrr}
+Measure & Funding Spy & Lau archive \\\midrule
+Venues & 10 & 3 \\
+Asset codes & 328 & 4 \\
+Distinct contract pairs & 2,020 & 12 \\
+First forecast origin & 1 Jun 2026 & 1 Jan 2024 \\
+Last forecast origin & 24 Nov 2026 & 17 Oct 2025 \\
+Origin dates & 177 & 656 \\
+Pair-days & 110,528 & 7,536 \\
+\end{dataTable}
+\end{minipage}\par\medskip
+
+{\small Note. All three target days use the same rows within each column. The table covers the 28-day design. The rule experiment uses a different subset and date range.\par}
+
+The Funding Spy export spans 14 November 2025 to 22 December 2026 and includes 2,195,393 settlement records. Venues are Aster, Binance, BingX, Bitget, Bybit, Gate, HTX, KuCoin, MEXC and OKX. Filters retain USDT-quoted perpetuals with unit factor one and exclude known inverse contracts, classified equities and commodities, empty asset codes and ambiguous within-venue mappings. Unknown classifications remain. A code match does not guarantee economic identity.
+
+I group settlements into UTC days ending at midnight, including the closing boundary. A valid market-day has exactly the aligned timestamps of a one-, two-, four- or eight-hour schedule. No missing day is filled with zero. Systematic omissions can mimic a slower schedule. A separate reconstruction by timestamp counts and alignment matched all 370,575 valid market-days. Only 63,083 of the 110,528 evaluation rows have both legs classified as crypto. Scoring those rows alone gives a day-one minus day-seven gain of 0.140 bp. The public panel uses BTC, ETH, SOL and DOGE on Binance, Bybit and Hyperliquid. It uses calendar-day sums from the archive for the centralized venues and sums of three or 24 records per day for Hyperliquid. Its midnight convention differs from the first panel. The two columns cover different calendar periods, assets and institutions. Differences in magnitude cannot be attributed to any one of them.
+
+\section*{4   Forecast design and inference}
+
+At the midnight immediately following history day \(t\), I use spreads through \(t\) to predict the single daily spread \(S_{i,t+h}\) for \(h=1,7,28\). Table 1 labels each origin by the date of that midnight. For example, at 00:00 UTC on 1 June, the first target covers the next 24 hours. Funding Spy excludes the opening midnight and includes the closing one. The public panel includes the opening midnight and excludes the closing one. Its first target can therefore contain a payment at the forecast boundary. Later forecasts use no intervening payments. The archive does not record first availability, revisions or execution latency.
+
+\subsection*{Nested information sets}
+
+The reference is the expanding median of the pair's spreads through t, with at least 60 observed days. On each day I also form the median spread across other assets trading on the same pair of venues. I exclude asset i and require at least two peers. Peers need only be observable on that day. For both own and peer series the recent features are the last value, 14-day mean and 14-day median, using consecutive days.
+
+The baseline contains the slow reference and the three peer features. The expanded specification adds the three own features. For each horizon I estimate pooled linear forecasts without an intercept by minimizing mean absolute loss, with equal weight on each training date and equal weight on available pairs within that date. Estimation uses a smooth approximation to absolute loss, the square root of squared error plus 10 to the power of minus ten in squared bp. Scoring uses exact absolute loss. Separate panel-specific fits pool all pairs within each panel. There are no venue or asset dummy variables. The expanding median is a time-varying control, not a fixed effect.
+
+At the beginning of each month the models are refitted on expanding histories. The last day of the full 28-day training outcome window must precede that month. The main comparison requires complete outcomes throughout the next 28 days to equalize composition across horizons. Section 6 separately admits candidates with incomplete outcomes.
+
+\subsection*{Paired inference}
+
+For each date, average the absolute error of the baseline minus that of the expanded forecast across eligible pairs. Write G(h) for the time average of this daily difference. Positive values represent improvement. The main contrast is G(1) minus G(7), in bp. Percentage improvements divide G(h) by the corresponding baseline error.
+
+I resample whole dates in circular blocks of 28 days, retaining shared legs, cross-sectional shocks and overlapping outcomes. I draw 5,000 samples of the original length with uniformly sampled block starts and report percentile intervals. Two-sided p-values count absolute deviations from the sample estimate at least as large as its absolute value, adding one to both count and denominator. Section 8 adjusts the three later tests as one family. Other intervals are pointwise, with no correction across exploratory choices. The inference conditions on fitted forecasts. With 177 dates the main panel contains only about six 28-day blocks. Large pair counts cannot compensate for that limitation.
+
+\section*{5   Results across forecast horizons}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small\textbf{Table 2. Incremental value of recent own-pair history}
+
+
+\begin{dataTable}{lrrr}
+Panel and horizon & Baseline MAE & Gain in bp & Gain in \% \\\midrule
+Funding Spy, day 1 & 1.842 & 0.241 & 13.07 \\
+Funding Spy, day 7 & 1.820 & 0.052 & 2.84 \\
+Funding Spy, day 28 & 1.773 & 0.006 & 0.34 \\
+Public, day 1 & 2.188 & 0.322 & 14.70 \\
+Public, day 7 & 2.313 & 0.042 & 1.83 \\
+Public, day 28 & 2.456 & -0.006 & -0.26 \\
+\end{dataTable}
+\end{minipage}\par\medskip
+
+{\small Note. Baseline MAE is measured in bp. Percentage gains use unrounded losses. Each date receives the same weight.\par}
+
+The difference in gains between days one and seven is 0.189 bp in Funding Spy, with a 95\% interval of [0.140, 0.239]. In the public panel it is 0.279 bp [0.154, 0.428]. With 56-day blocks the corresponding intervals are [0.134, 0.249] and [0.138, 0.466]. Both panels show considerable attenuation. In the public panel the interval for the day-seven gain itself includes zero. The cross-horizon difference and the level at the later horizon are distinct tests.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{horizons.pdf}
+\par\smallskip{\small \textbf{Figure 1.} Reduction in forecast error from adding recent own-pair history. Points show separate fits at days 1 through 7, 14, 21 and 28. Lines join estimates. Bars are pointwise 95\% intervals from 28-day blocks. Both panels use the same scale.\par}
+\end{minipage}\par\medskip
+
+\textbf{When does the gain fall?} In an exploratory extension I refit the models on the same rows at seven additional horizons (Figure 1). By day two, the percentage gains are 6.28\% and 7.54\%, respectively. From day one to day two the gain falls by 0.125 bp [0.088, 0.165] in Funding Spy and 0.153 bp [0.082, 0.238] in the public panel. This first step accounts for 66\% and 55\% of the respective declines through day seven, measured in bp.
+
+Even omitting day one, the day-two minus day-seven contrast is 0.064 bp [0.049, 0.082] and 0.127 bp [0.060, 0.207], respectively. The decline therefore persists when both targets exclude the forecast boundary. These paired intervals condition on the fitted models. They do not identify an expiry date for the signal.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small\textbf{Table 3. Sensitivity of the day-one minus day-seven contrast}
+
+
+\begin{dataTable}{lrr}
+Specification & Funding Spy & Public \\\midrule
+Common 28-day sample & 0.189 & 0.279 \\
+Pairs present on every evaluation date & 0.147 & 0.079 \\
+One additional day of information delay & 0.066 & 0.122 \\
+Absolute errors capped at 10 bp & 0.129 & 0.220 \\
+Seven-day outcome requirement and refit & 0.211 & 0.270 \\
+\end{dataTable}
+\end{minipage}\par\medskip
+
+The contrast falls when the latest observation is withheld. This is consistent with a short-lived component. The delay exercise shifts all inputs back one day and rechecks eligibility, so some composition change is possible. Requiring both legs to have followed an eight-hour schedule for the preceding 14 days still gives a contrast of 0.119 bp in Funding Spy.
+
+Two comparisons clarify what drives the result. First, keep the same baseline and replace the three own-history summaries in the expanded model with seven separate daily spreads ending at \(t\). In this exploratory check the percentage gain falls from 12.40\% to 1.51\% in Funding Spy and from 14.86\% to 1.55\% in the public panel between days one and seven. The paired declines are 0.201 bp [0.152, 0.251] and 0.289 bp [0.151, 0.460].
+
+Second, give the benchmark itself the expanding median and seven own lags, without peer controls. Comparing the original expanded model against this alternative measures the relative performance of two forecasting rules that both use recent own history. The original model's day-one advantage is 1.03\% in Funding Spy and 0.23\% in the public panel. The latter interval includes zero. The day-one minus day-seven advantage is now \(-0.014\) bp [\(-0.027\), \(-0.001\)] and \(-0.013\) bp [\(-0.050\), 0.016]. The evidence for decay concerns the value of introducing recent own history into the specified baseline. It does not extend to a general advantage over models that already use it.
+
+\subsection*{5.1   Which observations account for the decline?}
+
+The latest payment also enters both 14-day summaries. To separate the inputs, I refit the models using two disjoint blocks of recent history. L is the latest day. M contains the mean and median of the preceding 13 days. The expanding median and peer controls remain in every model. The split excludes the latest day from M but does not remove it from the common expanding median. The exercise measures the value of specifying L explicitly.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small\textbf{Table 4. Day-one minus day-seven gain by entry order, bp}
+
+
+\begin{dataTable}{lrr}
+Additional information & Funding Spy & Public \\\midrule
+Latest day, added first & 0.2032 & 0.2797 \\
+Latest day, added after M & 0.1628 & 0.2256 \\
+Earlier summaries, added first & 0.0274 & 0.0523 \\
+Earlier summaries, added after L & \(-\)0.0130 & \(-\)0.0019 \\
+Latest day, average over orders & 0.1830 & 0.2526 \\
+Earlier summaries, average over orders & 0.0072 & 0.0252 \\
+\end{dataTable}
+\end{minipage}\par\medskip
+
+{\small Note. For each model comparison, subtract the reduction in day-seven loss from the reduction in day-one loss. Averaging over the two orders allocates the joint contrast exactly before rounding. The modified summaries change the joint model slightly relative to Table 2.\par}
+
+The latest day's average contribution has a 95\% interval of [0.136, 0.231] bp in Funding Spy and [0.134, 0.397] in the public panel. The intervals for the earlier summaries are [-0.001, 0.016] and [-0.008, 0.056]. These are contributions to the decline. Earlier observations can still be useful at both horizons.
+
+\subsection*{Holding the payment fixed}
+
+Day one and day seven at a common origin face different realized shocks. For a second comparison, I match the original forecasts by pair and payment date. The day-one forecast now uses six more days of history than its day-seven counterpart. The contrast is 0.187 bp [0.135, 0.242] on 98,277 matched rows in Funding Spy and 0.277 [0.153, 0.421] on 7,416 public rows. The estimates are close to the original results despite the change in conditioning. Month boundaries can also bring a model refit between the two forecasts.
+
+\subsection*{5.2   How stable is the comparison?}
+
+Correlated exposures and changes in sample composition can make row counts misleading. The daily number of eligible Funding Spy pairs ranges from 275 to 1,940. Time weighting limits the influence of the largest cross sections. It cannot remove changes in the type of contract that enters the sample.
+
+The pooled median absolute day-one spread is 0.950 bp in Funding Spy and 1.385 bp in the public sample. The respective 99th percentiles are 17.93 and 20.20 bp. Capping forecast errors at 10 bp reduces the contrast in both panels (Table 3). Large errors contribute to the decline without accounting for all of it.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small\textbf{Table 5. Sensitivity to calendar grouping, bp}
+
+
+\begin{dataTable}{lrr}
+Statistic for the main contrast & Funding Spy & Public \\\midrule
+Mean across dates & 0.189 & 0.279 \\
+Smallest of seven weekday estimates & 0.126 & 0.147 \\
+Largest of seven weekday estimates & 0.291 & 0.362 \\
+Smallest of six period means & 0.102 & 0.064 \\
+Largest of six period means & 0.305 & 0.923 \\
+Equal-period mean & 0.189 & 0.278 \\
+Six-period t range & [0.105, 0.272] & [-0.058, 0.615] \\
+\end{dataTable}
+\end{minipage}\par\medskip
+
+{\small Note. Each weekday estimate restricts origins to one weekday. Periods are six consecutive groups of dates of nearly equal size. The t range is the mean of the six estimates plus or minus 2.571 times their sample standard deviation divided by the square root of six.\par}
+
+All six period means are positive in both panels, but the public panel's largest estimate is more than fourteen times its smallest. The public t range includes zero. Treating period means as independent estimates is a rough stress test. Adjacent periods share training data and potentially common shocks, and six groups provide a weak basis for distributional inference. The sign of the observed decline is more stable than its size or the strength of statistical evidence.
+
+\subsection*{What the peer control leaves out}
+
+The peer statistic uses at most three other assets per venue pair in the public panel. It can miss differences in exposure to market-wide shocks. A model using more assets may measure those shocks more accurately, but the composition of the median can itself shift. A positive gain identifies incremental predictive performance relative to the chosen controls. It cannot establish that the information arose from asset-specific trading pressure.
+
+\section*{6   Selection on future coverage}
+
+Common support simplifies horizon comparisons but can select contracts with unusually stable liquidity or reliable reporting. I therefore return to all pairs satisfying the historical requirements for which the archive extends at least 28 calendar days beyond the origin. This raises the main panel from 110,528 to 119,824 candidate pair-days. The public set rises from 7,536 to 7,760. The main panel lacks 455 outcomes for day one, 985 for day seven and 2,319 for day 28. Each of these days has eight missing public observations.
+
+\subsection*{A bound requiring no imputed payment}
+
+For fixed forecasts f and g and any realized spread y, the reverse triangle inequality gives
+
+\[-|f-g|\leq |y-f|-|y-g|\leq |f-g|.\]
+
+The right inequality follows by writing y - f as the sum of y - g and g - f. Interchanging the forecasts gives the other side. When y is unavailable, I retain the candidate and substitute the two limits for the unknown loss difference. When y is observed, both endpoints equal the observed difference. The resulting daily averages bound the gain for the candidate set.
+
+For the contrast I subtract the day-seven upper endpoint from the day-one lower endpoint to obtain a lower bound, and reverse these choices for the upper bound. This is conservative because different pairs can share an unobserved settlement. Their extreme assignments need not be jointly attainable.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small\textbf{Table 6. Bounds on the decline in forecast gains, in bp}
+
+
+\begin{dataTable}{lrr}
+Training rule & Funding Spy & Public \\\midrule
+Complete windows for training & [0.187, 0.217] & [0.278, 0.281] \\
+Available label at each horizon & [0.189, 0.219] & [0.268, 0.271] \\
+\end{dataTable}
+\end{minipage}\par\medskip
+
+{\small Note. These ranges describe missing outcomes conditional on the forecasts. They are not sampling confidence intervals.\par}
+
+The second row refits each model using only the availability and maturity of its own target. The 95\% block intervals for the lower endpoints are [0.143, 0.237] and [0.145, 0.417]. Missing labels alone would have difficulty reversing the sign. This argument requires a well-defined payment and valid historical inputs. It cannot reconstruct a terminated contract, repair an incorrect asset match, or reveal markets missing from the archive altogether.
+
+\section*{7   A settlement mechanism}
+
+The Hyperliquid funding rule offers a way to examine how a market can preserve information in a payment history. Let P denote the hourly premium in bp. For the observations analyzed here, the eight-hour equivalent rate F and the hourly payment are given by
+
+\[ F(P)=1+\max(P-6,0)-\max(-4-P,0),\qquad \text{hourly rate}=F(P)/8.\]
+
+This is the premium plus the difference between 1 and the premium truncated to the range from -5 to 5 (Hyperliquid, n.d.). When P lies between -4 and 6, the equivalent rate remains at 1 bp. Consider an interval with four hourly premiums of 0 and four of 8. Applying the formula to each hour gives a total of 2 bp. Averaging first gives a premium of 4 and a payment of 1 bp.
+
+\subsection*{Why the order can matter}
+
+For any block of eight hourly premiums the difference between the two payments is the average of F(P) minus F at the average premium. It equals the averaging gap for max(P - 6, 0) less the averaging gap for max(-4 - P, 0). Each gap is nonnegative by convexity. Their difference can have either sign. If all observations lie in a single linear region, the difference is zero. Crossing a threshold can therefore leave information about within-block dispersion in realized funding, even if the mean premium is unchanged.
+
+\subsection*{Reconstruction}
+
+The exercise uses BTC, ETH, SOL and DOGE on Hyperliquid against Binance and Bybit. The observed daily centralized payments remain unchanged. I exclude 2023 from the formula analysis because the current mapping fails to reproduce part of that history. Across 86,204 recorded asset-hours from January 2024 through 16 June 2026, the largest absolute reconstruction discrepancy is approximately 0.0000005 bp. This verifies the mapping from recorded premiums, not the underlying order-book sampling.
+
+Within each complete UTC day, I group the premiums into three nonoverlapping blocks beginning at hours 0, 8 and 16. In the initial sample, the mean absolute daily difference between the observed and pooled calculations is 0.384 bp across four assets. About 74\% of asset-days have a nonzero difference. The pooled calculation is synthetic. It does not reproduce the full contract of another venue or any behavioral response to a new rule.
+
+\section*{8   Keeping actual future payments fixed}
+
+In the first comparison both models predict the same realized daily spread. Both use the actual expanding median. One uses the last value, 14-day mean and 14-day median of actual daily spreads. The other computes those three features after replacing the Hyperliquid leg with the eight-hour pooled calculation. The two models have the same number of parameters. It does not test whether one history adds information conditional on the other.
+
+A second comparison changes both inputs and targets. For each payment convention, I measure how much recent history adds to that convention's expanding median. I then compare the day-one minus day-seven gains across conventions. This statistic can change because the realized payment itself changes. It does not isolate information about a common target.
+
+\subsection*{An evaluation with fixed coefficients}
+
+Initial evaluation runs from 1 July 2024 to 17 October 2025. A missing hour rules out 42 origins under the common-window requirement, leaving 432 dates and 3,456 pair-days. Calendar blocks retain the gap. Monthly refits use the same 28-day separation as in Section 4. After inspecting those results, I specified three comparisons internally and froze coefficients using only windows fully mature before 14 November 2025. The later evaluation has 188 origins through 20 May 2026 and 1,504 pair-days. Historical inputs continue to update. Some dates overlap other analyses. This is a later-period check within the public archive.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small\textbf{Table 7. The information comparison and the payment simulation}
+
+
+\begin{dataTable}{lrrr}
+Gain or contrast, bp & Initial & Later & Adjusted p \\\midrule
+Actual target, day 1 & 0.02159 & 0.00976 & 0.0006 \\
+Actual target, day 1 minus day 7 & 0.02468 & 0.00883 & 0.0044 \\
+Changed targets, difference in decay & 0.06734 & 0.00200 & 0.6673 \\
+\end{dataTable}
+\end{minipage}\par\medskip
+
+{\small Note. Holm adjustment covers the three later-period tests. A positive number favors the history produced under hourly calculation or a larger decline under that convention.\par}
+
+The later first-day gain of 0.00976 bp [0.00515, 0.01459] is 0.78\% of baseline error. The interval for its decline by day seven is [0.00315, 0.01412]. In contrast, the changed-target estimate has an interval of [-0.00688, 0.01024]. Thus the decline in the initial simulation does not replicate under the original timing. In an additional exploratory comparison controlling for the other assets, the fixed-target first-day gain falls to 0.00739 bp.
+
+\subsection*{8.1   What does the rule comparison establish?}
+
+Replacing one history by another changes the regressors, even when the target stays fixed. To test the stronger claim of additional information, I augment the pooled-history model with the differences between actual and pooled values of its three recent features. This nests both sets of features. In the later period the next-day gain falls to 0.00442 bp with a 95\% block interval of [-0.00175, 0.00987]. The corresponding decline by day seven is 0.00191 bp [-0.00376, 0.00703]. A positive result for choosing between two models therefore does not carry over reliably to combining them.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small\textbf{Table 8. Alternative estimation and information timing}
+
+
+\begin{dataTable}{lrr}
+Later comparison, bp & Original timing & Extra day of delay \\\midrule
+Fixed target, day 1 & 0.00976 & 0.00775 \\
+Fixed target, day 1 minus day 7 & 0.00883 & 0.00460 \\
+Changed targets, difference in decay & 0.00199 & 0.00944 \\
+\end{dataTable}
+\end{minipage}\par\medskip
+
+{\small Note. These estimates use a separate implementation that reads raw archive files and solves the dual linear program for absolute loss. All training dates in this comparison have eight pairs. Point estimates differ slightly from Table 7 because the main solver smooths the absolute loss. Both columns evaluate the same 188 dates.\par}
+
+To examine timing, I shift each input back one full day and re-estimate the models before the same cutoff. The later fixed-target contrast remains positive, but is roughly half its original size. For a second uncertainty calculation I use daily loss differences and a Bartlett long-run variance estimate with 28 lags. The approximate 95\% normal interval for the delayed contrast is [0.00068, 0.00852] bp. These checks are exploratory and outside the three-test family in Table 7.
+
+This calculation uses Bartlett weights of 1 minus the lag divided by 29. Unlike the circular bootstrap, it does not connect the last observation back to the first. Both approaches treat the fitted forecasting rules as given.
+
+The changed-target estimate rises to 0.00944 bp [0.00380, 0.01507] with delayed inputs. This sensitivity weakens the case for a stable mechanism. The synthetic path holds behavior fixed, and a venue changing its contract could alter demand and liquidity as well as payments. Neither timing convention identifies that response.
+
+\section*{9   Economic magnitude and limitations}
+
+\noindent\begin{minipage}{\linewidth}\includegraphics[width=\linewidth]{mechanism.png}
+
+{\small \textbf{Figure 2.} Daily MAE reductions in bp. Bars show pointwise 95\% intervals with 28-day blocks. The panels have different scales. The difference within each series is day one less day seven.\par}\end{minipage}
+
+\subsection*{Turnover and gross funding}
+
+A sign-based diagnostic gives each evaluable pair an equal share of one leg's notional budget. A positive spread forecast assigns the short side to A and the long side to B. A negative forecast reverses the position and a zero forecast leaves that allocation unused. Turnover sums absolute position changes on both legs, including entry and exit, without netting across pairs.
+
+Relative to the peer baseline, adding own history raises average gross daily funding by 0.549 bp and 0.219 bp in the two panels. Additional turnover is 0.470 and 0.280 per unit of the one-leg budget. Dividing these quantities gives illustrative break-even costs of 1.17 and 0.78 bp per unit traded. At an assumed cost of 1 bp, the respective incremental differences are 0.079 and -0.061 bp per day. Even small differences in assumed costs can reverse the ranking.
+
+These calculations use retrospectively evaluable pairs. They omit executable quotes, basis changes, collateral constraints, borrowing, liquidation and execution delays. They cannot establish investable returns. Similarly, a peer median cannot absorb every common risk exposure. Local demand, constrained arbitrage and trading frictions remain possible explanations for persistence.
+
+\subsection*{Conclusion}
+
+Relative to the expanding median and peer controls, over half of the observed decline in gain through day seven occurs by day two in both panels. The latest spread accounts for most of the decline in the decomposition. The sign survives matching by payment date, although magnitudes vary across periods. Actual funding history modestly outperforms one synthetic alternative. Evidence that it adds information beyond that alternative is weaker, and the causal effect of a different settlement rule remains open.
+
+\section*{References and research materials}
+
+Breitung, J., and M. Knüppel (2021). How far can we forecast? Statistical tests of the predictive content. Journal of Applied Econometrics. \href{https://doi.org/10.1002/jae.2817}{doi:10.1002/jae.2817}.
+
+Erez, E., and M. Smirnov (2026). Perpetual Futures and Their Arbitrage on Decentralized and Centralized Venues. \href{https://ssrn.com/abstract=7550140}{SSRN 7550140}.
+
+Funding Spy (2026). \href{https://ai.smallyu.net/2026/11/23/funding-rate-forecast-backtest/}{Multi-horizon predictability of perpetual funding rates} [in Chinese]. Online research note, November 23.
+
+He, S., S. Wang, and T. Zhang (2026). A Shared Template Without Shared Feedback: Funding Rates in Cryptocurrency Perpetual Futures. \href{https://ssrn.com/abstract=6185958}{SSRN 6185958}.
+
+Hyperliquid (n.d.). \href{https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding}{Funding}. Protocol documentation, accessed December 22, 2026.
+
+Inan, E. (2026). Predictability of funding rates. International Review of Financial Analysis 119, 105464. \href{https://doi.org/10.1016/j.irfa.2026.105464}{doi:10.1016/j.irfa.2026.105464}.
+
+Lau, T. (2026). The Funding Carry and a Cross-Venue Spread on Perpetual Futures: A Significance-Tested Study of Hyperliquid and Centralized Venues. \href{https://ssrn.com/abstract=6993978}{SSRN 6993978}. Replication archive, \href{https://doi.org/10.5281/zenodo.20938723}{doi:10.5281/zenodo.20938723}.
+
+Lim, B. C. (2026). The Perpetual That Rarely Pays: Funding Deadbands and Basis Discipline in the First CFTC-Regulated Perpetual Futures Market. \href{https://ssrn.com/abstract=7098201}{SSRN 7098201}.
+
+Liu, H. (2026). When Is a Cross-Venue Funding-Rate Spread Worth Trading? Public-Data Evidence on Forecastability and Cost Coverage. \href{https://ssrn.com/abstract=7685242}{SSRN 7685242}.
+
+molinamanlio (2026). \href{https://github.com/molinamanlio/perp-funding-study}{Perpetual funding on Hyperliquid and Binance: is there a carry to capture?} Public research note, September 15, section 3 and technical appendix 8.3.
+
+Zhivkov, P. (2026). The Two-Tiered Structure of Cryptocurrency Funding Rate Markets. Mathematics 14(2), 346. \href{https://www.mdpi.com/2227-7390/14/2/346}{Publisher record}.
+
+\subsection*{Data access and reproducibility}
+
+The public exercise transforms Lau's CC BY 4.0 archive, using the original funding CSV files, a restricted calendar and newly estimated forecasts. The separate version 2 replication scripts read the unmodified archive and reproduce the public peer, bounds, mechanism and turnover analyses. The ten-venue export is separate and is not included in the public replication package. Redistribution permissions for that snapshot have not been established. The public archive is identified by the DOI above. The original ten-venue export is required to reproduce the other panel.
+
+The accompanying supplement adds \texttt{recompute.py} for Figure 1 and the seven-lag expansion, with the reported estimates in \texttt{estimates.csv}. It uses the prepared version 2 inputs. The additional horizons and model comparisons are exploratory.
+\end{document}
