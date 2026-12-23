@@ -1,15 +1,16 @@
 # Yu Wang · Working papers
 
-[Browse papers](https://smallyunet.github.io/papers/) · [BibTeX](docs/cite) · [PDF checksums](docs/SHA256SUMS)
+[Browse papers](https://research.smallyu.net/) · [BibTeX](docs/cite) · [PDF checksums](docs/SHA256SUMS)
 
 These working papers are ordered by the date of the first draft. Each PDF points to the latest public revision. Dates refer to manuscripts and do not indicate journal publication or peer review.
 
 | First draft | Revised | Paper | Materials |
 |---|---|---|---|
-| 2026-12-23 | 2026-12-23 | [Catching Up After Missed Contributions](https://smallyunet.github.io/papers/pdf/missed-contributions.pdf) | [Source, checks and worksheet](papers/missed-contributions) |
-| 2026-12-22 | 2026-12-23 | [How Quickly Does Funding Information Decay?](https://smallyunet.github.io/papers/pdf/information-decay.pdf) | [Source and public replication](papers/information-decay) |
-| 2026-12-21 | 2026-12-23 | [Sharp Coverage Bounds for Overlapping Backtests](https://smallyunet.github.io/papers/pdf/overlapping-backtests.pdf) | [Source and replication](papers/overlapping-backtests) |
-| 2026-12-20 | 2026-12-23 | [Performance Reversals in Value Averaging](https://smallyunet.github.io/papers/pdf/value-averaging.pdf) | [Source and replication](papers/value-averaging) |
+| 2026-12-23 | 2026-12-23 | [How Deep Must a Funding Leaderboard Be?](https://research.smallyu.net/pdf/funding-leaderboards.pdf) | [Source and replication](papers/funding-leaderboards) |
+| 2026-12-23 | 2026-12-23 | [Catching Up After Missed Contributions](https://research.smallyu.net/pdf/missed-contributions.pdf) | [Source, checks and worksheet](papers/missed-contributions) |
+| 2026-12-22 | 2026-12-23 | [How Quickly Does Funding Information Decay?](https://research.smallyu.net/pdf/information-decay.pdf) | [Source and public replication](papers/information-decay) |
+| 2026-12-21 | 2026-12-23 | [Sharp Coverage Bounds for Overlapping Backtests](https://research.smallyu.net/pdf/overlapping-backtests.pdf) | [Source and replication](papers/overlapping-backtests) |
+| 2026-12-20 | 2026-12-23 | [Performance Reversals in Value Averaging](https://research.smallyu.net/pdf/value-averaging.pdf) | [Source and replication](papers/value-averaging) |
 
 ## Replication
 
@@ -17,6 +18,7 @@ Each paper has a self-contained LaTeX source directory. The figures are included
 
 For the three investment papers, each row of `monthly.json` gives the local filename, source URL and SHA-256 digest of a Kenneth French Data Library archive. Value averaging also uses Bitstamp responses listed in `crypto-source.json`. Place the unmodified inputs under the specified filenames in `replication/data/`. The original URLs may now return a different vintage. A checksum mismatch means the input has changed and the exact historical calculations cannot be verified with that file.
 
+- **Funding leaderboards** — Follow the [replication guide](papers/funding-leaderboards/replication/README.md) to check the bounds and reproduce the search and portfolio comparisons from the bundled prefixes and aggregates. The original market snapshots are excluded.
 - **Missed contributions** — Use a C++17 compiler with 128-bit integer support. Run `sh theory.sh` without market data. With the four ZIP files, run `sh empirical.sh data`, then `python3 recovery.py manual/runs.csv`. Compare the two resulting breakdowns with [expected](papers/missed-contributions/replication/expected). The [Chinese worksheet](papers/missed-contributions/worksheet.html) can be opened locally.
 - **Funding spreads** — Follow the [public data instructions](papers/information-decay/replication/README.md) to obtain Tony Lau’s archive. Run `sh public.sh` and then `python3 ../supplement/recompute.py .`. Compare the public rows to [the horizon estimates](papers/information-decay/supplement/estimates.csv). The separate ten-venue snapshot is excluded. The public scripts alone cannot reproduce that panel.
 - **Overlapping backtests** — Run `sh reproduce.sh` with the US monthly ZIP. The last step checks numerical entries against the LaTeX manuscript.

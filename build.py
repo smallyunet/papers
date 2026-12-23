@@ -25,7 +25,7 @@ def compile_paper(slug, offline):
 
 DOCS = ROOT / 'docs'
 REPO = 'https://github.com/smallyunet/papers'
-SITE = 'https://smallyunet.github.io/papers/'
+SITE = 'https://' + (DOCS / 'CNAME').read_text(encoding='utf-8').strip() + '/'
 
 
 def catalog():

@@ -1,0 +1,568 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdfauthor={Yu Wang},pdftitle={How Deep Must a Funding Leaderboard Be? Sharp Bounds for Disjoint Trades}}
+\linespread{1.08}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}{Proposition}
+\newcommand{\note}[1]{\par\smallskip{\small\noindent #1\par}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\tabtitle}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newenvironment{tbl}[1]{\par\begingroup\small\centering\renewcommand{\arraystretch}{1.18}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}{\bottomrule\end{tabular*}\par\endgroup}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries How Deep Must a Funding Leaderboard Be?\par}
+\medskip
+{\Large\bfseries Sharp Bounds for Disjoint Trades\par}
+\bigskip
+{\large Yu Wang}\\
+\textit{Independent Researcher}\\
+23 December 2026\quad $\cdot$ \quad Working paper, version 2
+\end{center}
+
+\begin{abstract}
+An extreme funding rate can make many trades depend on a single contract. I study the best sum of $M$ contract-disjoint spreads available in the first $K$ rows of a ranking. For complete within-asset differences, a feasible prefix retains at least $2M/(3M-o)$ of the full disjoint optimum, where $o$ counts assets allocated an odd number of pairs. This bound is sharp. Starting from the diversified top-$k$ bound of Qin, Yu and Chang, I derive an exact upper envelope when the reader knows the number of contracts per asset. Allowing a single extra outside pair eliminates the advantage for exact certification. On 401 feasible ten-venue dates, ten pairs first fit at median rank 31 and retain 98.43\% of disjoint value on average. Knowing the inventory saves no rows there. For twenty pairs in a smaller universe it saves 9.81 rows on average across 272 dates. A separate two-use cap reduces average lower-tail losses in two gross replays. The earlier improvement disappears upon excluding one venue, and the cap does not consistently outperform smaller positions.
+\end{abstract}
+
+\medskip
+\noindent\includegraphics[width=\linewidth]{pairs.pdf}
+\note{\textbf{Figure 1. A ranking can hide a feasible allocation.} Dots are contracts. Numbers below them are daily funding rates in basis points. The top three spreads are 3.0, 1.9 and 1.9. Taking 3.0 leaves a spread of 0.8 outside the displayed list. Reassigning the four contracts delivers the full two-pair optimum of 3.8 within the first three rows.}
+\medskip
+\noindent\small Keywords: perpetual futures, funding spreads, matching, ranked retrieval, tail risk\\
+JEL: G11, G14, G15, C61\normalsize
+
+\clearpage
+\section{Introduction}
+A screen showing ten large cross-venue spreads can offer ten ways to sell the same contract. If that contract's funding changes, every pair is affected. A desk can limit such exposure by refusing to use a contract twice. The resulting portfolio may appear expensive simply because the ranking ends too soon. How much of that cost would remain if the desk could see every pair?
+
+In a ten-venue archive, the median sum available at first feasibility is 58.38\% of the unrestricted top ten. Reading every row raises median retention to 59.96\%. Measured instead against each day's full \emph{disjoint} optimum, the median retained at first feasibility is 99.25\%. Distinguishing these denominators changes the interpretation of the apparent sacrifice.
+
+\heading{Three results.} First, a symmetry between marginal values within each asset limits the improvement possible below a cutoff. The bound depends on how many assets supply odd numbers of pairs. Second, a known contract count restricts the locations of unobserved rates. I construct a limiting completion that maximizes the attainable spread simultaneously at every feasible size. Third, the value of this information depends on the precision requested. Uncertainty about even one extra pair can remove all savings for an exact answer while leaving substantial savings for an approximate one.
+
+\heading{Position in the literature.} Funding links perpetual contracts to a reference price \cite{ackerer}. Ranking errors and the speed of information decay affect the interpretation of current spreads \cite{liu,wang}. Here I condition on a ranking, then separately examine subsequent outcomes. Existing work studies allocations across pairs \cite{lee}, uses matching to prevent shared positions \cite{qureshi} and models basis and venue risks \cite{pindza}.
+
+The closest algorithmic antecedent is Qin, Yu and Chang \cite{qin}. Their bound for diversified retrieval gives exactly the open-inventory formula used below. Earlier work on sorted access \cite{fagin} and streaming matching \cite{chen} addresses related information constraints. Disjoint intervals and matching on cocomparability graphs provide related capacity algorithms \cite{gardi,mertzios}. The contributions here concern the sharp loss under a difference ranking and the set of completions compatible with a specified inventory. The results do not depend on a priority claim about matching or threshold retrieval.
+
+\heading{Scope.} The guarantee concerns the sum of displayed spreads under equal pair weights. A contract on one venue can remain exposed to the same collateral, pricing or default shock as another. Distinct contracts need not produce independent returns.
+
+\clearpage
+\section{How many pairs fit in the first \texorpdfstring{$K$}{K} rows?}
+An asset has $n$ eligible contracts with scores $x_1\ge\cdots\ge x_n$. With realized funding as the score, a positive payment goes from long to short. A candidate shorts the higher-rate contract and buys the lower-rate contract. Include every strictly positive within-asset difference once. Assets have disjoint contract sets. Rank all candidates by decreasing difference. Break ties consistently with the contract order, placing a higher short first and a lower long first within a common short. Ties across assets may follow any fixed order.
+
+Write $(i,j)$ for the pair with short rank $i$ from the top and long rank $j$ from the bottom. Its weight is $x_i-x_{n+1-j}$ and $i+j\le n$. Within an asset, every displayed cell brings all cells weakly above and to its left into the prefix. Let $\lambda_i$ count displayed cells in row $i$, including zero rows. This is a Ferrers diagram. The staircase statistic below is classical \cite{findstat,cotardo}. Unit interval orders provide a related representation \cite{chavez}.
+
+\begin{prop}[Capacity and first feasible rank]\label{capacity}
+Put $R=\min_{1\le i\le n}(\lambda_i+i-1)$. The maximum number of pairs with distinct physical contracts is
+\[
+q=\min\{R,\floor{n/2}\}.
+\]
+For a list containing only this asset, let $L_m$ be the first rank at which $m$ disjoint pairs fit. For $1\le m\le\floor{n/2}$, whenever feasible,
+\begin{equation}
+\frac{m(m+1)}2\le L_m\le (m-1)n-\frac{m(m-1)}2+1.\label{range}
+\end{equation}
+Both endpoints are attainable.
+\end{prop}
+\begin{proof}
+The first $i-1$ rows and the first $\lambda_i$ columns cover all cells. At most one member of a matching can use each such row or column. Conversely, the cells $(i,q+1-i)$ for $1\le i\le q$ are present. They pair the highest $q$ contracts with the lowest $q$, two disjoint sets. Treating short and long copies as separate vertices would give $R$, which can exceed $\floor{n/2}$.
+
+The required staircase has $m(m+1)/2$ cells. Before feasibility, a missing cell $(a+1,b+1)$ with $a+b=m-1$ confines the diagram to the first $a$ rows or first $b$ columns. In the triangle $i+j\le n$ their union has $(m-1)n-m(m-1)/2$ cells. Equal spacing fills the shortest diagonals first and attains the lower endpoint. For the upper endpoint, put the highest $m-1$ contracts so far apart and above the rest that every difference involving one of them exceeds the range of the remaining scores. The first edge within the remaining contracts completes a matching. Arbitrarily small perturbations can break ties in both examples.
+\end{proof}
+
+\heading{Six markets.} For $n=6$ and $m=3$, the earliest possible rank is six and the latest is ten. The test is whether the three differences $x_1-x_4$, $x_2-x_5$ and $x_3-x_6$ have all appeared. If any is zero, three strictly positive pairs are impossible. Even three disjoint pairs may depend on a common source of collateral or pricing. Capacity counts distinct contracts without asserting independence.
+
+\heading{Why the tie rule matters.} With scores $(1,1,0,0)$ all four positive differences tie. Displaying two disjoint cells first would give $L_2=2$, below \eqref{range}. The prescribed order excludes that prefix. A publisher who rounds scores before sorting must specify how equal displayed values are handled.
+
+\clearpage
+\section{The value of a truncated list}
+For asset $a$ let $q_a(K)$ be its capacity in the first $K$ global rows. Let $V_K(M)$ denote the largest \emph{sum} of scores of exactly $M$ disjoint pairs in those rows. Define $V_\infty(M)$ on the full list. Both use equal units per pair. Write $D_M$ for the first feasible global rank. Thus $D_M=\min\{K:\sum_a q_a(K)\ge M\}$. All capacity results below use the physical contract as the unit of exclusion.
+
+\begin{theorem}[Value at every depth]\label{value}
+For $1\le j\le q_a(K)$ define
+\[
+d_{aj}=x_{a,j}-x_{a,n_a+1-j}.
+\]
+At every feasible depth, $V_K(M)$ equals the sum of the $M$ largest available $d_{aj}$. For a fixed asset and any $m\le q_a(K)$ the prefix already attains the full-list optimum for $m$ pairs of that asset. Within this fixed asset and size, one allocation attains this sum and maximizes the smallest selected score simultaneously.
+\end{theorem}
+\begin{proof}
+Suppress the asset index. Any $m$ shorts sum to at most the sum of the $m$ highest scores, and any $m$ longs sum to at least the sum of the $m$ lowest. The $m$ pairs
+\begin{equation}
+(i,n-m+i)\quad\text{in descending contract indices},\qquad i=1,\ldots,m,
+\label{construct}
+\end{equation}
+attain the difference. In diagram coordinates these are $(i,m+1-i)$, hence all are visible by Proposition~\ref{capacity}. If a matching had a strictly higher minimum, the prefix of edges strictly exceeding the minimum in \eqref{construct} would fit $m$ pairs while omitting a required staircase cell. This is impossible.
+
+The asset value $F_a(m)=\sum_{j=1}^m d_{aj}$ has nonincreasing increments. Selecting the largest increments across assets, breaking ties in favor of the earlier increment of the same asset, respects each capacity and supplies an upper bound attained by \eqref{construct}. This is the separable concave allocation argument of \cite{federgruen}.
+\end{proof}
+
+\heading{What the reader observes.} An increment need not be an edge that can be added without changing earlier trades. In Figure 1 the second increment is 0.8, even though no displayed edge has that score. It is the difference between the optimal two-pair and one-pair sums. Thus all available increments can be computed from the visible graph and scores alone, even when individual rates are absent. The final choice of endpoints can wait until the search stops.
+
+\heading{Why pooling changes the answer.} Suppose a second asset has only one candidate, scoring 1.8. Pool it with Figure 1. Its row comes fourth. At rank three the only feasible two-pair allocation takes both pairs from the first asset for a total of 3.8. At rank four one takes 3.0 from the first asset and 1.8 from the second. The improvement of 1.0 equals the new increment minus the displaced increment, $1.8-0.8$. A cutoff based on the smallest \emph{selected edge}, 1.9, would have suggested there was nothing to gain. The relevant comparison is with the smallest \emph{increment}.
+
+\heading{A limit to the bottleneck claim.} Take an asset with scores $(10,6,4,0)$ and another with a single spread 5. For two pairs the largest sum is $10+5$, with minimum 5. Two spreads of 6 from the first asset improve the minimum at a lower total. The simultaneous result is local to an asset.
+
+\clearpage
+\section{What a prefix guarantees}
+\subsection{The existing bound for diversified retrieval}
+Suppose a reader knows the identities, asset labels and exact scores of the first $K$ oriented pairs. Fix a feasible $M$, write $V_K=V_K(M)$, $V_\infty=V_\infty(M)$ and let $\tau>0$ be the last visible score. Unless the end is announced, an additional asset may appear. A completion is a complete difference ranking with the same ordered visible prefix. No total length or lower bound on the number of remaining rows is supplied. Invisible rates are unrestricted real numbers consistent with that prefix.
+
+Make each candidate a vertex and connect two candidates if they share a contract. Independent sets in this conflict graph are matchings of contracts. In this representation Lemma 1, equation (1) of Qin, Yu and Chang \cite{qin} gives the upper bound
+\begin{equation}
+ B_K=\max_{0\le i\le M}\{V_K(i)+(M-i)\tau\}
+     =\sum_{j=1}^M\max\{d_{(j)},\tau\},\label{qin}
+\end{equation}
+where $V_K(0)=0$ and $d_{(j)}$ are the globally sorted available increments from Theorem~\ref{value}. Indeed, any full solution with $i$ visible pairs earns at most $V_K(i)$ on those and at most $(M-i)\tau$ on the others. The second equality follows by accumulating increments until they fall below $\tau$. Including zero leaves the maximum unchanged because the first score is at least $\tau$.
+
+\heading{Sharpness with an open inventory.} Add $M$ new assets with two contracts each and spread $\tau-\epsilon$, $0<\epsilon<\tau$. Any optimal visible $i$-matching can be supplemented with $M-i$ of these pairs. Taking $\epsilon$ to zero shows that $B_K$ is the supremum over completions. Thus $V_K\ge\alpha B_K$ is both sufficient and necessary to certify a fraction $\alpha$ uniformly over this class. An announced end replaces $B_K$ by $V_K$.
+
+\heading{Eligibility.} The scoring model matters. If a feed removes arbitrary routes, maximizes predicted net payoffs separately for each pair, or incorporates pair-specific fees, its rows may cease to form nested diagrams. Bound \eqref{qin} can still be applied to sorted scores. The structural guarantees below then require separate justification.
+
+\heading{What general matching already gives.} Take optimal matchings of sizes $i-1$ and $i+1$. Their symmetric difference contains an alternating path with one more edge from the larger matching. Swap the two colors on that path. The new matchings both have size $i$ and their combined weight is unchanged. This proves $2V_K(i)\ge V_K(i-1)+V_K(i+1)$ whenever the three sizes exist. Concavity also appears in cardinality-constrained assignment \cite{rosenmann}. The next bound uses an additional identity that pairs the increments.
+
+\clearpage
+\subsection{A sharp bound conditional on the allocation}
+\begin{theorem}[Parity bound]\label{main}
+At any feasible prefix, take an allocation from Theorem~\ref{value}. Let $m_a$ denote its pair counts, $o$ the number of odd counts and $r=\sum_a\floor{m_a/2}$. Then
+\begin{equation}
+ \frac{V_K}{V_\infty}\ge\frac{V_K}{B_K}
+ \ge\frac{M}{M+r}=\frac{2M}{3M-o}
+ \ge\frac{M}{M+\floor{M/2}}.\label{cert}
+\end{equation}
+The count-dependent and universal constants are sharp over open inventories, even at first feasibility.
+\end{theorem}
+\begin{proof}
+For an asset allocated $m>0$ pairs write $w_i=x_i-x_{n-m+i}$ for its displayed matching in \eqref{construct}. Its local increments satisfy
+\begin{equation}
+ d_{a,i}+d_{a,m+1-i}=w_i+w_{m+1-i}\ge2\tau.\label{mirror}
+\end{equation}
+At most one increment in each mirror pair falls below $\tau$. For odd $m$ the middle one is at least $\tau$. Since all increments are nonnegative, $B_K-V_K\le r\tau$. The displayed matching gives $V_K\ge M\tau$. Substitution and $2r=M-o$ give \eqref{cert}.
+
+Fix any composition of $M$. For each part $m$ let $b=\floor{m/2}$ and form an asset with $2m$ scores
+\[
+ \underbrace{2,\ldots,2}_{m-b},\quad
+ \underbrace{1,\ldots,1}_{m},\quad
+ \underbrace{0,\ldots,0}_{b}.
+\]
+Add $r$ new assets each offering one spread $1-\epsilon$, $0<\epsilon<1$. By the end of the unit spreads each original asset can supply $m$ pairs. Their capacities sum to $M$ even at their maxima, so first feasibility forces exactly these counts. Each asset supplies total $m$ with $b$ zero increments, the others at least one. The full optimum replaces all zeros, giving $M+r(1-\epsilon)$. Let $\epsilon$ tend to zero. Taking one original part of size $M$ proves universal sharpness.
+\end{proof}
+
+\heading{Failure without the structure.} Give a four-vertex path successive edge weights $1,W,1$ with $W>1$. In decreasing order, the first three edges support two disjoint trades worth only 2. A new disjoint edge of weight $1-\epsilon$ raises full value to at least $W+1-\epsilon$. The ratio can vanish. Formula \eqref{qin} remains valid, but general conflict constraints alone cannot give \eqref{cert}.
+
+\clearpage
+\section{What a known inventory adds}\label{finite}
+Now the reader knows the exhaustive list of assets and each contract count $n_a$, but sees scores only on displayed pairs. Absolute levels and ranks of invisible contracts are unknown. Assume the prefix is realizable. The tie order among already visible rows is preserved when other contracts move without creating new rows at or above the cutoff. The contract order breaks equal rates by fixed identifiers.
+
+\heading{Recovering the visible rates.} For an active asset, set its minimum to zero. Its first edge has weight $R$, the range. Every visible short connects to the minimum, every visible long to the maximum, by closure of the diagram. Thus edge differences recover the visible levels $X$ up to the chosen shift. Let $z=n-|X|$ count contracts without a visible incident edge. If $z>0$, each such level must lie in
+\begin{equation}
+ [L,U]=[R-\tau,\tau].\label{hidden}
+\end{equation}
+A point outside the interval would generate a difference exceeding $\tau$ with an extreme. Conversely any choice strictly inside it generates only sub-cutoff differences with all other points. Each visible point is at most $L$ or at least $U$, because it occurs on an edge worth at least $\tau$.
+
+\heading{A limiting list per asset.} For a score multiset $Y$ of size $n$, let $T_h(Y)$ be the sum of its highest $h$ values less the sum of its lowest $h$, and $\nu(Y)$ its largest multiplicity. Define a capacity $c$ and a list $Y$ as follows.
+\begin{enumerate}
+\item With no visible edge take $c=\floor{n/2}$ and $Y$ containing $c$ copies of $\tau$ and $n-c$ zeros.
+\item With all vertices visible, use $Y=X$. If $z>0$ and $L=U$, append $z$ copies of $L$ instead. In either case set $c=\min(\floor{n/2}, n-\nu(Y))$.
+\item With $z>0$ and $L<U$, let $s$ be the number of visible levels at least $U$. Put
+\[
+ b=\min\{z,\max(0,\floor{n/2}-s)\}.
+\]
+Append $b$ copies of $U$ and $z-b$ of $L$ to $X$ to form $Y$. Set $c=\min(\floor{n/2},n-\nu(X))$.
+\end{enumerate}
+In the last case the multiplicity test uses the \emph{visible} multiset. Coincidences created at a limiting endpoint need not hold in an actual completion.
+
+\clearpage
+\subsection{A sharp upper envelope for the full ranking}
+\begin{theorem}[Fixed contract counts]\label{known}
+For any feasible prefix, the supremum of full disjoint value over compatible inventories with the given counts equals
+\begin{equation}
+ H_K=\max_{\sum h_a=M,\ 0\le h_a\le c_a}
+       \sum_a T_{h_a}(Y_a),\qquad V_K\le H_K\le B_K.\label{env}
+\end{equation}
+The $h_a$ are integers. One sequence of completions approaches the local upper bounds simultaneously at every feasible size. Thus $V_K/H_K$ is the largest fraction that this information guarantees.
+\end{theorem}
+\begin{proof}
+For $n$ ordered levels, a full positive matching of size $h\le\floor{n/2}$ exists exactly when no value occurs more than $n-h$ times. Indeed, any pair consumes a point outside a largest equal block. Conversely, if a pair in \eqref{construct} has equal endpoints, its equal block has at least $n-h+1$ members. This proves the stated capacities for fixed levels, and for a free interval by choosing distinct interior points. An unseen asset can place its two groups at distance $\tau-\epsilon$.
+
+For a free interval put $p=\floor{n/2}$. For each $h\le p$ the sum of the largest $h$ is bounded above by sending all hidden points to $U$. The sum of the lowest $h$ is bounded below by sending all to $L$. We show that the \emph{same} split realizes both bounds in the limit.
+
+There are $s$ visible high points and $\ell=n-z-s$ visible low points. For the top $p$, at most $\min\{z,(p-s)_+\}=b$ upper copies are needed. For the bottom $p$, at most $\min\{z,(p-\ell)_+\}$ lower copies are needed. These requirements sum to at most $z$. When both are positive this follows from $2p\le n$, and when one vanishes it follows by truncation. The first $p$ descending entries thus equal those with all hidden points high, and the last $p$ equal those with all low. This gives equality for every $h\le p$.
+
+Move hidden copies slightly inside their interval, keeping them distinct. This preserves the visible prefix and approaches all extreme sums while maintaining the required positive capacity. Forced singleton values already belong to a compatible completion by hypothesis. Combining the independent constructions across assets proves \eqref{env} by Theorem~\ref{value}. Restricting the set of completions cannot raise the open supremum.
+\end{proof}
+The local differences $T_h-T_{h-1}$ are nonincreasing. Sorting those up to each $c_a$ computes $H_K$ without searching over assignments of hidden rates.
+
+\heading{Example.} An asset has six contracts. Only its extreme pair at 4 has appeared when another asset sets the cutoff at 3. Hidden levels lie in $[1,3]$. The limiting list $(4,3,3,1,1,0)$ gives successive total values 4, 6 and 8. Putting the inner scores slightly inside the interval keeps their edges below 3.
+
+\clearpage
+\subsection{How much missing inventory is enough?}
+For a reader who knows the listed assets' counts but may have missed \emph{additional assets}, allow those additional assets at most $b$ disjoint pairs in total. This budget does not permit extra contracts inside a listed asset. Let $H_K(b)$ be the corresponding supremum. Take $K$ before any announcement that the list has ended.
+
+\begin{prop}[An uncertain inventory]\label{budget}
+Append $b$ increments equal to $\tau$ to the increment list for $H_K$ and sum the largest $M$ entries. This gives $H_K(b)$. If $w$ of the $M$ selected visible increments are strictly below $\tau$, then $H_K(b)=B_K$ whenever $b\ge w$. Moreover, for every $b\ge1$,
+\[
+ H_K(b)=V_K\quad\Longleftrightarrow\quad B_K=V_K.
+\]
+\end{prop}
+\begin{proof}
+An unlisted asset has all spreads at most $\tau$. Adding $b$ two-contract assets with spreads just below $\tau$ attains the appended values in the limit. Retain the $M-w$ strong visible increments and fill the other slots this way. The total approaches $B_K$. If $B_K>V_K$, replace just the smallest selected increment by a new spread strictly between it and $\tau$. Theorem~\ref{value} allows the remaining $M-1$ to be realized after reassignment, proving strict improvement. The converse follows from $V_K\le H_K(b)\le B_K$.
+\end{proof}
+
+The same saturation argument works when the wholly invisible assets \emph{already on the roster} have combined capacity at least $w$ as computed in case 1. In that situation knowing the roster cannot improve the bound at that prefix. The proposition distinguishes a guarantee of exactness from an approximate target. One new pair can defeat exactness while making little difference to a 95\% decision.
+
+\tabtitle{Example. How the reader's information changes the answer}
+\begin{tbl}{lrr}
+Information at row three of Figure 1 & Upper bound & Certified share\\
+\midrule
+Only the visible rows & 4.9 & 77.55\%\\
+Only one asset, four contracts in total & 3.8 & 100.00\%\\
+Same four, plus one possible outside pair & 4.9 & 77.55\%\\
+\end{tbl}
+\note{The optimal sum is 3.8. The increments are 3.0 and 0.8 and the last displayed score is 1.9. The unseen 0.8 edge is unnecessary for the two-pair allocation.}
+
+\clearpage
+\section{Implementation and verification}
+\heading{What a reader can compute.} With only displayed rows, build a graph for each asset using the physical contract as a vertex. Recompute its maximum weights at each attainable size when it receives a new edge. The difference between consecutive values gives the unlocked increments. For small venue sets the implementation branches on leaving a vertex unused or matching it to each neighbor. It memoizes the remaining subsets. This is exponential in the number of visible contracts per asset. With known counts, recover the visible levels as in Section~\ref{finite} and update the envelopes at the current cutoff, including assets whose last edge arrived earlier.
+
+\heading{A faster path with ranks.} If contract ranks and counts are supplied, a row increments one diagonal counter. Completing diagonal $j$ releases an increment when $j\le\floor{n/2}$. A heap maintains the largest $M$ in $O(\log M)$ per release. Computing \eqref{qin} by scanning the heap costs $O(M)$ per test. These costs exclude producing and sorting the feed and updating the inventory envelope. A publisher with every rate can compute the full optimum directly. The empirical unit of search cost is a row viewed.
+
+\heading{Sequential selection.} If a scan skipping occupied endpoints fills all $M$ slots, each accepted within-asset edge joins the highest and lowest remaining scores. These are the successive positive increments. The scan then attains the full optimum. It can require more rows than reassignment and tied middle scores can prevent completion. In the archive the scan fills on all 401 feasible dates but needs extra rows on 290. The median depth is 35 versus 31 with reassignment.
+
+\heading{Checks on the proofs.} I compared a rank-based solver to subset enumeration on 600 synthetic boards, checking 521 visited feasible prefixes. Sharpness examples cover all 4,095 ordered compositions through $M=12$. For Theorem~\ref{known} I enumerated sorted score vectors on $\{0,1,2,3,4\}$ with minimum zero, sizes two through eight, and all nonempty prefixes plus empty fixtures. For every free hidden point the check enumerates both endpoint assignments. It permits limiting zero gaps involving movable hidden points but forbids forced zero gaps. Direct graph optimization agreed in 39,090 positive cardinality checks across 11,623 cases, including 280 forced-interval cases with hidden points.
+
+\heading{Checks on the data.} A separate visible-graph recursion combined cardinality values directly using the maximum in \eqref{qin}. On 5,625 archived ten-pair prefixes its largest discrepancy from the rank-based implementation was below $1.2\times10^{-13}$ bp per pair. The inventory implementation checks 16,994 feasible prefix--target cases across 2,269 panel--date--target combinations and compares terminal values with full-vector optima. These checks do not validate the underlying quotes.
+
+\clearpage
+\section{Data and identification}\label{data}
+\heading{Ten-venue archive.} The first panel reuses the frozen Funding Spy settlement archive in Wang \cite{wang}. It contains 2,195,393 records before daily aggregation. The prepared matrix has 6,211 contract rows and 370,575 valid contract-days. The venues are Aster, Binance, BingX, Bitget, Bybit, Gate, HTX, KuCoin, MEXC and OKX. I use the daily matrix directly, avoiding the previous paper's index conditioned on future coverage.
+
+I retain USDT quotations with unit factor one and exclude known inverse instruments, identified equities and commodities, empty asset codes and ambiguous within-venue mappings. The main analysis keeps unknown classifications. A restricted analysis requires both contracts to carry the crypto label. A shared code cannot establish economic equivalence. The universe expands materially in August 2026. A missing market can change both the cutoff and the available allocation.
+
+A calendar day includes its closing UTC midnight and excludes the opening midnight. Valid observations sum settled payments on a complete, aligned one-, two-, four- or eight-hour grid. Systematic gaps can mimic a slower grid. I rank 402 days from 14 November 2025 through 20 December 2026. I reserve the last day for outcomes. Only the first ranking day fails to support ten disjoint pairs.
+
+
+\heading{Composition.} Of 6,211 rows, 5,289 are unknown and 922 crypto. Among 4,020 top-ten positions, 89.78\% involve an unknown leg. Their daily score share averages 90.13\%. Unknown status alone does not establish mismatch. I report both universes.
+\heading{Historical API panel.} I collected historical observations directly from seven public endpoints for January--October 2025. The 153,224 observations include hourly interest records as well as funding events. The six-market ranking panel uses Binance, Bybit, HTX, KuCoin, Aster and Hyperliquid for BTC, ETH, SOL, DOGE, LTC, XRP, ADA and LINK. Deribit provides a replacement series. This earlier period does not overlap the ten-venue panel. Some contracts and dates overlap the public data used in earlier exploratory work. The retrieval was retrospective.
+
+I require three equally spaced daily entries on the first five feeds and 24 on Hyperliquid and Deribit, within one minute of an hourly boundary. I use HTX's realized field where present, otherwise its reported rate, and hourly Deribit interest. The Aster label identifies the current data source. I do not assume continuous product identity or access under that brand. For pooled search I require complete observations for all 48 contracts. Of 303 potential ranking dates, 299 qualify. All support ten pairs.
+
+\heading{Measurement.} One basis point (bp) is $10^{-4}$ of one leg. These retrospective rankings lack first-availability timestamps and executable quotes.
+
+The inventory tests use daily eligible counts and integer scores in units of $10^{-9}$ bp. Relative to floating point, first feasibility and exact certification each shift one row on two crypto dates. The three immediate 95\% counts are unchanged. Table 1 uses the integer ranking. The remaining archive comparisons retain their original precision.
+
+\clearpage
+\section{How far must the reader look?}
+In the ten-venue panel, the first ten rows admit an average of 3.83 disjoint pairs across 402 dates. On 311 dates the maximum is four or fewer. The global list pools assets, so the one-asset bound in \eqref{range} does not constrain the total to four. The main question is how much farther one must read to get ten.
+
+\tabtitle{Table 1. Search depth and the value retained at first feasibility}
+\begin{tbl}{lrrr}
+ & Ten venues & Crypto labels & Six markets\\
+\midrule
+Feasible dates & 401 & 401 & 299\\
+Median first feasible rank & 31 & 24 & 30\\
+Median first rank attaining full value & 35 & 27 & 34\\
+Median first rank certifying 95\% & 32 & 25 & 31\\
+Median first rank certifying 99\% & 34 & 26 & 34\\
+Median first rank certifying 100\% & 35 & 27 & 36\\
+\midrule
+Mean retained at feasibility (\%) & 98.43 & 99.25 & 97.92\\
+Minimum retained (\%) & 91.66 & 92.42 & 88.73\\
+Mean certified fraction (\%) & 97.94 & 98.98 & 96.94\\
+Days certifying 95\% immediately & 352 & 391 & 228\\
+\end{tbl}
+\note{Open inventory, $M=10$. Each date has equal weight. Retention divides by the full disjoint optimum. The certificate divides by $B_K$. The crypto sample overlaps the ten-venue sample.}
+\medskip
+\noindent\includegraphics[width=\linewidth]{depth.pdf}
+\note{\textbf{Figure 2. Empirical distribution of the required rank.} Curves show the fraction of feasible dates on which the reader can stop by the indicated row for ten pairs. The solid and dashed curves nearly coincide because the 95\% test usually passes immediately.}
+
+At rank 20 only 8.73\% of feasible ten-venue dates support ten pairs. At ranks 30, 40 and 50 the proportions are 46.88\%, 94.76\% and 99.75\%. By rank 40, 80.55\% already attain full disjoint value, but a reader who cannot see below that rank may lack a proof. The 95\% stopping rule retains an average 98.79\% in the main panel and 98.73\% in the earlier panel.
+
+\clearpage
+\subsection{When does a roster help?}
+The six-market panel has eight assets with six contracts each. Its physical ceiling is 24 disjoint pairs before accounting for equal scores. I vary the target within this fixed universe. The high targets stress the information constraint and were selected during this revision.
+
+\tabtitle{Table 2. Exact stopping under different information sets}
+\begin{tbl}{rrrrrrrr}
+$M$ & Days & Feasible & Open & Known & Earlier & Saved & 95\% interval\\
+\midrule
+3  &299&7&7&7&0&0.00&[0, 0]\\
+5  &299&13&14&14&0&0.00&[0, 0]\\
+10 &299&30&36&36&9&0.10&[0.02, 0.20]\\
+15 &298&49&64&60.5&131&3.60&[2.75, 4.47]\\
+20 &272&71&92&82.5&229&9.81&[8.50, 11.20]\\
+\end{tbl}
+\note{Feasible, Open and Known give median ranks at feasibility, $V_K=B_K$ and $V_K=H_K$. Earlier counts dates with a strict saving. Saved is the mean paired difference in ranks. Percentile intervals use 4,000 circular resamples of 14 calendar days, retaining gaps. At an announced end all rules stop.}
+
+\medskip
+\noindent\includegraphics[width=\linewidth]{inventory.pdf}
+\note{\textbf{Figure 3. How robust are the savings?} Left, fraction of feasible dates saving at least the indicated number of rows. Right, share and count of 272 dates certifying 95\% at first feasibility when additional assets can supply up to the indicated number of pairs.}
+
+On the same 272 dates, average savings at ten, fifteen and twenty are 0.11, 3.58 and 9.81 rows. For twenty the means before and from 1 June 2025 are 8.76 and 10.95. At first feasibility the wholly unseen listed assets can cover all weak increments on 285 of 299 dates for ten pairs but only 7 of 272 for twenty. In the ten-venue archive they suffice on all 401 dates for ten pairs. The known roster never advances exact stopping there.
+
+For twenty pairs the roster raises immediate 95\% certification from 186 to 266 days. Allowing one extra outside pair leaves 258, even though it eliminates every saving for exact certification by Proposition~\ref{budget}.
+
+\clearpage
+\subsection{The cost of the constraint and the cost of stopping}
+Let $W_M$ be the sum of the first $M$ scores with reuse allowed. For each feasible date,
+\[
+\underbrace{\frac{V_{D_M}}{W_M}}_{\text{combined retention}}
+=\underbrace{\frac{V_{D_M}}{V_\infty}}_{\text{search retention}}
+\underbrace{\frac{V_\infty}{W_M}}_{\text{constraint retention}}.
+\]
+In the ten-venue panel the median constraint retention is 59.96\%. With crypto labels required it is 79.31\%. The separate medians need not multiply to the median combined retention. The pool matters more for this statistic than for the search fraction. Before and after 1 August 2026, median first feasibility occurs at ranks 31 and 32 in the main panel but 26 and 20 in the restricted panel. A fixed page length is unlikely to serve every universe equally well.
+
+The allocation counts alone certify an average 83.94\% at first feasibility in the ten-venue sample and 76.87\% in the six-market sample. On 34 of 401 ten-venue dates, ten different assets supply one pair each. On the other dates the scores matter. Incorporating the cutoff raises the respective average guarantees to 97.94\% and 96.94\%.
+
+\subsection{How much concentration is mechanical?}
+For one asset call the first three pairs a star if one contract appears in all three. Compare the observed star frequency with two benchmarks. Conditional on the graph of $E$ positive differences, uniform sampling of three distinct edges gives probability $\sum_v \binom{c_v}{3}/\binom{E}{3}$, where $c_v$ is the candidate degree. A second benchmark draws independent contract rates and then ranks all differences. With independent continuous uniform rates, the star probability is exactly one half (Appendix~\ref{star}).
+
+\tabtitle{Table 3. Three leading spreads sharing one contract}
+\begin{tbl}{lrrr}
+Sample or ranking rule & Asset-days & Ranked (\%) & Random edges (\%)\\
+\midrule
+Ten venues, at least six markets & 24,624 & 74.45 & 10.45\\
+Six markets, one day & 2,088 & 70.97 & 13.64\\
+Six markets, no cutoff tie & 1,532 & 79.80 & 13.48\\
+Six markets, three-day average & 2,282 & 66.10 & 13.39\\
+Six markets, seven-day average & 2,207 & 60.56 & 13.22\\
+\end{tbl}
+\note{An asset must permit three positive disjoint spreads. Single-asset comparisons round gaps to nine decimal places in bp before breaking ties. Average first across assets within a date, then across dates. The three- and seven-day rules require complete past windows. The samples therefore differ across rows.}
+
+For six independent draws, 200,000 trials per law yield 56.42\% under a Gaussian law, 65.31\% under Student's $t_3$ and 79.79\% under a Cauchy law. Thick tails alone can reproduce substantial overlap. The gap from random edges cannot identify a market friction. In the six-market data the first feasible rank for three disjoint pairs ranges from six to ten, with median nine across asset-days. Only 9.19\% fit by rank six under equal date weights.
+
+\clearpage
+\section{What is diversification worth?}\label{economic}
+The search objective is an observed spread. To investigate the economic price of limiting reuse, I form separate portfolios and measure subsequent funding and relative-price changes. This is an exploratory historical replay. I chose the two-use cap after examining unrestricted and disjoint portfolios. The alternative rules, asset pools and time splits were not preregistered.
+
+\heading{Portfolios.} The baseline takes ten pairs in descending order across assets. The intermediate rule skips a pair if accepting it would give either contract a third appearance. The strict rule allows one appearance per contract. I use the sequential scan for both caps, reverting to Theorem~\ref{value} for the strict rule if the scan strands a feasible allocation. The intermediate rule is a specified policy without a claim of optimality. Each pair gets one tenth of the single-side budget. A contract on either side counts toward the cap before offsetting any opposing positions.
+
+\heading{Timing and selection.} A ranking uses payments through UTC midnight. I allow another 24 hours to pass, enter at the following daily open, then measure the next open-to-open change and intervening funding. This delay avoids relying on immediate publication at midnight. The earlier price panel replaces HTX with Deribit to align clock boundaries. It includes the eight assets in Section~\ref{data}. The later panel selects BTC, ETH, SOL, DOGE and XRP on Binance, Bybit, KuCoin, Aster, MEXC and BingX for their longer joint histories. Complete ranking and outcome inputs and common portfolio feasibility leave 294 earlier and 310 later dates. Entry dates run from 3 January to 31 October 2025 and from 18 November 2025 to 21 December 2026, with gaps. The windows differ in contracts, currencies and coverage.
+
+\heading{Accounting.} Let $w_{vt}$ be net short weight on contract $v$ after aggregation, with negative weights for longs. Let $p_{vt}$ be the opening price and $P_{at}$ the median opening price for asset $a$. Set $Q_{vt}=w_{vt}/P_{at}$. For daily funding $f_{vt}$ in bp the gross proxy in bp of the single-side budget is
+\begin{equation}
+Y_t=\sum_v w_{vt}f_{vt}
+ +10^4\sum_v Q_{vt}(p_{vt}-p_{v,t+1}).\label{pay}
+\end{equation}
+Units balance within each asset. The funding term holds target notional fixed at each settlement. For cost $c$ bp per traded unit, subtract $c\sum_v p_{vt}|Q_{vt}-Q_{v,t-1}|$. I count entry from zero and charge a final exit at the end of each contiguous segment. A gap therefore resets holdings. This convention uses the evaluation calendar and may overstate turnover. Missing returns are never set to zero.
+
+\heading{Displayed versus subsequent funding.} In the earlier replay the mean displayed spreads for unrestricted, twice and once are 8.88, 7.27 and 5.59 bp. In the later replay they are 2.56, 2.28 and 1.66 bp. These are the scores used to select positions. Table 5 measures how much funding accrues after the delay and reports the separate contribution of relative prices.
+
+\heading{Design history.} The investigation began with single-asset portfolios and smaller pooled targets. The ten-pair headline, two-use comparison, inventory stress tests and sensitivity analyses reflect prior inspection of overlapping samples. The two time periods involve different market sets and cannot isolate a time effect. The historical splits below provide diagnostics of parameter stability.
+
+\clearpage
+\subsection{Applying the stopping rules to the replay}
+For each dated price panel I rebuild the disjoint allocation at three stopping times. The first uses $D_{10}$. The others use the open 95\% and exact tests. Tied increments favor the earlier asset index and then the lower increment number. The exact allocation gives the same gross outcomes as the unrestricted-depth disjoint selection in both windows.
+
+\tabtitle{Table 4. Search decisions and subsequent gross outcomes}
+\begin{tbl}{llrrrr}
+Window & Stop & Rank & Retained & Mean & Worst 5\%\\
+\midrule
+Earlier & First feasible & 28 & 97.64\% & 3.929 & $-34.22$\\
+& 95\% certified & 29 & 98.57\% & 3.772 & $-33.76$\\
+& Exact & 36 & 100.00\% & 4.130 & $-35.31$\\
+\midrule
+Later & First feasible & 33 & 98.02\% & 0.864 & $-1.26$\\
+& 95\% certified & 35 & 99.10\% & 0.888 & $-1.25$\\
+& Exact & 44 & 100.00\% & 0.900 & $-1.18$\\
+\end{tbl}
+\note{Rank is the median. Retained is the mean of daily displayed fractions. Payoffs are bp of one side. These panels differ from Table 1 because price coverage and a delay are required.}
+
+At the 95\% stop the smallest actual score ratios are 95.22\% and 95.70\%. Relative to exact selection, the subsequent mean changes by $-0.358$ and $-0.012$ bp, with respective paired intervals $[-1.015,0.285]$ and $[-0.036,0.014]$. These intervals do not establish equivalence. In the earlier window reading beyond feasibility increases average signal retention but lowers the sample mean payoff.
+\tabtitle{Table 5. Gross daily outcomes for ten cross-asset pairs}
+\begin{tbl}{lrrrrrr}
+Rule & Funding & Basis & Mean & SD & Worst 5\% & Loss days\\
+\midrule
+\multicolumn{7}{l}{\textit{Earlier window, 294 dates}}\\
+Unrestricted & 3.24 & 2.03 & 5.28 & 27.39 & $-57.82$ & 37.4\%\\
+At most twice & 3.09 & 1.60 & 4.69 & 22.28 & $-42.89$ & 39.1\%\\
+Disjoint & 2.67 & 1.46 & 4.13 & 17.78 & $-35.31$ & 38.4\%\\
+\midrule
+\multicolumn{7}{l}{\textit{Later window, 310 dates}}\\
+Unrestricted & 1.15 & 0.05 & 1.20 & 1.67 & $-2.59$ & 20.6\%\\
+At most twice & 1.13 & 0.06 & 1.19 & 1.36 & $-1.78$ & 18.4\%\\
+Disjoint & 0.87 & 0.03 & 0.90 & 0.98 & $-1.18$ & 17.1\%\\
+\end{tbl}
+\note{Basis denotes the second term of \eqref{pay}. All amounts are bp per day. The lower-tail mean uses each rule's own worst $\lceil0.05T\rceil$ dates. Loss days give the fraction below zero. Columns round independently.}
+
+\clearpage
+\subsection{The risk of the alternative portfolio}
+The two-use cap gives up 0.590 and 0.010 bp per day. In exchange, the mean of the worst 15 or 16 observations improves by 14.93 and 0.81 bp. Daily loss frequency rises slightly in the earlier window. Its single worst day is also worse under the cap ($-90.76$ versus $-79.40$ bp). Limiting overlap can reduce average tail severity while leaving considerable exposure on individual days.
+
+\heading{A cash benchmark.} A desk could scale down the unrestricted portfolio and leave the balance in cash at zero yield. For each cap I estimate its gross standard deviation relative to unrestricted selection in the first half of the calendar span, truncate the ratio at one and freeze it in the second half. The training half ends just before the midpoint of the inclusive calendar span. Missing dates lead to unequal sample sizes.
+
+\tabtitle{Table 6. Exposure limits versus smaller unrestricted positions}
+\begin{tbl}{llrrrr}
+Window & Rule & Days & Mean & SD & Worst 5\%\\
+\midrule
+Earlier & Unrestricted $\times0.785$ &143&3.685&10.890&$-18.608$\\
+ & At most twice &143&3.244&13.586&$-24.073$\\
+ & Unrestricted $\times0.621$ &143&2.915&8.616&$-14.721$\\
+ & Disjoint &143&1.886&10.941&$-24.269$\\
+\midrule
+Later & Unrestricted $\times0.845$ &191&0.957&1.484&$-2.390$\\
+ & At most twice &191&1.031&1.378&$-2.086$\\
+ & Unrestricted $\times0.594$ &191&0.673&1.044&$-1.680$\\
+ & Disjoint &191&0.754&0.991&$-1.360$\\
+\end{tbl}
+\note{Gross daily bp on the second half. Each scale targets historical risk. Realized volatilities differ. The table rounds the ratios after applying them.}
+
+Both caps trail their cash benchmarks on mean and tail in the earlier evaluation and lead in the later one. Re-estimating the two-use multiplier in resampled training blocks, the 95\% intervals for mean differences are $[-1.73,0.87]$ and $[-0.14,0.26]$ bp. For tail differences they are $[-10.86,1.52]$ and $[-0.34,1.20]$. None excludes zero.
+
+\heading{Rolling scales.} I repeat the comparison on the same evaluation dates with the most recent 30, 60 or 90 observed outcomes, excluding the immediately preceding observation. Across these choices the two-use cap's mean difference ranges from $-1.20$ to $-1.03$ bp earlier and $0.07$ to $0.12$ later. Tail differences range from $-2.95$ to $-1.43$ and $0.18$ to $0.28$. Changing evaluation dates can reverse these signs. Including all dates after a common 92-observation warm-up favors the cap on both measures in both periods.
+
+\clearpage
+\subsection{Where do the bad days come from?}
+On the unrestricted portfolio's worst 15 earlier dates, mean funding contributes $+6.02$ bp and the relative-price term $-63.84$. For the worst 16 later dates these contributions are $+0.034$ and $-2.623$. The two-use cap improves 13 individual outcomes in each set. Only nine earlier and six later dates lie in both portfolios' worst sets. Sorting each portfolio by funding alone gives tail improvements of 1.157 and 0.627 bp. These last effects cannot be added to separately sorted price effects.
+
+\medskip
+\noindent\includegraphics[width=\linewidth]{venues.pdf}
+\note{\textbf{Figure 4. Rebuilding portfolios after excluding one venue.} Each named row omits that venue. Points compare the two-use and unrestricted tails within the revised pool. Positive values favor the cap. Bars give pointwise 95\% paired calendar-block intervals. Each variant uses dates shared with the main sample when all three policies are feasible. The later variants retain 276--291 dates.}
+
+Removing Deribit in the earlier panel leaves the same 294 dates. The estimated tail improvement falls from $14.93$ to $-0.48$ bp with interval $[-6.90,6.54]$. Removing Aster instead leaves $13.48$ bp. Rebuilding the ranking changes other positions as well. This sensitivity does not establish a causal effect of either venue.
+
+\heading{Price quality.} Of 155 earlier opens more than 1\% from the same-asset median, 119 belong to Aster, 30 to Deribit and six to Hyperliquid. On 12 of the unrestricted portfolio's 15 worst days an active leg has such an entry or exit. The later panel has no such opens. Restricting all entry and exit prices to within 1\% leaves 128 earlier dates and a tail change of $3.70$ bp with interval $[-3.30,10.84]$. A 0.5\% filter leaves 53 dates and only three tail observations. Both filters condition on outcomes. Using adjacent closes instead of opens gives earlier unrestricted and two-use tails of $-55.35$ and $-41.82$ bp. Daily bars alone cannot distinguish a true basis move from asynchronous trading.
+
+\clearpage
+\subsection{Inference and policy selection}
+\heading{Calendar dependence.} The 294 and 310 evaluated days occupy spans of 302 and 399 calendar days. In the later sample consecutive retained dates can be 16 days apart. I draw paired, circular blocks of 14 calendar positions with replacement, concatenate and truncate at the original span, then omit missing observations. Each of 4,000 draws uses its own tail count. Training and evaluation blocks are sampled separately when refitting the multiplier.
+
+\tabtitle{Table 7. Two-use cap minus unrestricted, full windows}
+\begin{tbl}{llrrr}
+Outcome & Window & Estimate & Pointwise 95\% & Joint 95\%\\
+\midrule
+Mean & Earlier & $-0.590$ & $[-2.26,1.10]$ & ---\\
+ & Later & $-0.010$ & $[-0.11,0.11]$ & ---\\
+Tail & Earlier & $14.928$ & $[4.50,21.30]$ & $[2.95,26.91]$\\
+ & Later & $0.808$ & $[0.17,1.72]$ & $[-0.32,1.94]$\\
+\end{tbl}
+\note{Gross bp per day. The joint diagnostic covers eight tail comparisons, comprising limits of one to four appearances in both periods. No joint interval is reported for means.}
+
+With seven- and 28-day blocks, the earlier tail intervals are $[5.97,22.79]$ and $[3.80,21.05]$. The later ones are $[0.19,1.62]$ and $[0.18,1.67]$. For the joint diagnostic, center each resampled change at its sample estimate and divide by its bootstrap standard deviation. Take the 95th percentile of the maximum absolute standardized error across all eight changes, using common draws within each period and independent draws between them. The resulting multiplier is 2.781. This approximate adjustment does not cover prior searches over assets, horizons or policy families. The short tails and changing coverage limit precision.
+
+\heading{How much signal does the two-use heuristic miss?} Theorems~\ref{main} and \ref{known} require disjointness. For the two-use policy I enumerate simple edge subsets of degree at most two separately for each asset and retain the best weight at each size. A dynamic program combines sizes to ten. Sequential selection falls short on one earlier day and 14 later days. Average shortfalls per pair are 0.000022 and 0.001358 bp. The largest are 0.00653 and 0.09439 bp. Close scores can still lead to different subsequent positions.
+
+\clearpage
+\subsection{Turnover, costs and holding periods}
+\tabtitle{Table 8. Cost scenarios for daily rebalancing}
+\begin{tbl}{llrrrr}
+Window & Rule & Turnover & Break-even & $c=1$ & $c=5$\\
+\midrule
+Earlier & Unrestricted & 2.516 & 2.098 & 2.76 & $-7.30$\\
+ & At most twice & 2.411 & 1.945 & 2.28 & $-7.37$\\
+ & Disjoint & 1.977 & 2.090 & 2.15 & $-5.75$\\
+\midrule
+Later & Unrestricted & 2.585 & 0.465 & $-1.38$ & $-11.72$\\
+ & At most twice & 2.402 & 0.496 & $-1.21$ & $-10.82$\\
+ & Disjoint & 1.843 & 0.488 & $-0.94$ & $-8.32$\\
+\end{tbl}
+\note{Turnover is traded notional on both legs divided by the one-side budget. Break-even is the unit cost in bp that exhausts the mean gross payoff. The final two columns are mean daily bp after a hypothetical linear charge.}
+
+In the later window strict disjointness overtakes unrestricted selection near $c=0.408$ bp. Its own estimated payoff reaches zero near $0.488$ bp. In the earlier window the crossover is $2.130$ bp, beyond both break-even costs. A relative improvement can occur while both policies lose money.
+
+Averaging seven daily target vectors before trading their net change lowers later turnover to 0.610, 0.585 and 0.481. At $c=1$ bp, mean payoffs become 0.303, 0.302 and 0.195 bp. Absent past targets contribute zero to this average. Smoothing also changes directional exposures and can retain contracts from several lists. It does not preserve a cap on the combined position.
+
+\heading{Longer evaluation windows.} A separate calculation sums the original daily gross payoffs over uninterrupted calendar windows. Over 263 earlier seven-day windows the worst 5\% average $-80.91$, $-54.02$ and $-39.05$ bp for unrestricted, twice and once. Over 220 later windows the corresponding means are $0.48$, $2.20$ and $0.49$ bp. At fourteen days the later means are $7.96$, $7.72$ and $3.37$ bp. The advantage of a tighter cap on a single bad day does not carry over mechanically to longer horizons. These windows overlap and omit gaps. They are descriptive and give no independent replications.
+
+At $c=0.5$ bp the later unrestricted, two-use and disjoint means are already $-0.091$, $-0.009$ and $-0.022$ bp per day. These scenarios use hypothetical transaction costs. A deployable comparison would also require synchronized quotes, settlement-specific notional and consistent conversion between collateral currencies.
+
+The scenario excludes order-book depth, delays, collateral transfers, liquidations, currency conversion and default. Common venue exposure remains substantial. Even after strict disjointness the largest venue's combined absolute legs average 60.4\% and 48.1\% of the single-side budget. Losses upon default would depend on collateral and recovery terms.
+
+\clearpage
+\section{Conclusion}
+A ranking can offer very few distinct trades near the top while still requiring little extra search once enough pairs fit. In the ten-venue data the unrestricted first ten rows support fewer than four disjoint pairs on average. At the first feasible rank for ten pairs, the best assignment has already recovered 98.43\% of the full disjoint score on average. The cost of rejecting repeated contracts is more sensitive to the asset definition. Median full disjoint retention relative to unrestricted selection is 59.96\% in the broad panel and 79.31\% with crypto labels required.
+
+The general diversified retrieval bound of Qin, Yu and Chang gives the benchmark for an open universe. Two features of difference rankings sharpen the analysis. Pairing increments in reverse order yields a tight floor conditional on the allocation. Recovering the visible score levels confines unseen contracts to a common interval and yields a sharp upper envelope for a specified roster.
+
+The practical value of the roster depends on how many opportunities remain unseen. At ten pairs in the broad sample it never advances exact certification. At twenty pairs among eight assets it saves 9.81 rows on average. Even there, permitting one unknown additional pair eliminates the advantage for exact certification. A publisher can still offer useful approximate guarantees when its roster is incomplete.
+
+A lower displayed sum does not determine the economic price of diversification. Limiting a contract to two uses reduces average lower-tail losses in both gross replays. The earlier improvement disappears on excluding one venue. Relative to a smaller unrestricted portfolio, the preferred policy changes with the evaluation window. A prospective test should fix the market list, exposure rule, cost schedule and evaluation dates before collecting timestamped funding and executable prices on both legs.
+
+\heading{Data and replication.} The companion archive includes de-identified prefix edges, counts, aggregate daily portfolios, proof checks and figure scripts. Raw market histories are excluded. Checking source identities, synchrony and market access requires evidence beyond these aggregates. Appendix~\ref{perturb} treats independent edge errors.
+
+\heading{Use of generative AI.} OpenAI Codex assisted with the literature search, mathematical formulation, proofs, software, empirical checks, figures and writing. The exercises in this revision use the same historical inputs as the earlier draft. They constitute additional internal checks. Independent mathematical review and prospective economic validation remain outstanding.
+
+\clearpage
+\appendix
+\section{Mechanical concentration}\label{star}
+\begin{prop}[Uniform benchmark]
+For $n\ge K+1$ independent draws from a common continuous uniform law and $K\ge2$, the probability that the first $K$ differences all touch the same contract is $2^{2-K}$.
+\end{prop}
+\begin{proof}
+The largest difference joins the extremes. For a star at the high end, the $K$th difference from the maximum must exceed the best difference omitting it. Equivalently,
+\[
+x_1-x_2>x_{n+1-K}-x_n.
+\]
+The right side sums the last $K-1$ internal spacings, disjoint from the first. Uniform spacings have the law of independent unit exponentials divided by their common sum, up to the length of the interval \cite{dasgupta}. The denominator cancels. Conditioning on the sum $S$ of the $K-1$ exponentials gives probability $\mathbb E[e^{-S}]=2^{1-K}$. The low-end event has the same probability and the two events are disjoint.
+\end{proof}
+
+\heading{Counting roles and contracts.} For a nonempty single-asset prefix let $a_v,b_v$ count short and long appearances. Put $G=\sum_v(a_v+b_v)^2$, $N=\sum_v(a_v-b_v)^2$, $C=\sum_v a_vb_v$ and let $h_s$ count cells with $i+j-1=s$. Then
+\[
+(G+N)/2=G-2C=2\sum_s s h_s.
+\]
+Indeed the squares of row and column lengths sum the odd numbers $2j-1$ and $2i-1$ over cells. Each two-step directed path closes into a triangle by additivity, with a unique middle contract. Hence $C$ counts triangles. Only with independent equal-variance contract shocks does $N/(2K)$ give the variance multiple relative to $K$ equal disjoint pairs.
+
+\heading{Conditional lower bound.} At fixed $R$ from Proposition~\ref{capacity}, write $K=R(R+1)/2+Rt+u$, with $0\le u<R$. Since a diagonal uses distinct rows and columns, $h_s\le\min(s,R)$. Filling the cheapest diagonals first gives
+\[
+(G+N)/2\ge R(R+1)(2R+1)/3+Rt(2R+t+1)+2u(R+t+1).
+\]
+Fill the first $R$ rows along successive diagonals, taking the uppermost $u$ cells on the final partial one. This attains equality for $n\ge R+t+1+\mathbf1_{\{u>0\}}$. The bound concerns the average of the two statistics. For $n=6,K=10,R=4$ the unique diagram gives $G=68$, $N=52$ and average 60.
+
+\clearpage
+\section{Realizability and robustness to ranking errors}\label{perturb}
+\heading{Realizing the diagram in Appendix~\ref{star}.} Index scores in increasing order $y_1<\cdots<y_n$. Let $p_j$ count the predecessors that must lie more than one unit below $y_j$. Closure makes $p_j$ nondecreasing and $0\le p_j<j$. Starting at zero, choose
+\[
+\max\{y_{j-1}, y_{p_j}+1\}<y_j<y_{p_j+1}+1,
+\]
+omitting the second lower limit if $p_j=0$ and the upper limit if $p_j=j-1$. When the upper limit exists, the preceding step and monotonicity of $p_j$ put $y_{j-1}$ strictly below it. Thus a threshold of one realizes every such diagram. Enumeration through $n=11$ covers 82,498 diagrams including empty ones for $2\le n\le11$.
+
+\begin{prop}[Independent edge errors]
+Fix a scored edge set $E$ and target $m\le K$. Permit at most $h$ deletions and independent changes of up to $\epsilon$ in either direction. For each size-$m$ matching $H$, let $b(H)$ be its smallest score and $c_j(H)$ the $j$th highest outside it, with missing values set to $-\infty$. The infimum error permitting some such matching in the first $K$ surviving rows is
+\[
+\epsilon^*=\tfrac12\min_H [c_{K-m+h+1}(H)-b(H)]_+.
+\]
+Keep the edge set fixed apart from deletions. If fewer than $K$ rows survive, take them all. The empty minimum is infinite. If only deductions are permitted, the factor is one.
+\end{prop}
+\begin{proof}
+A surviving target matching can have at most $K-m$ outsiders ahead of its weakest member. At most $h$ additional outsiders can be removed. A gap strictly greater than $2\epsilon$ cannot be reversed. Conversely, delete up to $h$ highest outsiders, raise all target scores by $\epsilon$ and lower every surviving outsider by $\epsilon$. Any radius strictly above the stated threshold suffices. At equality the tie rule can matter. For deductions only, leave the targets unchanged.
+\end{proof}
+
+For the 2,088 single-day six-market observations in Table 3, enumerate the 15 possible perfect matchings and exclude those using zero spreads. At $K=m=3$, median radii for $h=0,1,2,3$ are 1.151, 0.955, 0.663 and 0.465 bp. These are the smallest favorable changes under independent edge errors. A change to a single contract's rate moves several edges together. Rebuilding a complete difference list after such changes always preserves Proposition~\ref{capacity}.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{3pt}
+\bibitem{ackerer} Ackerer, D., Hugonnier, J., and Jermann, U. (2023).
+\href{https://arxiv.org/abs/2310.11771}{Perpetual futures pricing}. arXiv 2310.11771.
+\bibitem{chavez} Chavez, A., and Gotti, F. (2016).
+\href{https://arxiv.org/abs/1611.09279}{Dyck paths and positroids from unit interval orders}. arXiv 1611.09279.
+\bibitem{chen} Chen, J., Huang, Q., Kanj, I., Li, Q., and Xia, G. (2023).
+\href{https://arxiv.org/abs/2310.10815}{Streaming algorithms for graph $k$-matching with optimal or near-optimal update time}. arXiv 2310.10815.
+\bibitem{cotardo} Cotardo, G., Gruica, A., and Ravagnani, A. (2023).
+\href{https://arxiv.org/abs/2312.02508}{The diagonals of a Ferrers diagram}. arXiv 2312.02508.
+\bibitem{dasgupta} DasGupta, A.
+\href{https://www.stat.purdue.edu/~dasgupta/orderstats.pdf}{Finite sample theory of order statistics and extremes}. Purdue University, Chapter 6.
+\bibitem{fagin} Fagin, R., Lotem, A., and Naor, M. (2001).
+\href{https://research.ibm.com/publications/optimal-aggregation-algorithms-for-middleware}{Optimal aggregation algorithms for middleware}. Proceedings of the ACM Symposium on Principles of Database Systems.
+\bibitem{federgruen} Federgruen, A., and Groenevelt, H. (1986).
+\href{https://business.columbia.edu/sites/default/files-efs/pubfiles/4071/federgruen_greedy_procedure.pdf}{The greedy procedure for resource allocation problems: Necessary and sufficient conditions for optimality}. Operations Research, 34(6), 909--918.
+\bibitem{findstat} FindStat.
+\href{https://www.findstat.org/StatisticsDatabase/St000783/}{St000783. The side length of the largest staircase contained in an integer partition}. Statistics Database.
+\bibitem{gardi} Gardi, F. (2003). \href{https://www.fredgardi.com/downloads/Gardi_DMTCS_03.pdf}{Efficient algorithms for disjoint matchings among intervals and related problems}. DMTCS 2003.
+\bibitem{lee} Lee, K., Leung, T., and Ning, B. (2023).
+\href{https://doi.org/10.3390/risks11050093}{A diversification framework for multiple pairs trading strategies}. Risks, 11(5), 93.
+\bibitem{liu} Liu, H. (2026).
+\href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7690606}{Ranking cross-venue funding carries under an estimation-error budget}. SSRN 7690606.
+\bibitem{mertzios} Mertzios, G. B., Nichterlein, A., and Niedermeier, R. (2017). \href{https://arxiv.org/abs/1703.05598}{A linear-time algorithm for maximum-cardinality matching on cocomparability graphs}. arXiv 1703.05598.
+\bibitem{pindza} Pindza, E. (2026).
+\href{https://doi.org/10.1007/s42521-026-00213-3}{Centralized--decentralized exchange funding rate arbitrage as a basis trade: Risk decomposition, stress testing, and portfolio construction under venue uncertainty}. Digital Finance, 8, 48.
+\bibitem{qin} Qin, L., Yu, J. X., and Chang, L. (2012). \href{https://www.vldb.org/pvldb/vol5/p1124_luqin_vldb2012.pdf}{Diversifying top-$k$ results}. Proceedings of the VLDB Endowment, 5(11), 1124--1135.
+\bibitem{qureshi} Qureshi, K., and Zaman, T. (2024).
+\href{https://arxiv.org/abs/2403.07998}{Pairs trading using a novel graphical matching approach}. arXiv 2403.07998.
+\bibitem{rosenmann} Rosenmann, A. (2022). \href{https://doi.org/10.1007/s10878-022-00889-4}{Computing the sequence of $k$-cardinality assignments}. Journal of Combinatorial Optimization, 1265--1283.
+\bibitem{wang} Wang, Y. (2026).
+\href{https://smallyunet.github.io/papers/pdf/information-decay.pdf}{How quickly does funding information decay? Evidence from cross-venue perpetual futures}. Working paper.
+\end{thebibliography}
+\end{document}

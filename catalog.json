@@ -1,5 +1,15 @@
 [
   {
+    "slug": "funding-leaderboards",
+    "date": "2026-12-23",
+    "revision": "2026-12-23",
+    "topic": "funding",
+    "pages": 24,
+    "zh": "资金费率排行榜要看到第几名，才能找到不重复使用合约的交易对？",
+    "summary_zh": "在十家交易所的样本中，凑齐十个互不共用合约的交易对，通常要看到第 31 名。此时的最优组合平均保留了全榜同样限制下最优费率差的 98.43%。",
+    "summary_en": "In a ten-venue sample, finding ten pairs that shared no contracts took a median of 31 rows. At that point, the best combination captured an average of 98.43% of the spread available from the full list under the same constraint."
+  },
+  {
     "slug": "missed-contributions",
     "date": "2026-12-23",
     "revision": "2026-12-23",
