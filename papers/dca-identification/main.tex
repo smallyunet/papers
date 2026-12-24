@@ -1,0 +1,725 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={A Logarithmic Transition in the Identification of Dollar-Cost Averaging Returns},pdfauthor={Yu Wang}}
+\linespread{1.08}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=9000
+\clubpenalty=9000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathcal F}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\lp}{\log_+}
+\newcommand{\figtext}[1]{\par\noindent{\small #1\par}\medskip}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A Logarithmic Transition in the Identification\\[4pt]
+of Dollar-Cost Averaging Returns\par}
+\bigskip
+{\large Yu Wang}\\
+\textit{Independent Researcher}\\
+24 December 2026\quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Version 2
+\end{center}
+
+\begin{abstract}
+We ask how closely the joint return laws of up to $q$ arbitrary holding intervals determine expected log wealth from $T$ equal deposits. Under bounded log returns the worst compatible gap reaches order $T^{1-\beta}/q^2$ for $T\ge Cq^2\log(2q)$ and $0\le\beta<1$. Here $\beta>0$ imposes an $O(n^{-\beta})$ bound on low-growth probabilities. At $\beta=0$ there is no tail restriction. For $T=o(q^2\log(2q))$ the gap is of strictly smaller order. When $v=q^2\log(2T)/T\ge1$ and $q^2\le c_0 T$ for small $c_0$, we bound it by $T^{-\beta}\log(2T)$ times exponentials in $-v$ from both sides. The upper proof screens blocks of length proportional to $\log T$ using their first prices. The lower examples preserve stationarity, absolute regularity, a prescribed marginal and conditional growth moments that permit negative log drift. Under a local density condition one fixed pair can already disagree from $q+2$ onward. A separate construction exhibits a strictly positive three-deposit gap with a fifth-power upper bound uniform in the horizon.
+\par\medskip\noindent\emph{Keywords} \enspace Dollar-cost averaging, partial identification, holding-period returns, approximate inclusion-exclusion, dependence uncertainty\\
+\emph{JEL classification} \enspace G11, C14, C60
+\end{abstract}
+\section{Two questions about the same savings plan}
+An investor makes three deposits of one unit, each just before the next period begins. Write $G_i$ for the gross return in period $i$. Terminal wealth is
+\[
+ G_3\{1+G_2+G_1G_2\}.
+\]
+The individual holding-period laws fix expected wealth and the expected log of the last multiplier. But evaluating the logarithm of the bracket requires knowing how the two earlier investments perform together. Even knowing the law of their ratio $G_1$ need not suffice.
+
+When can ambiguity first appear, and how long does it take to reach its worst-case order? With information on $q$ intervals at a time, the first possible failure occurs at $q+2$ periods in a rich class of return models. Theorems \ref{long}--\ref{middle} give the main result. Bounded steps delay the worst-case rate until the horizon reaches order $q^2\log(2q)$, even where the marginal and moment constraints allow unusually long episodes of low growth.
+
+The first discrepancy can be arbitrarily small. Consider $T$ contributions whose terminal values are all one except for a single value $e^a$. The outlier changes log wealth by $\log(1+(e^a-1)/T)$. A change of order one requires $a$ of order $\log T$. If neighboring contributions have bounded log value ratios, an isolated contribution cannot attain that advantage over all its neighbors. The proof turns this constraint into a uniform bound without assuming the path contains only one exceptional contribution.
+
+We study population distributions. Estimating these joint laws from one return series is a separate statistical problem. The bounds quantify disagreement between models and carry no claim of trading profits.
+
+\subsection{Related work and contribution}
+Milevsky and Posner \cite{milevsky} relate periodic investment to Asian options. Kirkby, Mitra and Nguyen \cite{kirkby} analyze wealth moments and timing, and Brown \cite{brown} derives distributional bounds for accumulated wealth. We fix the contribution schedule and compare path laws consistent with the same interval data. Each pair of purchase dates constrains the ratio of two terminal values. These constraints overlap, as in risk aggregation \cite{embrechts}. Related transport problems include Asian option pricing \cite{stebegg} and duality under partial dependence information \cite[Theorem 2.3]{bartl}. Our objective is a rate in both the information order and the horizon under a single process law for each market.
+
+Nonuniqueness has strong precedents. Matching the endpoints of $q$ intervals via a weak Brownian motion of order $2q$ \cite{follmer} matches the interval increments. Schennach \cite{schennach} studies convolution without independence, and Griffiths and Hamza \cite[Corollary 3]{griffiths} match marginals and sums. Restricted projections are also central to the sharp Cram\'er--Wold theorem \cite{cw}. Theorem \ref{first} adds a payoff-specific separation at every horizon beyond the exact threshold for one fixed pair, with the conditional moment restrictions intact.
+
+\paragraph{What follows from approximation theory.}
+Approximate inclusion-exclusion \cite{linial,kahn,symmetric} already gives a square-root information scale for detecting a union. Sherstov \cite[Theorems 3.1 and 4.1]{sherstov} provides an extension theorem from sparse inputs and small-error approximation of OR. The latter gives the $O(\sqrt{hk_0})$ degree for error exponentially small in $k_0$ on counts through $h$. We include a version with a summable error envelope and controlled growth outside that range. The square nodes in Lemma \ref{bits} and the use of products of signed measures draw on established dual polynomial methods \cite{spalek,bun}.
+
+Bogdanov et al.\ \cite[Theorems 1.2 and 1.6]{bogdanov} compare symmetric binary laws agreeing on any $j$ bits. For $j<K'\le n/64$ their upper bound for distinguishing $K'$ out of $n$ bits is $O((K')^{3/2})\exp(-c j^2/K')$. They also construct laws distinguished by a conjunction. Formally setting $j=q$ and $K'\asymp T/\log T$ suggests our exponent. This substitution leaves a polynomial prefactor, assumes symmetry, and gives no justification for counting $T/\log T$ observations in a real-valued path. Even when the exponent is of constant size the prefactor matters.
+
+\paragraph{Steps specific to this problem.}
+Equation \eqref{budget} charges one coordinate for a block's first price and up to its full length for a selected block. Integrating the resulting approximation and controlling low growth yields \eqref{finebound}. In the opposite direction, we preserve realized slot totals under either ordering and control the sign of a log-sum difference even for windows cutting a cycle. These steps transfer the information bound to stationary markets with the same marginal and conditional moments. The proposed contribution is the resulting transition and matching long-horizon order in that class.
+
+\clearpage\section{Information, preferences and results}
+Time is discrete and the risk-free asset is the unit of account. Each contribution is one such unit. Let $r_t=\log G_t$ and $S_j=\sum_{i=1}^j r_i$, with $S_0=0$. For a law $P$, define
+\begin{align}
+ V_T&=\frac1T\sum_{j=0}^{T-1}e^{S_T-S_j},&
+ J_T(P)&=\E_P\log V_T,\label{wealth}\\
+ X_j&=-S_j,& H_n&=\log\sum_{j=0}^{n-1}e^{X_j}.\nonumber
+\end{align}
+Thus $J_T=\E S_T-\log T+\E H_T$. All logarithms are natural. Write $\D_q(P)$ for the collection, indexed by endpoints, of the joint laws of
+\[
+ \left(\sum_{a_i<t\le b_i}r_t\right)_{i=1}^h,\qquad
+ 1\le h\le q,\quad a_i,b_i\in\mathbb Z,\quad a_i<b_i .
+\]
+Intervals may overlap, nest or be disjoint. Pairwise correlations alone are much weaker information than $\D_2$. The $h$th integer moment of $V_T$ for $h\le q$ follows by expanding \eqref{wealth}. The expected logarithm need not follow from these moments.
+
+For a class $\mathcal P$, the width at observed data $D$ and its worst value are
+\begin{align*}
+ W_T(D)&=\sup_{P,Q\in\mathcal P:\,\D_q(P)=\D_q(Q)=D}|J_T(P)-J_T(Q)|,\\
+ \W_{T,q}&=\sup_{D\ \mathrm{feasible}} W_T(D).
+\end{align*}
+For any matched pair let $\Delta Y=\E_PY-\E_QY$. Its signed gap is $\Delta H_T$. In Sections \ref{coarse} and \ref{fine} the cross-model requirements are equality of $\E S_T$ and equality in law of every selection of at most $q$ prefix coordinates. Each law must also obey the stated step bound and, when imposed, the low-growth bound. The finite-horizon estimate \eqref{interpolate} additionally uses a common marginal and \eqref{cm} through order two.
+
+\paragraph{A finite comparison.}
+On a finite path space $\Omega$, let $\mathcal S$ span all functions of up to $q$ interval sums within that space, including constants. With both probability laws unrestricted except for matching these projections, standard finite-dimensional duality gives
+\[
+ \sup_{P,Q:\,\Delta s=0\ \forall s\in\mathcal S}|\Delta f|
+ =2\inf_{s\in\mathcal S}\|f-s\|_\infty .
+\]
+Subtracting any $s$ proves the upper bound. If the distance is positive, a norming functional on the quotient by $\mathcal S$ lifts to a signed vector of $\ell^1$ norm one annihilating $\mathcal S$. Its two parts each have mass $1/2$ because constants belong to $\mathcal S$. Doubling them gives the required probabilities. At distance zero equality is immediate. This argument cannot ensure a specified marginal, conditional moments or a stationary extension. Those constraints motivate the construction in Section \ref{construct}.
+
+\subsection{Market class}
+Fix $k\ge1$ and a law $\pi$ of $G_t$ with compact support $K=\operatorname{supp}\pi\subset(0,\infty)$. Let $|\log G_t|\le u$, $m_i=\int g^i\,d\pi$ and $\mu=\int\log g\,d\pi>0$. We use two-sided strictly stationary, absolutely regular processes with marginal $\pi$ and
+\begin{equation}
+ \E[G_t^i\mid\F_{t-1}]=m_i\quad (1\le i\le k),\qquad
+ \F_{t-1}=\sigma(G_j:j<t).\label{cm}
+\end{equation}
+Absolute regularity means the expected total variation distance of the conditional future law given the past from its unconditional law tends to zero as the separating lag grows. We impose no uniform mixing rate. For $k\ge2$ both conditional mean and variance of gross growth are fixed. The recursion $TV_T=G_T(1+(T-1)V_{T-1})$ then identifies the first $k$ moments by induction, irrespective of $q$.
+
+Define the lowest admissible conditional log drift by
+\begin{equation}
+ \ell_k=\min_{\nu\ \mathrm{on}\ K}
+ \left\{\int\log g\,d\nu:\ \int g^i\,d\nu=m_i,\ 1\le i\le k\right\}.\label{drift}
+\end{equation}
+The minimum exists by compactness. For rate lower bounds we assume $\ell_k<0$. The simple return premium is positive even then, since $m_1\ge e^\mu>1$. The distinction between log drift and expected gross growth permits low-growth episodes. For any fixed $k$, such laws exist. Start with a uniform law on a positive compact interval and let $h$ be the residual after projecting $\log g$ on polynomials through degree $k$ in its $L^2$ space. The densities $1\pm\epsilon h$ relative to that law are positive for small $\epsilon$, share the moments and separate the log means by $2\epsilon\E h^2$. Rescale both gross returns by the same constant to center the two log means about zero. Use the positive-mean law as $\pi$.
+
+For $0<\beta\le1$ restrict the class further by
+\begin{equation}
+ P(S_n\le\delta n)\le A n^{-\beta}\quad(n\ge1),\qquad A,\delta>0.\label{tail}
+\end{equation}
+This controls growth below a positive benchmark. A bound on loss probability alone would be weaker. We use $\beta=0$ for the unrestricted class. In upper bounds $A,\delta$ are fixed in advance. In lower bounds there are $A_0<\infty,\delta_0>0$ depending only on $\pi,k,\beta$ for which the examples work whenever $A\ge A_0$ and $0<\delta\le\delta_0$. No constant in a rate may depend on $T$ or $q$. Write $a\asymp b$ for two-sided bounds by positive constant multiples and $\lp x=\max(0,\log x)$.
+
+\subsection{Main results}
+\begin{theorem}[First failure]\label{first}
+For $T\le q+1$ the width is zero. For the converse work in the class without an additional tail restriction. Suppose the log-return law dominates a positive multiple of Lebesgue measure on an open interval. For fixed $q,k$ there is an exponentially absolutely regular law sharing $\D_q$ and \eqref{cm} with the independent product law of $\pi$, but differing from it in $J_T$ for every $T\ge q+2$. This result does not require $\ell_k<0$.
+\end{theorem}
+
+In Theorems 2--4 only the lower bounds require $\ell_k<0$ and, for $\beta>0$, the ranges of $A,\delta$ after \eqref{tail}. Put $b_q=q^2\log(2q)$ and $v=q^2\log(2T)/T$.
+
+\begin{samepage}\begin{theorem}[Long horizons]\label{long}
+For $T\ge C b_q$,
+\[
+ \W_{T,q}\asymp
+ \begin{cases}
+ T^{1-\beta}/q^2,&0\le\beta<1,\\
+ q^{-2}\{1+\lp(T/b_q)\},&\beta=1.
+ \end{cases}
+\]
+For $0<\beta\le1$ and each $q$, one fixed pair attains the lower order simultaneously at all these horizons. For $\beta=0$ the pair may depend on $T$.
+\end{theorem}\end{samepage}
+
+\begin{theorem}[Necessity of the logarithm]\label{necessity}
+If $q\to\infty$ and $T=o(b_q)$, then
+$\W_{T,q}=o(T^{1-\beta}/q^2)$.
+In particular no fixed multiple of $q^2$ suffices for the long-horizon lower rate.
+\end{theorem}
+
+\begin{samepage}\begin{theorem}[Transition region]\label{middle}
+For sufficiently large $T$, $v\ge1$ and $q^2\le c_0 T$ with a sufficiently small fixed $c_0>0$,
+\[
+ c T^{-\beta}\log(2T)e^{-Cv}
+ \ \le\ \W_{T,q}\ \le\
+ C T^{-\beta}\log(2T)e^{-cv}.
+\]
+For the upper bound alone, retain $v\ge1$ and replace $q^2\le c_0 T$ by $q^2\le T$. The lower pair may depend on both $q$ and $T$.
+\end{theorem}\end{samepage}
+
+The exponential constants in Theorem \ref{middle} need not agree. For instance, at $T$ of order $q^2\sqrt{\log q}$ the ratio to $T^{1-\beta}/q^2$ decays as $\exp[-\Theta(\sqrt{\log q})]$. No matching lower rate is claimed throughout the much shorter region just above $q+1$. Extending the bound to all $v<1$ would fail. At $\beta=0$ and $T=q^3$, Theorem \ref{long} gives order $q$ under the lower assumptions, whereas extrapolating the displayed upper formula to $v<1$ would give only $O(\log q)$.
+\section{The first unidentified horizon}
+\begin{proof}[Proof of Theorem \ref{first}]
+The vector $(S_1,\ldots,S_{T-1})$ suffices for $H_T$. For the converse let $n=q+1$ and work in a block of $n$ periods, with cumulative coordinates $x_i=r_1+\cdots+r_i$, $x_0=0$. The transformation has determinant one. Inside the open set where each increment lies in the interval of the density lower bound, take a smooth compactly supported function $\phi$. Perturb the independent product law by adding $\epsilon L\phi\,dx$, where
+\[
+ L=\prod_{\varnothing\ne A\subseteq\{1,\ldots,n\}}
+       \left(\sum_{i\in A}\partial_{x_i}\right)
+       \prod_{j=1}^k(\partial_{x_n}+j).
+\]
+The derivatives commute, the perturbation integrates to zero and both signs of sufficiently small $\epsilon$ are admissible.
+
+Represent each observed difference $x_b-x_a$ by an edge on vertices $0,\ldots,n$. At most $q$ edges cannot connect these $q+2$ vertices. A component $A$ avoiding 0 supplies a translation direction that preserves every observation. Integration along this direction kills the corresponding derivative in $L$. Thus every joint projection in question is unchanged. In particular any proper subset of the increments keeps its product law. At the last date, for fixed earlier coordinates,
+\[
+ \int e^{j(x_n-x_{n-1})} L\phi\,dx_n=0\qquad(0\le j\le k).
+\]
+Integration by parts uses $\partial_{x_n}+j$ for $j>0$ and the singleton derivative for zero. This proves \eqref{cm} within the block.
+
+Concatenate independent blocks of lengths one and $n$, each length chosen with positive probability. The one-step block has law $\pi$. To obtain a two-sided stationary process, sample the block covering the origin with probability proportional to its length times its ordinary probability, choose a uniform position and append ordinary independent blocks in both directions. The finite chain of remaining lengths is irreducible and aperiodic. Couple two copies until a simultaneous renewal, then use common blocks. The coupling time has an exponential tail since in a fixed number of steps a sequence of unit blocks can synchronize any two starting states with uniformly positive probability. This proves exponential absolute regularity. Conditional on boundaries alone, an interval cuts out at most one subinterval per block. Independence across blocks preserves every joint projection, and averaging over boundaries gives \eqref{cm} for the natural history.
+
+It remains to separate the values. Fix $T\ge n+1$. The expectation of $H_T$ is a polynomial in $\epsilon$. Its derivative at zero sums single-block insertions over the complete blocks in the first $T-1$ steps. Partial blocks have zero contribution. Conditional on all external coordinates an insertion acts on
+\[
+ f(x)=\log\left(C+\sum_{i=1}^n b_i e^{-x_i}\right),\qquad C,b_i>0.
+\]
+Terms after the block enter $b_n$, and the term at the block's start enters $C$. For fixed $T$ the coefficients are bounded above and away from zero. In $y_i=e^{-x_i}$ the coefficient of $y_1\cdots y_n$ at the origin is
+$(-1)^{n-1}(n-1)!\prod_i b_i/C^n$.
+After integration by parts, the adjoint $L^*$ multiplies this coefficient by
+$\prod_{A\ne\varnothing}|A|\prod_{j=1}^k(1+j)>0$.
+The sign survives averaging over external coordinates and summing over positions. A full block has positive probability. The averaged kernel is real analytic on $\R^n$, by uniform local analytic bounds for fixed $T$, and this coefficient proves it is not identically zero. Indeed the power series converges on a common neighborhood of zero for fixed $T$, and all sufficiently small positive $y_i$ correspond to finite $x_i$. Analyticity thus precludes vanishing on any open ball in the admissible region.
+
+Choose a closed ball with interior in the admissible open set. For each $T$ the derivative is a nonzero continuous linear functional on the Fr\'echet space of smooth functions supported on this ball. By the Baire category theorem one $\phi$ avoids the kernels of all these functionals. Exclude the finitely many roots for each $T$ of the difference from the product-law value. An admissible $\epsilon$ remains after this countable exclusion.
+\end{proof}
+
+\subsection{A finite witness for three deposits}
+Here is an exact check of the opening example, independent of the smoothness argument. Use cumulative log prices $(x,y)$ in units of $\log 2$ for a two-step block. For the translation $\tau_v$ taking a point mass at $z$ to one at $z+v$, form the signed measure
+\[
+ \sigma=(\tau_{(1,0)}-I)(\tau_{(0,1)}-I)(\tau_{(1,1)}-I)
+         (\tau_{(0,1)}-2I)(\tau_{(0,1)}-4I)\delta_{(0,0)} .
+\]
+There are thirteen nonzero weights. The first three factors make the projections onto $y$, $x$ and $y-x$ vanish, respectively. For fixed $x$, summing the weights against $2^{j(y-x)}$ gives zero for $j=0,1,2$ by the three vertical factors. As a baseline, take independent increments uniform in log units on the integers from $-2$ to 4. The support covers all required increments, and a sufficiently small positive multiple of $\sigma$ preserves positivity. Both the conditional first and second growth moments remain unchanged.
+
+The weighted sum of $\log(1+2^{-x}+2^{-y})$ is the logarithm of the rational number
+\[
+ \prod_{x,y}(1+2^{-x}+2^{-y})^{\sigma(x,y)} .
+\]
+Counting factors of three in the numerator minus those in the denominator gives $-7$, so the logarithm cannot vanish. With equally likely one- and two-step blocks the stationary probability of starting at a two-step block boundary with two steps available is $1/3$. Other windows see only unchanged projections. The difference at $T=3$ is therefore one third of the perturbation size times this nonzero logarithm. The large support simplifies exact arithmetic and has no calibration role.
+
+\section{A bound for long horizons}\label{coarse}
+The proofs of the rate theorems use two bounds on the increment from $N$ to $n$, where $N<n\le2N$. In this section we establish
+\begin{equation}
+ |\Delta(H_n-H_N)|\le C n^{-\beta}\min\{n/q^2,(n/q^2)^2\}.
+ \label{coarsebound}
+\end{equation}
+Throughout, $c,C$ denote positive constants that may change from line to line.
+
+\subsection{Counting exceedances}
+Add independent standard Gumbel variables $Z_i$ with distribution function $\exp(-e^{-z})$. Conditional on the path, $M_b=\max_{i<b}(X_i+Z_i)$ has the law of $H_b+Z_0$ by multiplication of distribution functions. The same construction is used in sampling without replacement \cite{kool}. We have In particular $\E_Z(M_n-M_N)=H_n-H_N$, with the expectation taken over the auxiliary noise at fixed prices.
+\[
+ M_n-M_N=\int_{Z_0}^\infty
+ \left(\I_{\{K_n(z)>0\}}-\I_{\{K_N(z)>0\}}\right)dz,\quad
+ K_b(z)=\#\{i<b:X_i+Z_i>z\}.
+\]
+Let $d=\floor{q/2}+1$ and set
+\begin{equation}
+ B_d(t;m)=\left(\frac{\sin(d\theta/2)}{d\sin(\theta/2)}\right)^2,
+ \qquad \cos\theta=1-2t/m,\qquad B_d(0;m)=1.\label{fejer}
+\end{equation}
+The expansion $d^{-2}(d+2\sum_{j=1}^{d-1}(d-j)\cos j\theta)$ gives a polynomial of degree $d-1$ with values in $[0,1]$ on $[0,m]$. Replace the indicator of a positive count by $1-B_d(K_b;n)^2$. With the noise fixed, each monomial uses at most $2(d-1)\le q$ coordinates. Its expectation agrees across the two laws. We can integrate the replacement since it vanishes above the maximum and its integral is bounded by $M_b-Z_0$. At positive count $j$ its error is at most $\min(1,(n/(d^2j))^2)$.
+
+\begin{lemma}[Vertical spacing]\label{spacing}
+For any fixed path, sort the first $b$ noisy scores in descending order $Y_{(i)}$. For $1\le j<b$,
+\[
+ \E_Z(Y_{(1)}-Y_{(j+1)})\le uj+2\log(j+1)+\gamma,
+\]
+where $\gamma$ is Euler's constant.
+\end{lemma}
+\begin{proof}
+The variables $e^{-X_i-Z_i}$ are independent exponential clocks with rates $e^{X_i}$ and total rate $W$. After removing at most $j$ points, every removed point lies within $j$ index steps of a survivor. Each removed rate is at most $e^{uj}$ times the remaining total. The latter is at least $W/(1+je^{uj})$. By memorylessness, the expected time of the $(j+1)$st arrival is at most $(j+1)(1+je^{uj})/W$. Apply Jensen's inequality to its logarithm and subtract the first arrival's expected logarithm $-\gamma-\log W$.
+\end{proof}
+
+For $h=1,2,4,\ldots$, the expected length above $Z_0$ where $h\le K_b<2h$ is at most $C(1+u)h$ by Lemma \ref{spacing} with $j=\min(2h,b-1)$. The case $b=1$ incurs no error. With $x=n/d^2$, the expected integrated error for either count, uniformly in the path, is bounded by
+\[
+ C(1+u)\sum_{h=1,2,4,\ldots}h\min(1,x^2/h^2)
+ \le C'(1+u)\min(x,x^2).
+\]
+
+\subsection{Localizing to low growth}\label{local}
+If $\beta=0$ this proves \eqref{coarsebound}. Otherwise call a path exceptional when some $N\le i<n$ satisfies $S_i<\delta N/2$. A grid from $N$ with step $\max(1,\floor{\delta N/(4u)})$ has bounded size. The nearest grid point to the left of a violation satisfies $S_j\le\delta j$ by the step bound. Hence the exceptional probability is $O(n^{-\beta})$ by \eqref{tail}. The polynomial terms have already canceled in unconditional expectation. Only the residuals are restricted to this price event, on which the fixed-path noise estimate still applies.
+
+On the complement both counts are identical unless a later score exceeds $z$. The error difference there is at most $2\min(1,x^2)$. The expected length where a later score exceeds the common anchor is at most
+\[
+ \sum_{i=N}^{n-1}\E[(Z_i-Z_0-\delta N/2)^+]\le n e^{-\delta N/2}
+\]
+by the logistic tail of a difference of independent Gumbels. This proves \eqref{coarsebound}. Summing from 1 by doubling with a final truncated step gives $C T^{1-\beta}/q^2$ for $\beta<1$. At $\beta=1$ we will need the next section to locate the start of logarithmic accumulation.
+
+\section{Why the logarithmic factor is necessary}\label{fine}
+For $N<n\le2N$ and $q^2\log(2n)/n\ge1$, we prove
+\begin{equation}
+ |\Delta(H_n-H_N)|\le C n^{-\beta}\log(2n)
+ \exp\{-c\min(q^2/n,1)\log(2n)\}.\label{finebound}
+\end{equation}
+A direct union approximation would charge one query for every time point it reads. Reading all the coordinates of each selected block would also be expensive. Instead we first test a block using only its first price. We charge the full block length only to a separate polynomial that examines a small number of selected blocks.
+
+\subsection{A polynomial for zero successes}
+The following version of a small-error OR approximant includes bounds for its integral and its growth outside the approximation interval. It uses the classical strategy of imposing zeros and then applying Chebyshev factors \cite[Section 4.2]{sherstov}.
+
+\begin{lemma}\label{zero}
+For integers $1\le k_0\le h/4$ there is a polynomial $R$ of degree $r\le C\sqrt{k_0h}$ such that $R(0)=1$, and for integers $1\le t\le h$,
+\[
+ |R(t)|\le\min\{1,C e^{-c k_0}(1+t)^{-2}\}.
+\]
+For real $t\ge h$, $|R(t)|\le(C_1 t/h)^r$ for an absolute $C_1$.
+\end{lemma}
+\begin{proof}
+Put $b_j=2^j k_0$ for $j\ge0$ with $b_j\le h/2$, and $d_j=\ceil{6k_0\sqrt{h/b_j}}$. Using first-kind Chebyshev polynomials $\mathcal T_d$, take
+\[
+ R(t)=\prod_{i=1}^{k_0}(1-t/i)
+ \prod_j\frac{\mathcal T_{d_j}((h+b_j-2t)/(h-b_j))}
+                  {\mathcal T_{d_j}((h+b_j)/(h-b_j))}.
+\]
+The ratios have modulus at most one on $[0,h]$ and at most $2e^{-12k_0}$ on $[b_j,h]$, since $\operatorname{arcosh}((1+x)/(1-x))\ge2\sqrt x$. The first $k_0$ positive integers are zeros. For larger integers let $p$ count the thresholds $b_j\le t$. Then $t/k_0\le2^{p+1}$ and the first product is bounded by $(et/k_0)^{k_0}$. Multiplying by $(2e^{-12k_0})^p$ gives the claimed decay. Sum the degrees geometrically. Beyond $h$ each ratio is bounded by $(8t/h)^{d_j}$. The factor $(eh/k_0)^{k_0}$ in the first product can be absorbed in a constant to power $r$, since $r\ge6\sqrt{k_0h}$.
+\end{proof}
+
+\subsection{Block classification and the coordinate budget}
+For a prefix $I$ of length $N$ or $n$, let $y_i=e^{X_i-z}$ and $F_I(z)=\exp(-\sum_{i\in I}y_i)$. Conditional on the path, this is the distribution function of the noisy maximum. Thus $H_n-H_N$ is the integral of the shorter prefix's distribution function minus the longer one's. Truncate at $-10\log n$ and $un+10\log n$ with error $O(n^{-9})$, using the time-zero point and $\sum e^{X_i}\le ne^{un}$.
+
+Take $a=1/32$, $L=\floor{a\log n/(1+u)}$ and assume $n$ sufficiently large. Split at $N$ and partition both segments into consecutive blocks of length $L$, allowing one shorter block per segment. There are $B\asymp n/\log n$ blocks. Use the same partition and parameters for both prefixes. At level $z$ a block is heavy if its first $y_i$ is at least $n^{-2a}$. All terms of a light block are at most $n^{-a}$ by the bounded steps. Write $H$ for the number of heavy blocks in $I$, distinct from the log sum $H_n$.
+
+\paragraph{Light blocks.}
+Their total $V$ is in $[0,M]$, $M=n^{1-a}$. A polynomial $P$ of degree $O(\sqrt{M\log n})$ approximates $e^{-V}$ there with error at most $n^{-12}$. Indeed, take $\cos\theta=1-2V/M$ and let $D$ be the difference of two independent Poisson variables with mean $M/4$. Then $\E\cos(D\theta)=e^{-V}$. Truncating at $|D|\le C\sqrt{M\log n}$ works by the moment generating function $\exp[(M/2)(\cosh t-1)]$ and the exponential Markov bound at $t$ proportional to $\sqrt{\log n/M}$. Each term of $V$ reads only its coordinate and the block's first coordinate.
+
+\paragraph{Heavy blocks.}
+Independently declare success in each heavy block with probability $1-\exp(-\sum_{\rm block}y_i)$ and count successes $t$. The heavy factor is the conditional probability of $t=0$. Take $h=\floor{\sqrt n}$ and $1\le k_0\le\log n$. Use Lemma \ref{zero} up to $h$. To control extrapolation multiply by
+\[
+ D_*(H)=B_d(H;B)^r,\qquad d=\ceil{\sqrt{4 C_1 B/h}},
+\]
+in the notation of \eqref{fejer}. This polynomial has degree $r(d-1)$, takes values in $[0,1]$ and is at most $(h/(4C_1 H))^r$ for $H>0$. The cosine expansion and $1-\cos j\theta\le j^2(1-\cos\theta)$ give $1-D_*(H)\le C r H/h$. For $H>h$ the product $|D_*(H)R(t)|$ is at most $4^{-r}$ for every integer $0\le t\le H$. The true probability of zero successes is then at most $\exp(-hn^{-2a})$.
+
+Use the replacement $\widehat F_I=P(V)D_*(H)\E[R(t)\mid X]$. Let $a_b$ indicate that block $b$ is heavy and $p_b=1-\exp(-\sum_{i\in b}y_i)$. For the falling factorial $(t)_j=t(t-1)\cdots(t-j+1)$, conditional independence gives
+\[
+ \E[(t)_j\mid X]=j!\sum_{\substack{J\subseteq\{\text{blocks in }I\}\\|J|=j}}
+                 \prod_{b\in J}a_b p_b .
+\]
+Expanding $R$ in this basis shows that each resulting term reads at most $rL$ coordinates. A term of $D_*(H)$ reads at most $r(d-1)$ block starts since $H=\sum_b a_b$. In $V=\sum_b(1-a_b)\sum_{i\in b}y_i$ each summand reads at most two coordinates. Taking the union of the coordinates read by the three factors gives
+\begin{equation}
+ 2\deg P+rL+r(d-1)\le C_2\sqrt{k_0 B}\label{budget}
+\end{equation}
+Indeed $r(d-1)=O(\sqrt{k_0B})$, while uniformly for $1\le k_0\le\log n$,
+\[
+ \frac{2\deg P}{\sqrt{k_0 B}}=O(n^{-1/64}\log n),\qquad
+ \frac{rL}{\sqrt{k_0 B}}=O(n^{-1/4}(\log n)^{3/2}).
+\]
+Take $k_0=\floor{c_2\min(q^2/B,\log n)}$ with $0<c_2<\min(1,C_2^{-2})$. If this is zero, then for sufficiently large $n$ the quantity $q^2\log(2n)/n$ is between one and a fixed constant. Bound \eqref{coarsebound} then suffices since $n/q^2\le\log(2n)$. Otherwise \eqref{budget} is at most $q$, and $k_0\ge c\min(q^2/n,1)\log(2n)$. Each term is a function of a fixed set of at most $q$ coordinates, including the indicators selecting the blocks. Hence $\Delta\widehat F_I(z)=0$ at every fixed $z$.
+
+Integrate this equality over the entire deterministic truncation interval. All terms are bounded there for fixed $n$. In bounding residuals we may now use path-dependent ranges of $z$ and events involving the entire path. Matching projections conditional on those events would generally be invalid.
+
+\subsection{Integration over levels}
+Write $x_*=\max_{i\in I}X_i$. For $z>x_*+10\log n$ all blocks are light and the error is at most $n^{-12}$. When $|z-x_*|\le10\log n$ and $H\le h$, the error from positive counts is at most $Ce^{-c k_0}$. The error from attenuating the zero count is at most
+\[
+ C r(H/h)\exp(-Hn^{-2a})\le C r n^{2a}/h.
+\]
+The last bound is $O(n^{-3/16}\sqrt{\log n})$, absorbed by decreasing $c$ since $k_0\le\log n$. For $H>h$ bound the product $D_*R$ before taking expectations. Thus $|D_*\E[R(t)\mid X]|\le1$ in both regimes. Replacing $e^{-V}$ by $P(V)$ costs at most $n^{-12}$ everywhere, even where $R$ alone could be large.
+
+For $w=x_*-z>10\log n$ at least $c_u w$ consecutive points have $y_i\ge n^5$. Indeed take points within $w/(2(1+u))$ steps of a maximizer, truncated to the prefix, and use $|I|\ge n/2$ and $w\le un+10\log n$. These points lie in at least $c_u w/L$ heavy blocks. Except with probability at most $n e^{-n^5}$ they all trigger successes in their respective blocks. For $H\le h$ the polynomial error, apart from negligible terms, is bounded by
+$C e^{-c k_0}(1+w/L)^{-2}$.
+Its integral is at most $CL e^{-c k_0}$. For $H>h$ the extrapolation error remains negligible even over the entire truncated interval. We obtain a uniform integrated error $C\log n\,e^{-c k_0}$.
+
+For $\beta=0$ this suffices. For $\beta>0$ use the exceptional event of Section \ref{local}. Off that event, all later blocks are light throughout the truncated interval for sufficiently large $n$. The heavy approximation is common to both prefixes and bounded. The extra light sum is at most $n^{11}e^{-\delta N/2}$. The two light polynomials differ by at most this amount plus $2n^{-12}$. On the exceptional event apply the uniform integrated error and multiply by its probability. The truncation and integrated light errors are $O(n^{-9})$, absorbed uniformly for $\beta\le1$ by taking $c$ small. Increasing $C$ covers bounded $n$. This proves \eqref{finebound}.
+\subsection{Summing the bounds}
+Double from 1 to $T$ with a possible shorter last step. Terms with $n\le q+1$ vanish. For $q<n\le q^2$, use the smaller of \eqref{coarsebound} and \eqref{finebound}, bounded by the former to the power $3/4$ times the latter to the power $1/4$. For some $0<\epsilon<\min(1/4,c/4)$, absorbing $(\log(2n))^{1/4}$, this gives
+\[
+ C n^{-\beta}(n/q^2)^{3/2} n^{-\epsilon}.
+\]
+The sum is at most this expression evaluated at $m=\min(T,q^2)$ up to a constant, since $3/2-\beta-\epsilon>0$.
+
+For $q^2<T$ and $v\ge1$, the remaining scales have $\log(2n)\asymp\log(2T)$, as $T\le q^2\log(2T)$. The exponent in \eqref{finebound} is at least $cvT/n$ in magnitude. Summing backwards, using $\sum_{j\ge0}2^{j\beta}e^{-cv2^j}\le C e^{-c'v}$ for $v\ge1$, yields
+\begin{equation}
+ |\Delta H_T|\le C T^{-\beta}\log(2T)e^{-c'v}.\label{trans}
+\end{equation}
+The earlier scales contribute $O(q^{-2\beta-2\epsilon})$, absorbed on decreasing $c'$ since $v\le\log(2T)$ and $T/q^2\le\log(2T)$. At $T=q^2$ the first sum alone is $O(T^{-\beta-\epsilon})$ and $v=\log(2T)$, so \eqref{trans} holds for $c'\le\epsilon$ as well. This proves the upper half of Theorem \ref{middle}. For $T=o(b_q)$ with $T>q^2$, the ratio to $T^{1-\beta}/q^2$ is at most $Cv e^{-c'v}\to0$. For $T\le q^2$ the first sum already implies the result, with exact equality of values for $T\le q+1$. This proves Theorem \ref{necessity}.
+
+At $\beta=1$, sum first to $\floor{b_q}$ using \eqref{trans} for large $q$. This costs $O(q^{-2})$. Every subsequent doubling costs at most $Cq^{-2}$ by \eqref{coarsebound}. Increasing the constant for bounded $q$ proves the remaining upper bound in Theorem \ref{long}.
+
+\section{Building compatible markets}\label{construct}
+The examples use two levels of randomness. A vector of indicators specifies whether a downward or upward move comes first within each slot. Conditional on this vector, the process follows a target path with random errors. Changing an indicator leaves the total return of its slot unchanged. This permits matching intervals far longer than any single slot.
+
+\subsection{Matching local observations with different global probabilities}
+\begin{lemma}\label{bits}
+For each integer $d\ge1$ there are laws $Q_0,P_0$ on $m=4d^2$ binary indicators agreeing on any $d$ coordinates. For every subset, the probability that all its indicators vanish is at least as large under $Q_0$ as under $P_0$. For the full set the difference exceeds $1/2$. Each indicator has probability at most $C/d$ of being one.
+\end{lemma}
+\begin{proof}
+Adapt the square nodes of \v Spalek \cite{spalek}. Use
+$B=\{0,1\}\cup\{4i^2:1\le i\le d\}$ and weights
+\[
+ w_x=\frac{\prod_{y\in B\setminus\{0\}}(-y)}
+              {\prod_{y\in B\setminus\{x\}}(x-y)}.
+\]
+Thus $w_0=1$. Comparing leading coefficients in Lagrange interpolation shows that $\sum_x w_x p(x)=0$ through degree $d$. Let $b$ be the positive mass. The positive and negative parts divided by $b$ give the two laws of a count $x$ under $Q_0$ and $P_0$, respectively. Choose $x$ positions uniformly without replacement. Any prescribed pattern of at most $d$ bits has conditional probability polynomial in $x$ of degree at most $d$, by the falling factorial formula.
+
+The weights alternate, $w_1<0$, and direct multiplication gives
+\[
+ |w_{4i^2}|=\frac{2(d!)^2}{(4i^2-1)(d-i)!(d+i)!}
+ \le\frac{2}{4i^2-1}.
+\]
+The upper bounds sum to less than one by telescoping. Thus $1\le b<2$ and the full-set difference is $1/b$. The first absolute moment of the unnormalized signed weights is $O(d)$, proving the single-bit bound after division by $m$.
+
+For $h$ specified positions, the conditional all-zero probability is
+$f(x)=\binom{m-x}{h}/\binom mh$, using zero outside the feasible range. By Pascal's identity the $r$th forward differences have sign $(-1)^r$ or vanish. The same sign holds for divided differences at arbitrary integer nodes. Insert a missing interior integer $z$ in $x_0<\cdots<x_r$. The original difference is a convex combination of the new differences omitting the right and left endpoints, with respective weights $(z-x_0)/(x_r-x_0)$ and $(x_r-z)/(x_r-x_0)$. Induction on the span gives the claim. For $r=d+1$ the numerator of $w_x$ supplies the same sign, so $\sum_x w_x f(x)\ge0$.
+\end{proof}
+
+For the transition region we use $g$ groups of $4d^2$ slots, for a total of $m=4d^2g$. Let $Q_b$ mix the product laws with an even number of $P_0$ groups uniformly, and $P_b$ do so for odd parity. Then
+\begin{equation}
+ Q_b-P_b=2^{1-g}(Q_0-P_0)^{\otimes g}.\label{tensor}
+\end{equation}
+Any set of at most $gd$ coordinates reads at most $d$ in some group, so its joint law agrees. For each subset the all-zero probability difference is nonnegative by multiplication, and on all slots it is at least $2^{1-2g}$. For bits $b_i$ and any $z_i\in[0,1]$ this implies
+\begin{equation}
+ (\E_{Q_b}-\E_{P_b})\prod_{i=1}^m z_i^{b_i}
+ \ge 2^{1-2g}\prod_{i=1}^m(1-z_i).\label{product}
+\end{equation}
+Indeed, include each position independently with probability $1-z_i$, then use the full-subset term alone.
+
+\subsection{Growth laws and error correction}
+We need a family of one-step laws $F_v$ with the moments in \eqref{cm}, log mean $v$ for $|v|\le2a$ with some $a>0$, and $F_v\le D\pi$ for a fixed $D$. A minimizer in \eqref{drift} need not be dominated by $\pi$. Approximate it weakly by finitely supported laws on $K$, replacing each atom by $\pi$ conditioned on a shrinking neighborhood. Each resulting law $\nu_j$ is bounded by a finite multiple of $\pi$. Its moment error $e_j$ tends to zero.
+
+To correct the error, put $h(x)=(x,\ldots,x^k)^\top$, $\bar h=\E_\pi h$ and $\Sigma=\operatorname{Cov}_\pi(h)$. Each $e_j$ is in the range of $\Sigma$ because a linear combination of zero variance is constant on $K$. For small $w$ in that range the density
+$1+(\Sigma^+w)^\top(h-\bar h)$ relative to $\pi$ is nonnegative and shifts the moments by $w$, with $\Sigma^+$ the pseudoinverse. Mix this law into $\nu_j$ with weight $\epsilon_j=\sqrt{\|e_j\|}$ and $w=-(1-\epsilon_j)e_j/\epsilon_j$ when $e_j\ne0$. For large fixed $j$ this preserves negative log mean and corrects the moments exactly. Interpolation with $\pi$ produces the family claimed above.
+
+On a segment of target slope $v\in\{-a,0,a\}$, let $e$ be the current excess of the realized log path over its target. Draw the next growth from $F_{v-a\,\mathrm{sgn}(e)}$. With $e'$ the next error, there are $\eta>0$, $\lambda<1$ and $D_0<\infty$ such that
+\begin{equation}
+ \E[e^{\eta|e'|}\mid e]\le\lambda e^{\eta|e|}+D_0.\label{track}
+\end{equation}
+For $|e|>u+a$ no crossing is possible. Hoeffding's bound gives $\lambda=\exp(-\eta a+\eta^2u^2/2)<1$ for small $\eta$. On the remaining compact set use bounded steps. Thus after $t$ steps the bound is $\lambda^t e^{\eta|e|}+D_1$ with $D_1=D_0/(1-\lambda)$. This is an elementary drift estimate of the type studied by Hajek \cite{hajek}.
+
+\subsection{Cycles and the information in their endpoints}
+A long cycle has length $3s$. Starting at zero, the target log price increases at rate $a$ for $s$ steps and stays level for $s$ more. The last $s$ steps contain $m$ slots, each of length $3l$, with $l=\floor{s/(3m)}$. Any unused steps are level. A one places a downward segment of length $l$ before an upward segment of length $l$, both with absolute slope $a$. A zero reverses that order. Each slot ends with $l$ level steps.
+
+\noindent\begin{minipage}{\linewidth}\begin{center}
+\includegraphics[width=.96\linewidth]{cycle.pdf}
+\end{center}
+\figtext{\textbf{Figure 1.} Target path with three illustrative slots, scaled by cycle length and lead height. Each pair of sloping segments returns to the same level. The level part of each slot corrects accumulated tracking error. The proof uses more slots.}\end{minipage}
+
+Track the lead and plateau continuously by \eqref{track}. In each slot draw independent upward and downward segments, each tracking relative to its own starting point with initial local error zero. Place them in the order selected by the bit. Only after both segments resume correction of the global error on the level segment. This separation is essential. If the second segment responded to the first segment's error, swapping them could change the return of the whole slot.
+
+With all segment vectors and correction seeds fixed, either order gives exactly the same sum. Slot boundaries and all correction paths are therefore independent of the choice of bits under this coupling. Each internal cumulative coordinate depends on at most one bit. Even across cycles, $q$ intervals read at most $2q$ such endpoints. Using $gd\ge2q$ and independent bit vectors across cycles proves equality of $\D_q$. For \eqref{cm} condition instead on boundaries, bits and realized past, leaving unused segment draws unrevealed. Every next draw has the prescribed moments. Passing to natural history preserves them.
+
+Let $K_0=1+D_1$. Each local segment's error has exponential moment at most $K_0$. If the moment at a slot entrance is at most $B_0$, independence and the triangle inequality bound it during the two segments by $K_0^2B_0$. At the next entrance the bound is $\lambda^l K_0^2B_0+D_1$. Require $l\ge l_0$ so $\lambda^l K_0^2\le1/2$. This gives a uniform bound at every time, conditional on the bits. A union bound and integration give expected maximum absolute error $O(\log(2s))$ over a cycle.
+
+\subsection{Stationarity, compensation and future cycles}\label{renew}
+Prescribe probabilities $p_s$ that a stationary origin falls in long cycles of scales $s$, with $p_* =1-\sum_s p_s>0$ for a one-month cycle. At renewals choose the cycle types independently with probabilities proportional to $p_s/(3s)$ and $p_*$. The mean length is finite. Apply the length-biased initialization in Theorem \ref{first}, as in stationary regeneration \cite{glynn}. The type and position chain is countable, irreducible on its support, positive recurrent and aperiodic by the unit cycle. Its transition law converges in total variation from each state. Averaging over stationary starting states gives absolute regularity. Independent path marks can be attached at renewal. More explicitly, condition on the initial cycle and its mark. Its remaining time is finite almost surely. After renewal, conditional on any subsequent type and position, the current mark is fresh with the corresponding type law. The same total variation bound thus applies after shifting by the initial remaining time, with dominated convergence over initial cycles.
+
+Let $M_s$ be the growth law at a uniform position of a long cycle. It is common to both models, has the required moments and satisfies $M_s\le D\pi$. Use the unit-cycle law
+\[
+ F_*=\frac{\pi-\sum_s p_s M_s}{p_*}.
+\]
+For sufficiently small total long-cycle mass this is nonnegative with log mean at least $\mu/2$, and has the same moments. The stationary marginal is exactly $\pi$.
+
+Starting at a renewal, there are uniform $\xi\in(0,1]$ and $\kappa>0$ such that, for any fixed sequence of cycle lengths,
+\begin{equation}
+ \E[e^{-\xi S_j}\mid\text{lengths}]\le C_0e^{-\kappa j}.\label{future}
+\end{equation}
+To see uniformity, first fix the tracking parameters and $l_0$ from \eqref{track}. At every scale require $l\ge l_0$, so the same contraction $\lambda^l K_0^2\le1/2$ applies. Restrict total long-cycle mass by a fixed constant giving $F_*\ge0$ and mean log growth at least $\mu/2$. For all such unit cycles, Hoeffding's inequality gives $\E e^{-\xi r}\le \exp(-\xi\mu/2+\xi^2u^2/2)\le e^{-\xi\mu/4}$ for a fixed sufficiently small $0<\xi\le\min(1,\eta)$. In a long cycle the target at step $j$ is at least $aj/6$, since after the lead its height is at least $a(s-l)$ and $j\le3s$. The tracking estimate gives $C_0e^{-\xi aj/6}$ for each such prefix, uniformly in the bits. Impose a fixed minimum scale with $\log C_0\le\xi a(3s)/12$. Complete cycles then have no prefactor at rate $\kappa=\min(\xi\mu/4,\xi a/12)$. Multiply their estimates and that of the last prefix to obtain \eqref{future}. Subadditivity gives, for $h\ge0$,
+\[
+ \E\left[\left(\sum_{j\ge h}e^{-S_j}\right)^\xi\ \middle|\ \text{lengths}\right]
+ \le C e^{-\kappa h}.
+\]
+In particular the expected log sum from a renewal is bounded, since $\log(1+x)\le x^\xi/\xi$ for $x\ge0$.
+
+\paragraph{Replacing a continuation.}
+Suppose two fresh continuations differ only in bit laws at scales at least $s_*$. Use identical lengths, unit draws and non-bit randomness, and couple identical bit laws wherever possible. Up to the end of the lead of the first potentially different cycle their prices agree. If the window ends sooner there is no cost. Otherwise its sum contains the term at the start of that cycle. Relative to this term the omitted tail beyond the lead has expected $\xi$th power at most $C e^{-\kappa s_*}$, by the preceding conditional estimate starting at that renewal. Truncating both sums there and applying the log inequality bounds the expected absolute difference by $C'e^{-\kappa s_*}$. This is uniform in the current path whenever the window starts before that renewal. In particular one may use a common independent continuation after the current cycle for both laws at this cost. The part between renewals and the next lead is retained.
+
+For $\beta>0$ we use either one scale of mass $\theta s^{-\beta}$ or dyadic scales with those masses, with small fixed $\theta$. The forward remaining length $R_0$ of the initial cycle then satisfies $P(R_0>\epsilon n)\le C_\epsilon n^{-\beta}$ by summing over $3s>\epsilon n$. On the complement discard at worst $u\epsilon n$ of initial losses. By \eqref{future} the probability of $S_n\le\delta n$ there is at most $C_0\exp\{\xi(\delta+u\epsilon)n-\kappa(1-\epsilon)n\}$. Choose $\epsilon,\delta$ small. This verifies \eqref{tail} uniformly.
+
+\section{Lower bounds}
+\subsection{Long horizons}
+Use one group, $d=2q$, $m=16q^2$. In a cycle of scale $s$ replace $H_T$ by the maximum target loss over the next $\min(T-1,R_0)$ steps, including the starting point. Conditional on the position, the expected absolute error is $O(\log(2s))$. Two maximum tracking errors account for the path and starting level. The log sum differs from its maximum by at most $\log(3s+1)$. Any continuation adds a bounded expectation by \eqref{future}, since the denominator already includes the renewal point.
+
+The mean target level at the origin agrees across laws. At an absolute height, the event that the negative target path exceeds that height is either common or requires at least one selected slot to be a one. This follows by ordering the two possible paths pointwise within each slot. Lemma \ref{bits} gives a nonnegative difference for every window, including truncated slots. If $T-1\ge2s$ and the origin is on the plateau, all slots are visible. The difference in expected maximum loss is at least $al/2$. Such positions cover one third of the cycle.
+
+When the origin is in a unit cycle apply the continuation estimate of Section \ref{renew} with $s_*$ the smallest long scale. Averaging over positions and using $l\ge s/(6m)$ gives
+\begin{equation}
+ \Delta H_T\ge \frac{a}{36m}\sum_{2s\le T-1}p_s s
+ -C\sum_s p_s\log(2s)-C e^{-\kappa s_*}.\label{aggregate}
+\end{equation}
+For $\beta>0$ take the smallest power of two $s_*\ge B_0m\log(2m)$, all dyadic multiples of it and $p_s=\theta s^{-\beta}$. The error is $O(\theta s_*^{-\beta}\log(2s_*))+O(e^{-\kappa s_*})$. Choose the fixed $B_0$ sufficiently large to absorb this into half the first main term for all $T\ge2s_*+1$. If $\beta<1$ use the last eligible scale. If $\beta=1$ count the eligible scales. For $\beta=0$ use only $s=\floor{(T-1)/2}$ with fixed mass $\theta$. Again the error is absorbed for $T\ge C b_q$. This completes Theorem \ref{long}.
+
+\subsection{A smaller gap near the transition}
+We now prove the lower bound of Theorem \ref{middle}. An additive tracking error of order $\log s$ could exceed the entire signal. We compare the actual log sums instead.
+
+Take $s=\floor{(T-1)/2}$ with stationary mass $p=\theta s^{-\beta}$ and no other long scales. For a large fixed $D_2$ choose
+\[
+ g=\ceil{D_2 v},\qquad d=\ceil{2q/g},\qquad
+ m=4d^2g,\qquad l=\floor{s/(3m)}.
+\]
+\paragraph{Order of choices.}
+Fix $\pi,k,\beta$ and the constants of Section \ref{construct} first. Take $K_1\ge1$ with $\min(\eta,\xi)K_1>6$, then $B_1>(10K_1+40)/a$. Choose $D_2$ sufficiently large that $D_2/324>2B_1$. Only now choose $c_0>0$ small enough that $g\le(\log s)/10$ for all large $T$, using $v\le c_0\log(2T)$. Since $v\ge1$, $q\ge\sqrt{T/\log(2T)}$ and $q/g\to\infty$ uniformly. Thus $d\le3q/g$, $16q^2/g\le m\le36q^2/g$ and, since $s\ge T/3$ for large $T$,
+\[
+ l\ge\frac{sg}{108 q^2}-1\ge\frac{D_2}{324}\log(2T)-1
+ \ge B_1\log(2s).
+\]
+Also $g\le(D_2+1)v$ gives $l=O_{D_2}(\log(2s))$ and $d\ge c_{D_2}\sqrt{s/\log(2s)}$. Increasing the minimum $T$ ensures $l\ge l_0$ and the minimum cycle scale in Section \ref{renew}. Use \eqref{tensor}, with $gd\ge2q$, and the same fixed sufficiently small $\theta$ as before.
+
+\paragraph{The window and its two boundaries.}
+Use the common independent continuation from Section \ref{renew} after the current cycle. For either starting cycle type the total expected comparison cost is $O(e^{-\kappa s})$. A unit cycle then contributes zero difference. In a long cycle let $j\in\{0,\ldots,3s-1\}$ be the origin and $Y_i$ the log price measured from the cycle start, continued along that common future. Then
+\[
+ H_T=Y_j+\log\sum_{i=j}^{j+T-1}e^{-Y_i}.
+\]
+The expectation of $Y_j$ agrees since it depends on at most one bit when other randomness is fixed. Cancel it before changing any bits. Assign each slot the price indices from its left endpoint up to but excluding its right endpoint. In the log sum freeze to zero the bits of any slots only partly included. There are at most two. Each has probability $O(1/d)$ of being one under either law by Lemma \ref{bits}. Changing it alters log prices by at most $4ul$ and leaves subsequent prices unchanged. The log sum is 1-Lipschitz in the supremum norm by termwise comparison. The expected cost is therefore $O(ul/d)$. Freezing means evaluating a modified function on the original bit law, without conditioning on the partial bits.
+
+\paragraph{A simultaneous event independent of the bits.}
+Draw all non-bit randomness of the current cycle and an independent common continuation. Require that at every position the absolute tracking error is at most $K_1\log(2s)$ under both orders of the corresponding slot. Entrance errors and correction paths coincide for all orders. Checking at most two errors per position thus covers every bit vector. Require also that the sum of exponentials of negative cumulative returns from the next renewal, measured from that renewal, is at most $(2s)^{K_1}$. The failure probability is at most
+\[
+ C s(2s)^{-\eta K_1}+C(2s)^{-\xi K_1}=O(s^{-4})
+\]
+by the tracking bound, a union bound and \eqref{future}. This event is measurable without the current bits, which retain their original law.
+
+On this event divide the sum by $e^{-as}$. In each fully included slot the downward-first order contributes at least $e^{al}(2s)^{-K_1}$ at its trough. The whole upward-first slot contributes at most $3l(2s)^{K_1}$. Write the rescaled sum as $A+\sum_i c_i b_i$, with $A>0$ its value at the zero vector, $c_i\ge e^{al}(2s)^{-K_1}/2$ for full slots and $c_i=0$ otherwise. This affine form uses equality of the realized endpoints, including the price multiplying the continuation. For $x\ge0$,
+\[
+ \log(A+x)-\log A=\int_0^\infty e^{-tA}(1-e^{-tx})\,\frac{dt}{t}.
+\]
+Integrating first over the finite bit space gives the conditional $P_b$ minus $Q_b$ difference
+\begin{equation}
+ \int_0^\infty e^{-tA}(\E_{Q_b}-\E_{P_b})
+                  \prod_i e^{-t c_i b_i}\,\frac{dt}{t}\ge0 \label{laplace}
+\end{equation}
+by \eqref{product}. On failure of the event, any two bit vectors still change each log price by at most $4ul$. The corresponding log sums differ by at most the same amount.
+
+\paragraph{A positive contribution on the plateau.}
+For $s\le j<2s$ the window contains all slots since $T-1\ge2s$. On the good event the current cycle contributes at most $3s(2s)^{K_1}$ to $A$, since the zero-bit targets stay at or above $as$ from the plateau onward. The renewal price contributes a rescaling factor at most $(2s)^{K_1}$, and the relative future sum is at most $(2s)^{K_1}$. Thus
+\[
+ A\le 3s(2s)^{K_1}+(2s)^{2K_1}\le(2s)^{2K_1+3}.
+\]
+On the interval
+\[
+ \frac{\log(2m)}{\min c_i}\le t\le\frac1A
+\]
+we have $e^{-tA}\ge e^{-1}$ and $\prod_i(1-e^{-tc_i})\ge1/2$ by the union bound. Its logarithmic length satisfies
+\[
+ \log\frac{\min_i c_i}{A\log(2m)}
+ \ge al-(3K_1+3)\log(2s)-\log(2\log(2m))\ge al/2,
+\]
+by the choice of $B_1$ and $m\le s$. Equations \eqref{product} and \eqref{laplace} give a conditional contribution at least $cl4^{-g}$. The plateau has conditional mass $1/3$ and the good event has probability at least $1/2$ for large $s$. Other origins give a nonnegative comparison on the good event after freezing partial slots. Restoring them and accounting for the exceptional event and continuation gives
+\[
+ \Delta H_T\ge p\{cl4^{-g}-Cl/d-Cl s^{-4}\}-Ce^{-\kappa s}.
+\]
+Here $4^{-g}\ge s^{-(\log4)/10}$, while $1/d=O_{D_2}(\sqrt{\log(2s)/s})$. Both errors inside braces are $o(l4^{-g})$, and the exponential term is $o(pl4^{-g})$ even for $\beta=1$. Finally $s\asymp T$, $l\asymp\log(2T)$ and $4^{-g}\ge 4^{-1}\exp(-D_2v\log4)$. This proves the lower half of Theorem \ref{middle}.
+\section{What additional information buys}
+\subsection{A fixed source of increasingly rich data}
+\begin{corollary}
+Fix $0<\beta<1$ and $0<\alpha<1/2$. Under the lower-bound assumptions, there is one stationary reference law $Q$ such that for $q(T)=\floor{T^\alpha}$,
+\[
+ W_T(\D_{q(T)}(Q))\asymp T^{1-\beta-2\alpha}.
+\]
+\end{corollary}
+\begin{proof}
+At each sufficiently large dyadic scale $s$, use $p_s=\theta s^{-\beta}$, $q_s=\ceil{(6s)^\alpha}$, $m_s=16q_s^2$ and the $Q_0$ bit law of Lemma \ref{bits} with $d=2q_s$. This defines one process by the same compensation argument. For each large $T$ select the dyadic $s$ in $((T-1)/4,(T-1)/2]$ and change only this scale to $P_0$. Here $q_s\ge q(T)$ and $q_s\asymp q(T)$. All required projections and the compensating law are unchanged. Outside that scale couple up to the first lead of that size, at cost $O(e^{-\kappa s})$. Within that scale the plateau argument gives a conditional lower bound $cs/m_s-C\log(2s)$, which is positive and of order $s/m_s$. Multiply by $p_s$ and use Theorem \ref{long} for the upper bound.
+\end{proof}
+For example, if $\beta=1/2$ the critical exponent is $1/4$. The width can grow for slower information growth, stay of constant order at the threshold and must vanish for faster growth in the stated range. The reference law can depend on $\alpha$ and $\beta$. The comparison law changes with $T$. A single pair matching unbounded orders would agree on every finite-dimensional distribution.
+
+\subsection{An explicit bound for a specified horizon}
+Suppose $|r_t-\mu|\le b$. Place $p$ additional anchor dates besides zero to cover $0,\ldots,T-1$ within distance
+\[
+ R=\ceil{\frac{T-1-p}{2p+1}},\qquad 0\le p\le q<T-1.
+\]
+The first anchor covers $R+1$ dates, and each remaining one covers up to $2R+1$ by using a midpoint. For a nearest anchor $a(i)$ define
+\[
+ A=\sum_{i<T}\exp\{X_{a(i)}-\mu(i-a(i))\},\quad
+ U=\frac{\sum_{i<T}e^{X_i}}{A}.
+\]
+Here and below these sums start at zero. Then $|\log U|\le bR$. Both $\E\log A$ and the moments $\E U^j$ through $j=q-p$ are determined by $\D_q$. Expand the numerator power, retaining the same denominator based on the $p$ anchors in each term.
+
+Set $\rho=\tanh(bR/2)$. Under a linear change of variable from $[-1,1]$ to $[e^{-bR},e^{bR}]$, the logarithm at $\cos t$ equals a constant plus $\log(1+2\rho\cos t+\rho^2)$. The cosine series has coefficients $2(-1)^{j+1}\rho^j/j$. Truncate at $q-p$ and bound both residuals. This gives
+\begin{equation}
+ W_T(D)\le\min_{0\le p\le q}\min\left\{2bR,\,
+ 4\sum_{j>q-p}\frac{\rho^j}{j}\right\}.\label{anchor}
+\end{equation}
+The argument uses only bounded increments. No stationarity or conditional moment assumption is needed.
+
+\paragraph{A second bound when $k\ge2$.}
+Let $P_2$ interpolate $\log G$ in the growth variable at three distinct positive nodes. Then
+\begin{equation}
+ W_T(D)\le 2(T-q-1)^+\,\E|\log G-P_2(G)|.\label{interpolate}
+\end{equation}
+For each model, compare the law with its independent product by retaining the first $t$ original increments and drawing the rest independently. Telescope in $t$. Through $q$ the two models have identical prefixes, and the last increment enters additively in log wealth. At each other replacement, fixing the past and independent future leaves a constant plus $\log(1-p+pG_t)$ for some $0\le p\le1$. The quadratic interpolant cancels in conditional expectation by \eqref{cm}. The third derivative of the log function being interpolated is nonnegative and at most that of $\log G$. Applying the interpolation remainder formula to the function and to its difference from $\log G$ shows that its residual lies pointwise between zero and the residual of $\log G$, in either order. Write $R(G)=\log G-P_2(G)$. After averaging over the past and future, each expected residual lies in $[\E_\pi\min(0,R),\E_\pi\max(0,R)]$ because both unconditional one-period marginals are $\pi$. The length is $\E|\log G-P_2(G)|$. Summing and comparing each model to the product proves \eqref{interpolate}.
+
+\paragraph{Why the conditional restriction matters.}
+Take $G=2^{1+x}$ with $x$ uniform on $\{-1,0,1\}$. In an independent two-step table add $1/18$ at $(-1,1),(0,-1),(1,0)$ and subtract it at the reversed pairs. Row, column and sum distributions are unchanged. Mix these blocks equally with unit blocks and stationarize as in Section 3.1. Every interval law agrees with the independent benchmark. The row at $x=-1$ has changed its next-step mean, and the effect persists for adjacent observations since a complete two-step block occurs with probability $1/3$. Direct substitution gives $J_3(P)-J_3(Q)=\log(66/65)/54$ against the independent law. Yet interpolation at $1,2,4$ has zero residual on the marginal support. Hence matching $\D_1$ alone cannot justify \eqref{interpolate}.
+
+\subsection{Ten- and twenty-year illustrations}
+For monthly log returns uniform on $[\mu-b,\mu+b]$, use $\mu=0.005$, $b=\sqrt3\,\sigma$ and log nodes $\mu-b/\sqrt2,\mu,\mu+b/\sqrt2$ for \eqref{interpolate}. Impose \eqref{cm} through order two. The calculation requires no fitted dependence model. Table \ref{tab} uses the smaller of \eqref{anchor} and \eqref{interpolate}. A log basis point is $10^{-4}$ in expected natural log wealth over the whole horizon.
+
+\begin{table}[ht]
+\centering
+\caption{Upper bounds in log basis points and sufficient information orders}\label{tab}
+\smallskip\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Months & Monthly $\sigma$ & $q=1$ & $q=10$ & $q=16$ & $q=24$ & First $q$ below 1\\
+\midrule
+120 & 5\%  & 63.94 & 59.06 & 0.097 & $<0.001$ & 14\\
+120 & 10\% & 513.13 & 473.99 & 23.58 & 0.009 & 20\\
+240 & 5\%  & 128.96 & 124.08 & 31.58 & 0.016 & 20\\
+240 & 10\% & 1034.96 & 995.82 & 969.73 & 29.46 & 29\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\begin{minipage}{\linewidth}\begin{center}
+\includegraphics[width=.99\linewidth]{bounds.pdf}
+\end{center}
+\figtext{\textbf{Figure 2.} Explicit upper bounds on the full-horizon discrepancy. The vertical scale is logarithmic. Dots mark the first order below one log basis point. The two middle crossings at $q=20$ nearly coincide. Curves continue below the displayed range.}\end{minipage}
+
+For 120 months and $\sigma=5\%$, six additional anchors at $q=14$ suffice with radius nine. The remaining eight degrees give a bound of about 0.893 log basis points. All four crossings come from \eqref{anchor} alone. These are sufficient orders for the assumed support. A volatility estimate alone supplies no such support bound, and the first order certified by these calculations need not be the minimum possible order.
+
+\subsection{Which marginals admit the lower construction?}
+For interval support $[a_0,a_1]$ and positive variance put $m=m_1$, $s_G^2=m_2-m^2$,
+\[
+ z_*=m+\frac{s_G^2}{m-a_0},\qquad p=\frac{z_*-m}{z_*-a_0}.
+\]
+Then $z_*\le a_1$ by taking expectations of $(G-a_0)(G-a_1)\le0$. The law with masses $p,1-p$ at $a_0,z_*$ has mean $m$ and variance $(m-a_0)(z_*-m)=s_G^2$. The quadratic matching $\log$ at $a_0,z_*$ and its derivative at $z_*$ lies below $\log$ throughout the interval. Its Hermite remainder is $(x-a_0)(x-z_*)^2/(3\zeta^3)$ for an intermediate $\zeta>0$, with zero at the nodes. All feasible laws integrate that quadratic to the same value, so
+\[
+ \ell_2=p\log a_0+(1-p)\log z_* .
+\]
+For the log-uniform examples $m_i=e^{i\mu}\sinh(ib)/(ib)$ for $i=1,2$. Both marginals of Table \ref{tab} have $\ell_2>0$ (Table \ref{pairs}). They admit a uniform exponential upper bound in $q$ as shown in Section 9. Neither supports the matching lower construction.
+
+Changing $\mu$ to $0.0002$ at $\sigma=10\%$ retains positive mean log growth and makes $\ell_2<0$. Multiplying every gross growth and interpolation node by a common constant adds a constant to the logarithm and preserves its interpolation residual under rescaling. Equation \eqref{anchor} uses only $b$. Thus both finite bounds are unchanged even though eligibility changes. The block length in Section \ref{fine} first reaches one at $n=\ceil{\exp(32(1+u))}$, about $1.48\times10^{15}$ and $2.37\times10^{16}$ for Table \ref{tab}. These thresholds reflect proof constants. The plotted curves cannot locate the asymptotic transition.
+
+\subsection{Utility gaps in explicit compatible models}
+Here we compute the difference for a particular pair with $q=1$ and $k=2$. Use the stationary one- and two-step block scheme of Section 3.1 with equal block probabilities. For a cell index $i=0,\ldots,4$ define
+\[
+ r_i(U)=\mu+h(i-2+U),\qquad h=2b/5,\qquad U\sim{\rm Unif}[-1/2,1/2].
+\]
+Use independent offsets at every date, independent of all indices. Unit blocks use a uniform index. In a two-step block let $R=e^h$ and define
+\[
+ C(z,w)=(z-1)(z-w)(w-1)(w-R)(w-R^2)=\sum_{i,j=0}^4 c_{ij}z^iw^j,
+\]
+\[
+ P^\pm_{ij}=\frac1{25}\pm\epsilon c_{ij},\qquad
+ \epsilon=\frac{0.9}{25\max_{i,j}|c_{ij}|}.
+\]
+All cells are positive. The identities $C(1,w)=C(z,1)=C(z,z)=0$ preserve the two marginal laws and the distribution of the sum. Conditioning on block boundaries gives equality of every single interval law, even with the independent benchmark. The zeros at $w=R,R^2$ preserve the next two gross growth moments in each row, since averaging over the second offset multiplies the row moment by a common factor. Thus \eqref{cm} holds for the natural past. Both processes are stationary and exponentially absolutely regular by the block coupling. In particular these laws inherit the independent benchmark's concentration of cumulative growth even in the last row of Table \ref{pairs}.
+
+\begin{table}[ht]
+\centering
+\caption{Minimum feasible conditional log drift per month and $J_T(P^+)-J_T(P^-)$ in full-plan log basis points for one pair per marginal.}\label{pairs}
+\smallskip\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\mu$ & $\sigma$ & $\ell_2$ & $T=3$ & $T=120$ & $T=240$\\
+\midrule
+0.005 & 5\% & $0.00495136$ & $3.807\times10^{-7}$ & $7.900\times10^{-7}$ & $7.902\times10^{-7}$\\
+0.005 & 10\% & $0.00460729$ & $1.160\times10^{-5}$ & $2.482\times10^{-5}$ & $2.483\times10^{-5}$\\
+0.0002 & 10\% & $-0.00019271$ & $1.145\times10^{-5}$ & $2.463\times10^{-5}$ & $2.464\times10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why this perturbation has a small effect.}
+The next calculation bounds the entire family just constructed. It uses the fact that changing two adjacent returns while preserving their sum affects only one intermediate investment value.
+
+\begin{proposition}\label{smallpair}
+For the two cell laws above, at every horizon,
+\[
+ |J_T(P^+)-J_T(P^-)|\le 6\epsilon e^{7h}h^5 .
+\]
+At $T=3$ the signed difference is strictly positive if $e^{b-\mu}<1+e^{\mu-b}$, which holds for all rows of Table \ref{pairs}.
+\end{proposition}
+\begin{proof}
+Interpolate the block probabilities as $1/25+t\epsilon c_{ij}$ for $-1\le t\le1$, independently across blocks. Fix the boundaries and offsets. The expectation of $H_T$ is a polynomial in $t$. Its derivative is a sum over complete two-step blocks among the first $T-1$ dates, inserting $\epsilon c_{ij}$ in one block and averaging all others at the same $t$. Partial blocks contribute zero by the row and column identities.
+
+Hold other returns fixed. For a selected block with log returns $r,s$, its payoff and the fraction of the sum at the intermediate price can be written as
+\[
+ f=\log(A+B e^{-r}+D e^{-r-s}),\qquad
+ p=\frac{1}{1+(A/B)e^r+(D/B)e^{-s}},\qquad A,B,D>0.
+\]
+Let $\alpha=(A/B)e^r p$ and $\omega=(D/B)e^{-s}p$. They are the other two fractions. Write $Z,W$ for shifts by $h$ in $r,s$ respectively. The insertion before multiplication by $\epsilon$ equals $C(Z,W)f$ at the two lowest cells. The factor $Z-W$ integrates $(\partial_r-\partial_s)f=-p$ along $(r+v,s+h-v)$ for $0\le v\le h$. For each remaining factor use
+\[
+ (W-e^{jh})F(r,s)=\int_0^h e^{j(h-v)}(\partial_s-j)F(r,s+v)\,dv
+\]
+with $j=0,1,2$, and the same identity in $r$ with $j=0$. The shifts and derivatives commute. The resulting five integrals have combined weight at most $e^{3h}$. To evaluate the derivative, use $\partial_s p=\omega p$, $\partial_s\omega=-\omega(1-\omega)$ and $\partial_r p=-\alpha p$, $\partial_r\omega=-\alpha\omega$. These give
+\begin{align*}
+ (\partial_s-1)(\partial_s-2)p&=2(1-\omega)^2p,\\
+ -\partial_r\partial_s(\partial_s-1)(\partial_s-2)p
+ &=12\alpha\omega(1-\omega)(1-2\omega)p .
+\end{align*}
+Its absolute value is at most $3p$. All shifted points are within $4h$ in each coordinate of every cell with the same offsets. The reciprocal formula for $p$ bounds each shifted fraction by $e^{4h}$ times the fraction at any realized cell. Thus the absolute insertion is at most $3\epsilon e^{7h}h^5$ times the realized intermediate fraction, a bound valid also after averaging the selected cell at parameter $t$.
+
+The intermediate dates of distinct blocks are distinct. Their fractions sum to at most one on each realized path. Summing the derivative bounds at the common law $t$ and integrating over $[-1,1]$ proves the result. For three deposits $A=B=D=1$ in a complete block. The stated condition implies $\omega<1/2$ throughout the integrations, so the derivative expression is strictly positive. Such a block has stationary probability $1/3$.
+\end{proof}
+
+At $\sigma=10\%$ the bound is below $0.00163$ log basis points for every $T$. It concerns this particular direction of perturbation. Other compatible pairs need not obey this bound.
+
+\paragraph{Three deposits.}
+Only a complete two-step block in the first two dates contributes. Put $r=r_i(U)$ and $s=r_j(U')$ using independent offsets. For $Z=(e^{-r}+e^{-r-s}-2)/3$ the exact gap is
+\[
+ \frac{2\epsilon}{3}\sum_{i,j} c_{ij}\E\log(1+Z).
+\]
+We evaluate 48 terms of the log series by the binomial theorem. For $a,d\ge0$ the signed exponential moment is
+\[
+ \sum_{i,j}c_{ij}\E e^{-ar-ds}=M_a M_d C(e^{-ah},e^{-dh}),
+ \qquad M_a=e^{-a(\mu-2h)}\frac{\sinh(ah/2)}{ah/2},\quad M_0=1 .
+\]
+With $u=|\mu|+b$, $|Z|\le\rho=(e^u+e^{2u}-2)/3<1$. The truncation error is at most $(2\epsilon/3)\sum|c_{ij}|\,\rho^{49}/[49(1-\rho)]$, below $2\times10^{-32}$ log basis points here. This bound concerns truncation only. We repeat with 64 terms and higher decimal precision.
+
+\paragraph{Longer plans.}
+Starting at $x=0$, update $x\mapsto f_r(x)=\log(1+e^{x+r})$. After $T-1$ steps $x$ is log accumulated wealth including the last deposit just before its return. Write $U_i F(x)=\E F(f_{r_i(U)}(x))$, $\bar U=\sum_i U_i/5$, and $D_\pm=\sum_{i,j}P^\pm_{ij} U_i U_j$. At a renewal the expected final state after $n$ steps is given, for each sign, by
+\[
+ F_0(x)=x,\quad F_1=\bar U F_0,\qquad
+ F_n=\tfrac12(\bar U F_{n-1}+D_\pm F_{n-2})\quad(n\ge2).
+\]
+The stationary origin starts at a renewal with probability $2/3$ and in the second period of a block with probability $1/3$. Hence
+\[
+ J_T=\mu-\log T+\tfrac23 F_{T-1}(0)+\tfrac13(\bar U F_{T-2})(0)\qquad(T\ge2).
+\]
+The last two columns are numerical estimates from cubic interpolation in $x$ and composite Simpson integration with 32 subdivisions per cell and state spacing $h/32$. Halving the spacing from $h/16$ changed each reported gap by less than $10^{-9}$ log basis points. The three-deposit recursion also agrees with the series to that tolerance. Mesh refinement is a diagnostic, without a certified discretization error.
+
+Even at $\ell_2<0$ this pair differs by only about $0.000025$ log basis points over 240 months. The pair preserves the independent interval laws and uses short blocks. The worst-case construction in Section 7 exploits long cycles and different interval data. The examples establish no economically large effect and give no estimate of the worst width.
+
+\clearpage\section{Scope and open questions}
+The number of contributions determines how many prefix returns enter log wealth after removing the final multiplier. The later transition depends on how much of a bounded-step path a large contribution occupies. For the specified class it is this second effect that places a logarithm in the time scale.
+
+If $\ell_k>0$, conditional Hoeffding bounds give $\E e^{-\eta S_j}\le e^{-cj}$ for small $\eta>0$. Since $H_{q+1}$ is identified and
+$0\le H_{j+1}-H_j\le\log(1+e^{-S_j})$, we may use $\log(1+x)\le x^\eta/\eta$ for $0<\eta\le1$ and sum the geometric tail from $j=q+1$. Thus the width is at most $C e^{-cq}$ uniformly over horizons. This explains why a process matching all single intervals of a bounded independent positive-drift benchmark can disagree at every later date without exhibiting the heavy-tail rates. The case $\ell_k=0$ warrants a separate analysis.
+
+The transition bounds leave the exponential constants open, as well as the optimal rate between the first failure and small fixed multiples of $q^2$. The lower examples do not give an empirically calibrated magnitude. Extending the information experiment to imprecisely estimated laws would require controlling how errors in many low-dimensional expectations enter the approximations.
+
+\subsection*{Reproducibility and disclosure}
+The accompanying files reproduce the finite bounds, drift minima and pair calculations and check selected projection identities, signed weights, slot calculations and polynomial inequalities. The numerical checks are separate from the proofs. The illustrations use no market data. This working paper has not been independently refereed. OpenAI Codex assisted with the literature search, mathematical constructions, proofs, writing, code and typesetting.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{bartl} Bartl, D., M. Kupper, T. Lux and A. Papapantoleon, with an appendix by S. Eckstein (2018).
+\href{https://arxiv.org/abs/1709.00641}{Marginal and dependence uncertainty: Bounds, optimal transport, and sharpness}. arXiv:1709.00641v2.
+\bibitem{bogdanov} Bogdanov, A., N. S. Mande, J. Thaler and C. Williamson (2019).
+\href{https://arxiv.org/abs/1906.00326}{Approximate degree, secret sharing, and concentration phenomena}. arXiv:1906.00326.
+\bibitem{brown} Brown, H. (2021).
+\href{https://arxiv.org/abs/2112.09807}{Dollar cost averaging returns estimation}. arXiv:2112.09807.
+\bibitem{bun} Bun, M. and J. Thaler (2014).
+\href{https://arxiv.org/abs/1302.6191}{Dual lower bounds for approximate degree and Markov-Bernstein inequalities}. arXiv:1302.6191v3.
+\bibitem{cw} Cuesta-Albertos, J. A., R. Fraiman and T. Ransford (2007).
+\href{https://doi.org/10.1007/s10959-007-0060-7}{A sharp form of the Cram\'er--Wold theorem}. \emph{Journal of Theoretical Probability} 20, 201--209.
+\bibitem{embrechts} Embrechts, P. and G. Puccetti (2010).
+\href{https://www.sciencedirect.com/science/article/pii/S0047259X09001304}{Bounds for the sum of dependent risks having overlapping marginals}. \emph{Journal of Multivariate Analysis} 101, 177--190.
+\bibitem{follmer} F\"ollmer, H., C.-T. Wu and M. Yor (2000).
+\href{https://www.numdam.org/item/AIHPB_2000__36_4_447_0/}{On weak Brownian motions of arbitrary order}. \emph{Annales de l'Institut Henri Poincar\'e, Probabilit\'es et Statistiques} 36, 447--487.
+\bibitem{glynn} Glynn, P. W. (1982).
+\href{https://web.stanford.edu/~glynn/papers/1982/G82d.html}{Some new results in regenerative process theory}. Technical report, Stanford University.
+\bibitem{griffiths} Griffiths, R. and K. Hamza (2019).
+\href{https://arxiv.org/abs/1911.07209}{Matching marginals and sums}. arXiv:1911.07209.
+\bibitem{hajek} Hajek, B. (1982).
+\href{https://www.cambridge.org/core/journals/advances-in-applied-probability/article/abs/hittingtime-and-occupationtime-bounds-implied-by-drift-analysis-with-applications/69266B522601C6C5160A2728590AE4FD}{Hitting-time and occupation-time bounds implied by drift analysis with applications}. \emph{Advances in Applied Probability} 14, 502--525.
+\bibitem{kahn} Kahn, J., N. Linial and A. Samorodnitsky (1996).
+\href{https://doi.org/10.1007/BF01271266}{Inclusion-exclusion: Exact and approximate}. \emph{Combinatorica} 16, 465--477.
+\bibitem{kirkby} Kirkby, J. L., S. Mitra and D. Nguyen (2020).
+\href{https://doi.org/10.1016/j.ejor.2020.04.055}{An analysis of dollar cost averaging and market timing investment strategies}. \emph{European Journal of Operational Research} 286, 1168--1186.
+\bibitem{kool} Kool, W., H. van Hoof and M. Welling (2019).
+\href{https://proceedings.mlr.press/v97/kool19a.html}{Stochastic beams and where to find them: The Gumbel-Top-$k$ trick for sampling sequences without replacement}. \emph{Proceedings of Machine Learning Research} 97, 3499--3508.
+\bibitem{linial} Linial, N. and N. Nisan (1990).
+\href{https://research.ibm.com/publications/approximate-inclusion-exclusion}{Approximate inclusion-exclusion}. \emph{Combinatorica} 10, 349--365.
+\bibitem{milevsky} Milevsky, M. A. and S. E. Posner (2003).
+\href{https://ideas.repec.org/a/wsi/ijtafx/v06y2003i02ns0219024903001888.html}{A continuous-time reexamination of dollar-cost averaging}. \emph{International Journal of Theoretical and Applied Finance} 6, 173--194.
+\bibitem{schennach} Schennach, S. M. (2019).
+\href{https://doi.org/10.1016/j.jeconom.2018.12.018}{Convolution without independence}. \emph{Journal of Econometrics} 211, 308--318.
+\bibitem{symmetric} Sherstov, A. A. (2009).
+\href{https://doi.org/10.1007/s00037-009-0274-4}{Approximate inclusion-exclusion for arbitrary symmetric functions}. \emph{Computational Complexity} 18, 219--247.
+\bibitem{sherstov} Sherstov, A. A. (2018).
+\href{https://arxiv.org/abs/1801.04607}{Algorithmic polynomials}. arXiv:1801.04607.
+\bibitem{spalek} \v Spalek, R. (2008).
+\href{https://arxiv.org/abs/0803.4516}{A dual polynomial for OR}. arXiv:0803.4516.
+\bibitem{stebegg} Stebegg, F. (2014).
+\href{https://arxiv.org/abs/1412.1429}{Model-independent pricing of Asian options via optimal martingale transport}. arXiv:1412.1429.
+\end{thebibliography}
+\end{document}

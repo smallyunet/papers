@@ -6,6 +6,7 @@ These working papers are ordered by the date of the first draft. Each PDF points
 
 | First draft | Revised | Paper | Materials |
 |---|---|---|---|
+| 2026-12-24 | 2026-12-24 | [A Logarithmic Transition in the Identification of Dollar-Cost Averaging Returns](https://research.smallyu.net/pdf/dca-identification.pdf) | [Source and replication](papers/dca-identification) |
 | 2026-12-23 | 2026-12-23 | [How Deep Must a Funding Leaderboard Be?](https://research.smallyu.net/pdf/funding-leaderboards.pdf) | [Source and replication](papers/funding-leaderboards) |
 | 2026-12-23 | 2026-12-23 | [Catching Up After Missed Contributions](https://research.smallyu.net/pdf/missed-contributions.pdf) | [Source, checks and worksheet](papers/missed-contributions) |
 | 2026-12-22 | 2026-12-23 | [How Quickly Does Funding Information Decay?](https://research.smallyu.net/pdf/information-decay.pdf) | [Source and public replication](papers/information-decay) |
@@ -14,10 +15,11 @@ These working papers are ordered by the date of the first draft. Each PDF points
 
 ## Replication
 
-Each paper has a self-contained LaTeX source directory. The figures are included, so no market data are needed to compile the PDFs. To reproduce calculations, work in a fresh copy of the relevant paper, starting in its `replication/` directory. Scripts write derived files and may overwrite earlier results. Use Python 3.10 with assertions enabled. Install the local `requirements.txt` where supplied.
+Each paper has a self-contained LaTeX source directory. The figures are included, so no market data are needed to compile the PDFs. To reproduce calculations, work in a fresh copy of the relevant paper, starting in its `replication/` directory unless indicated otherwise. Scripts write derived files and may overwrite earlier results. Use Python 3.10 with assertions enabled. Install the local `requirements.txt` where supplied.
 
-For the three investment papers, each row of `monthly.json` gives the local filename, source URL and SHA-256 digest of a Kenneth French Data Library archive. Value averaging also uses Bitstamp responses listed in `crypto-source.json`. Place the unmodified inputs under the specified filenames in `replication/data/`. The original URLs may now return a different vintage. A checksum mismatch means the input has changed and the exact historical calculations cannot be verified with that file.
+For missed contributions, overlapping backtests and value averaging, each row of `monthly.json` gives the local filename, source URL and SHA-256 digest of a Kenneth French Data Library archive. Value averaging also uses Bitstamp responses listed in `crypto-source.json`. Place the unmodified inputs under the specified filenames in `replication/data/`. The original URLs may now return a different vintage. A checksum mismatch means the input has changed and the exact historical calculations cannot be verified with that file.
 
+- **DCA identification** — Run `python3 -B check.py` from [the paper directory](papers/dca-identification) to reproduce the finite bounds, drift minima and three-deposit gaps. With NumPy and SciPy, run `python3 -B check_horizons.py` for the 120- and 240-month estimates. No market data are required.
 - **Funding leaderboards** — Follow the [replication guide](papers/funding-leaderboards/replication/README.md) to check the bounds and reproduce the search and portfolio comparisons from the bundled prefixes and aggregates. The original market snapshots are excluded.
 - **Missed contributions** — Use a C++17 compiler with 128-bit integer support. Run `sh theory.sh` without market data. With the four ZIP files, run `sh empirical.sh data`, then `python3 recovery.py manual/runs.csv`. Compare the two resulting breakdowns with [expected](papers/missed-contributions/replication/expected). The [Chinese worksheet](papers/missed-contributions/worksheet.html) can be opened locally.
 - **Funding spreads** — Follow the [public data instructions](papers/information-decay/replication/README.md) to obtain Tony Lau’s archive. Run `sh public.sh` and then `python3 ../supplement/recompute.py .`. Compare the public rows to [the horizon estimates](papers/information-decay/supplement/estimates.csv). The separate ten-venue snapshot is excluded. The public scripts alone cannot reproduce that panel.

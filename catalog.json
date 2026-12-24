@@ -1,5 +1,15 @@
 [
   {
+    "slug": "dca-identification",
+    "date": "2026-12-24",
+    "revision": "2026-12-24",
+    "topic": "dca",
+    "pages": 24,
+    "zh": "持有期收益分布能否决定定投表现？定投收益识别的对数转折",
+    "summary_zh": "即使知道任意 q 个持有期的联合收益分布，两种相容市场对定投终值的预期对数也可能从第 q + 2 期起出现分歧。在文中的有界收益和漂移条件下，最坏差距达到长期量级所需的期限为 q² log q 量级。",
+    "summary_en": "Two markets can agree on the joint returns of any q holding periods yet disagree on expected log wealth after q + 2 deposits. Under the paper’s bounded-return and drift conditions, the number of deposits needed for the worst gap to reach its long-run scale grows like q² log q."
+  },
+  {
     "slug": "funding-leaderboards",
     "date": "2026-12-23",
     "revision": "2026-12-23",

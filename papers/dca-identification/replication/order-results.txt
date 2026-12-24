@@ -1,0 +1,9 @@
+q 1 slots 16 full OR gap 0.6923076923076923 all subset sizes and all patterns through 2 pass
+q 2 slots 64 full OR gap 0.6494080226188372 all subset sizes and all patterns through 4 pass
+q 3 slots 144 full OR gap 0.6307968744458762 all subset sizes and all patterns through 6 pass
+q 4 slots 256 full OR gap 0.6200095762653077 all subset sizes and all patterns through 8 pass
+q 8 slots 1024 full OR gap 0.6004830804799884 all subset sizes and all patterns through 16 pass
+q 16 slots 4096 full OR gap 0.5875609212457317 all subset sizes and all patterns through 32 pass
+Fejer rational values 6870
+q=1 deterministic schedules 1838 windows 10440 positive 2919 negative 0
+conditional k=2 feedback, identical terminal states 19 total mass 1

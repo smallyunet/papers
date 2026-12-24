@@ -1,0 +1,7 @@
+q 1 atoms 13 joint projections 3 prime 3 valuation -7
+deterministic windows 1940
+q 2 atoms 91 joint projections 15 prime 3 valuation 30
+deterministic windows 4230
+q 3 atoms 2061 joint projections 120 prime 3 valuation -791
+deterministic windows 7400
+integrals 1050

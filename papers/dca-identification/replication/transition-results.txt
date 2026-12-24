@@ -1,0 +1,7 @@
+signed measures d=1..12 102
+tensor count vectors, 16 tests 2794
+OR and cutoff grid 240185
+T,sd 120 0.05 first q certified under 100,10,1 log bp: [1, 12, 14]
+T,sd 240 0.05 first q certified under 100,10,1 log bp: [15, 18, 20]
+T,sd 120 0.1 first q certified under 100,10,1 log bp: [15, 18, 20]
+T,sd 240 0.1 first q certified under 100,10,1 log bp: [22, 26, 29]
