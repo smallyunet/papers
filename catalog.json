@@ -1,5 +1,15 @@
 [
   {
+    "slug": "shared-missing-cash-flows",
+    "date": "2026-12-29",
+    "revision": "2026-12-29",
+    "topic": "funding",
+    "pages": 28,
+    "zh": "多个组合共享缺失现金流时，何时可以精确放松？",
+    "summary_zh": "同一笔缺失资金费出现在多个组合中，能否分别估计每个组合的现金需求？论文给出分块同步的充要条件与异步算法。两平台样本的外界宽度缩小了 29.55%，十平台样本缩小了 5.64%。",
+    "summary_en": "When the same payment is missing from many portfolios, which combinations of cash shortfalls are possible? Sharing the unknown payments reduces the width of outer bounds by 29.55% in a two-venue sample and 5.64% in a ten-venue sample."
+  },
+  {
     "slug": "balanced-spectral-regret",
     "date": "2026-12-29",
     "revision": "2026-12-29",

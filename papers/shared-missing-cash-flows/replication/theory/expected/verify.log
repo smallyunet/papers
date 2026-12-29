@@ -1,0 +1,16 @@
+asynchronous no auxiliary Counter({True: 3088, False: 37})
+random 2 Counter({(True, True): 114, (False, False): 45, (False, True): 1})
+random 3 Counter({(True, True): 116, (False, False): 44})
+random 4 Counter({(True, True): 114, (False, False): 46})
+random 5 Counter({(True, True): 117, (False, False): 43})
+random 6 Counter({(True, True): 114, (False, False): 46})
+random 8 Counter({(True, True): 115, (False, False): 45})
+asynchronous 2 129 SMT subsample 24
+asynchronous 3 749 SMT subsample 87
+asynchronous 4 3260 SMT subsample 229
+asynchronous 5 12086 SMT subsample 528
+asynchronous 6 39687 SMT subsample 1126
+graph 2 1
+graph 3 4
+graph 4 41
+graph 5 768

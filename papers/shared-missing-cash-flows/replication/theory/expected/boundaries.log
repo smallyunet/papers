@@ -1,0 +1,22 @@
+T5 disconnected support Real sat
+T5 disconnected support Int unsat
+T10 cycle deletions K=2..20 passed
+T11 deletion and lifted scores n=2..60 passed
+T12 K=2 miss=False unsat
+T12 K=2 miss=True unsat
+T12 K=3 miss=False unsat
+T12 K=3 miss=True unsat
+T12 K=4 miss=False unsat
+T12 K=4 miss=True unsat
+T12 K=5 miss=False unsat
+T12 K=5 miss=True unsat
+T12 K=6 miss=False unsat
+T12 K=6 miss=True unsat
+T12 K=7 miss=False unsat
+T12 K=7 miss=True unsat
+T12 K=8 miss=False unsat
+T12 K=8 miss=True unsat
+T12 K=9 miss=False unsat
+T12 K=9 miss=True unsat
+T4 equal threshold universal disagreement unsat
+T4 unequal thresholds counterexample sat

@@ -1,0 +1,15 @@
+open ['2025-08-19', -39, -38, 144, 148]
+two denominator 183808 separate width 1330 outer and feasible [8439, 8440, 9372, 9376]
+pp [4.5912039, 4.5917479, 5.0987987, 5.1009749]
+before {'min': 5, 'max': 11, 'days': 1, 'ends': 2} after {'min': 1, 'max': 4, 'ends': 2, 'days': 1} width gain 0.29548872180451125
+open ['2026-11-04', -51, -51, 895, 899]
+open ['2026-11-10', -438, -437, 714, 716]
+open ['2026-11-14', 485, 485, 718, 720]
+open ['2026-11-22', -194, -193, 907, 909]
+open ['2026-11-23', 197, 198, 881, 881]
+ten denominator 51200 separate width 12521 outer and feasible [21233, 21236, 33038, 33048]
+pp [41.4707031, 41.4765625, 64.5273438, 64.546875]
+before {'min': 575, 'max': 230, 'days': 28, 'ends': 47} after {'min': 3, 'max': 10, 'ends': 7, 'days': 5} width gain 0.056385272741793835
+two mask 2151 boxed errors 14
+ten mask 150 boxed errors 3
+All public aggregate checks passed

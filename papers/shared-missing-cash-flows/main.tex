@@ -1,0 +1,623 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdfauthor={Yu Wang},pdftitle={Shared Missing Cash Flows and Exact Relaxation}}
+\linespread{1.08}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf{1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Shared Missing Cash Flows and Exact Relaxation\par}
+\medskip
+{\large Synchronized partitions, asynchronous calendars and joint risk bounds\par}
+\medskip
+{\large Yu Wang}\\
+\textit{Independent Researcher}\\
+29 December 2026 $\cdot$ Working paper, revision 3
+\end{center}
+
+\begin{abstract}
+A missing funding payment can appear in hundreds of portfolios. Treating its value separately in every portfolio can overstate the range of a difference in hit rates. We characterize when independent scores for combinations of time blocks preserve every hit-versus-miss test. For two or more affected accounts with at least two blocks each, common unrestricted shifts and an available known auxiliary account, this holds exactly when the affected partitions coincide. For unequal interval partitions we derive a polynomial pair test. Joint optimization remains hard, even with a single settlement. On frozen two- and ten-venue designs, conflict certificates and feasible paths locate both endpoints to within 0.020 percentage points. The two-venue contrast is positive even under separate bounds. On the nine dates with ambiguous hits alone its sign is unresolved.
+\end{abstract}
+
+\section{The object identified}
+How much extra cash must a portfolio hold when it cannot transfer money across venues? The answer depends on when the debits occur. If one payment is absent from the archive, a comparison of portfolios must use the same value each time it appears. Otherwise even two copies of one portfolio with opposite weights can give a spurious range.
+
+Let $D_{iv}(t)$ be portfolio $i$'s cumulative net funding debit at venue $v$, starting at zero. Positive debits consume cash. With prefunding, no borrowing, netting within buckets and no transfers, the least initial cash is the sum of venue peaks. A pooled account requires only the peak of the sum. Necessity follows from the balance at each peak and sufficiency by depositing each peak at inception. Define
+\[
+ F_i=\sum_v\max_t D_{iv}(t)-\max_t\sum_vD_{iv}(t),\qquad E_i=\{F_i\ge c_i\}.
+\]
+This excludes margin and price risk. Each missing payment has one variable, with known exposures in every occurrence. Freeze the list of portfolios, including selection on other dates. We seek the minimum and maximum of
+\[
+ S(u)=C_0+\sum_i w_i\ind_{E_i(u)},\quad u\in\mathcal U.
+\]
+The same completion $u$ serves all rows. A positive weight can be an occurrence in a large menu and a negative one an occurrence in a small menu. Nonempty support and finite rows imply attainment even with open constraints, because the image is finite. Intermediate values may be absent. When support factors by date we add daily endpoints. Signals are held fixed. Section~\ref{emp} turns this distinction into a finite comparison of two search rules.
+
+\newpage
+\section{When an unrestricted lift is exact for pairs}
+Consider rows sharing $h$ affected venues, the same oriented exposures and the same partition of time into $K$ nonempty blocks. For now the shared cumulative shifts $x_{vk}$ are freely chosen across blocks and venues, up to the first block being zero. A missing increment at each break realizes these shifts by first differences. Adding a constant to all blocks of one venue cancels in $F_i$, so we normalize afterwards. Bounds on increments and cross-venue restrictions are excluded. Complexity statements use explicit finite calendars, rational inputs and exact comparisons.
+
+Write $D^0$ for the known part, $X_{ivk}=\max_{t\in k} D^0_{iv}(t)$ for affected venues, $q_i$ for the sum of unaffected peaks less $c_i$, and $B_i(k)=\max_{t\in k}\sum_vD^0_{iv}(t)$. Set $s\in[K]^h$, $\bar k=(k,\ldots,k)$ and
+\[
+ A_i(s)=q_i+\sum_v X_{iv s_v},\qquad y_s=\sum_v x_{v s_v}.
+\]
+The event becomes $\max_s(A_i(s)+y_s)\ge\max_k(B_i(k)+y_{\bar k})$. Call the relaxation to arbitrary real $y_s$ the free lift. Define
+\[
+ P_i=\{s:s\text{ nonconstant}\}\cup\{\bar k:A_i(\bar k)\ge B_i(k)\},
+ \qquad N_j=\{k:B_j(k)>A_j(\bar k)\}.
+\]
+\begin{thm}[Pairwise exactness]\label{pair}
+$E_i\cap E_j^c$ is nonempty for physical shifts if and only if it is nonempty in the free lift, if and only if
+\[
+ \max_{s\in P_i}\{A_i(s)-A_j(s)\}>
+ \min_{t\in N_j}\{B_i(t)-B_j(t)\}. \tag{1}
+\]
+Empty extrema take their usual extended values. Once coefficients are formed, the test costs $O(hK)$ arithmetic operations.
+\end{thm}
+\begin{proof}
+Any physical completion lifts. In the lift take a maximizing left term $s$ for $i$ and a maximizing right term $t$ for $j$. They must belong to $P_i,N_j$. Compare the left and right terms at these same two indices for each row and subtract. The strict inequality in the miss gives (1).
+
+Conversely take indices satisfying (1). Give coordinate $s_v$ at venue $v$ shift $-X_{jv s_v}$ and initially do the same at $t$ with $-X_{jvt}$. Suppress all other coordinates by a sufficiently large finite negative shift. The left peak sum including $q_j$ equals $q_j$. Write
+\[
+ R=B_j(t)-A_j(\bar t)>0,\qquad
+ L=B_i(t)-\sum_vX_{jvt}-A_i(s)+\sum_v X_{jv s_v}.
+\]
+Then $L<R$. If $s\ne\bar t$, decrease the shift at $t$ in one venue where $s_v\ne t$ by $\max(0,L)$. This leaves the chosen left term intact, keeps $j$ strictly below its pooled term at $t$, and puts $i$ weakly above its pooled term there.
+
+\newpage
+If $s=\bar t$, no decrease is needed by membership in $P_i$. The only other unsuppressed pooled competitor can occur at $k\ne t$ with $s=\bar k$, where $P_i$ again suffices. Indeed, every venue must use either $s_v$ or $t$ to avoid suppression. Finite coefficients and finitely many terms permit choosing a common suppression level. Subtract each venue's first shift to normalize.
+
+For complexity put $d_{vk}=X_{ivk}-X_{jvk}$. Test the allowed diagonal terms and the right minimum by scanning columns. For nonconstant tuples keep $H_k$ equal to the sum for the all-$k$ prefix and $M$ the best nonconstant prefix. Initialize at one venue with $H_k=d_{1k}$ and $M=-\infty$. At each subsequent venue update simultaneously
+\[
+ M' = \max\left(M+\max_l d_{vl},\ \max_k\{H_k+\max_{l\ne k}d_{vl}\}\right),\qquad H'_k=H_k+d_{vk}.
+\]
+These exhaust the first change or an earlier change. The two largest entries with distinct indices suffice for exclusions. Add $q_i-q_j$ once. With one block there is no change.
+\end{proof}
+
+\paragraph{Why this matters.}
+For one affected venue the lift is the original space. Half-space inclusion is already treated by Gaubert and Katz, Lemma 2. For several affected venues arbitrary lifted scores can violate identities such as $y_{00}+y_{11}=y_{10}+y_{01}$. The constructive return to additive scores is the step requiring proof. It uses the diagonal pooled support essentially. No claim is made about general tensor inequalities.
+
+\paragraph{A computable outer bound.}
+An unsuccessful test of (1) gives $E_i\Rightarrow E_j$. For maximizing $S$, connect a source to positive rows with capacities $w_i$, negative rows to the sink with capacities $-w_i$, and implications forward with capacity $1+\sum |w_i|$. Any minimum cut respects all implications, since putting all rows outside costs less. Its lost weight is exactly the sum of excluded positive and included negative weights. Thus $C_0+\sum w_i^+$ less the cut value is an upper bound. Negate weights for the lower bound. This is classical maximum closure. Applying it only within groups of identical aligned gaps remains valid when other groups share some variables. Ignoring intergroup restrictions can lose precision.
+
+\newpage
+\section{Universal pairwise exactness for any number of accounts}
+Allow arbitrary finite partitions of a common finite time set. Write $p(t)$ for the vector of block labels at time $t$, $H$ for the distinct observed vectors and $\Omega=\prod_v L_v$ for the product of the label sets. Each affected account has at least two labels. Let $B_i(u)$ be the largest known pooled value over times with $p(t)=u$. Take these maxima separately for each row before differencing. Keep $X,A,q$ as before, taking each account's own blocks. The test now reads
+\[
+ \max_{s\in\Omega}(A_i(s)+y_s)\ge\max_{u\in H}(B_i(u)+y_u).
+\]
+Physical scores are additive, $y_s=\sum_v x_{v s_v}$. The free lift gives one independent coordinate to every $s$, including unobserved combinations. A free hit and miss are possible exactly if some $s,t$ satisfy
+\begin{equation}
+ \begin{gathered}
+ s\notin H\ \text{or}\ A_i(s)\ge B_i(s),\qquad t\in H,\quad A_j(t)<B_j(t),\\
+ A_i(s)-A_j(s)>B_i(t)-B_j(t).
+ \end{gathered}\tag{2}
+\end{equation}
+Necessity is as in Theorem 1. For distinct indices take $y_s-y_t$ in $[B_i(t)-A_i(s),B_j(t)-A_j(s))$ and suppress the rest. For $s=t$ retain that coordinate alone. This test is polynomial even for large products. Keep the best $|H|+1$ separable scores, or all if fewer, extending the list one account at a time. A discarded prefix cannot be required among the best entries since each retained prefix admits the same suffixes. Only $|H|$ scores can be forbidden. Break ties consistently.
+
+\begin{thm}[Characterization]\label{sync}
+For any finite $h\ge2$, allow arbitrary known cumulative paths, including one fully known account in addition to the $h$ affected accounts. For fixed partitions the following are equivalent.
+\begin{enumerate}
+\item For every pair of such rows with common positive threshold, free feasibility of a hit versus a strict miss implies physical feasibility.
+\item Any two distinct words of $H$ differ in every coordinate.
+\item The partitions coincide up to relabeling.
+\end{enumerate}
+The equivalence remains true with threshold fixed at one. Sufficiency also allows different thresholds.
+\end{thm}
+\begin{proof}
+Two dates agree in one account precisely when they share that block. Thus condition 2 says agreement in one forces agreement in all, equivalent to 3. Theorem 1 proves sufficiency. To prove necessity, choose two distinct signatures $a,b$ agreeing in some coordinate $w$. Put $D=\{v:a_v\ne b_v\}$ and $m=|D|\ge1$. Use threshold $m$ for both rows.
+
+\newpage
+In row $J$ set every known affected value to zero except in account $w$ at times with signature $a$, where it equals $1-m$. Its block maximum there is still zero because signature $b$ shares the block. The known auxiliary value is zero at $a$ and $-m$ elsewhere. Thus $X_J=0$, and $B_J(a)=1-m$, $B_J(u)=-m$ elsewhere. Let $M_v=\max_l x_{vl}$ and $g_v=M_v-x_{v a_v}$. A strict miss in $J$ requires
+\[
+                         \sum_v g_v<1. \tag{3}
+\]
+Indeed no pooled term outside $a$ can beat $\sum M_v-m$.
+
+In row $I$ award a known bonus of one in block $b_v$ at each $v\in D$, zero elsewhere. Its auxiliary value is zero at $a,b$ and $-h$ elsewhere. Compare its separate sum to the pooled value at $a$. If any changed account fails to attain its separate maximum at its bonus block, this difference is at most $m-1+\sum_v g_v<m$. Otherwise compare with the pooled value at $b$. All changed accounts attain their maxima there, and the difference is at most $\sum_{v\notin D}g_v<1\le m$. Thus a physical hit in $I$ is impossible given a miss in $J$.
+
+In the free lift set $y_b=-m$ and all other scores to zero. A word formed by changing only coordinate $w$ of $b$ exists and is distinct from both $a,b$. It receives all $m$ bonuses. Row $I$ has pooled peak zero and hits. Row $J$ has separate sum zero and pooled peak $1-m$ and misses. This proves necessity. Subtracting initial values from known paths and normalizing the shifts preserves the physical gaps. Translation of the known paths also translates both lifted peaks equally. Divide paths, scores and thresholds by $m$ for the unit-threshold version.
+\end{proof}
+
+\paragraph{A failed proof matters.}
+A unit threshold with unscaled unit bonuses and an unadjusted miss row fails already on $H=\{000,110,111\}$. Take bonuses on coordinates one and two at label 1, the same auxiliary suppression for $I$, and $J$ with zero affected paths and auxiliary $(0,-1,-1)$. Give the first, second and third accounts label-1 shifts $(-3,0,-3)$ and label-0 shifts zero. The first account skips its bonus. The resulting gaps are one and zero. Inequality (3) controls a deficit at $a$, with no lower bound on the shift at $b$. The proof above pays for this distinction by requiring all $m$ bonuses or a comparison with the other pooled time.
+
+\newpage
+\section{An exact oracle beyond synchrony}
+Fix the intended hit row $I$ and miss row $J$. Write $d_{vl}=X_{Ivl}-X_{Jvl}$ and
+\[
+ G(s)=\sum_v d_{v s_v},\qquad
+ C(u)=B_I(u)-q_I-\sum_v X_{Jv u_v},\qquad
+ R(t)=B_J(t)-q_J-\sum_v X_{Jv t_v}.
+\]
+For $s\in\Omega,t\in H$ let $U(s,t)=\{u\in H:u_v\in\{s_v,t_v\}\ \forall v\}$, and $L(u)=\{v:s_v\ne t_v,\ u_v=t_v\}$. Use the convention that an impossible covering problem has cost $+\infty$.
+
+\begin{thm}[Covering criterion]\label{cover}
+A physical hit and strict miss are possible if and only if for some $s,t$ the following minimum is strictly less than $R(t)$:
+\[
+ \min_{\delta\ge0}\ \sum_{v:s_v\ne t_v}\delta_v
+ \quad\text{subject to}\quad
+ \sum_{v\in L(u)}\delta_v\ge C(u)-G(s)\quad(u\in U(s,t)).\tag{4}
+\]
+This holds for any support and arbitrary finite known coefficients in the block model.
+\end{thm}
+\begin{proof}
+Subtract the peak of $X_{Jv}+x_v$ at each account. Write its resulting entries as $-z_{vl}$, with $z\ge0$. Pick $s$ attaining the hit row's separate peak and $t$ attaining the miss row's pooled peak. Then $\sum_v z_{v t_v}<R(t)$. The hit requires
+\[
+ \sum_v(z_{v u_v}-z_{v s_v})\ge C(u)-G(s)
+\]
+at every pooled word. For $u\in U(s,t)$ the left side is at most $\sum_{v\in L(u)}z_{v t_v}$. Setting $\delta_v=z_{v t_v}$ proves necessity.
+
+Conversely set $z_{v s_v}=0$, set $z_{v t_v}=\delta_v$ where distinct, and set all remaining entries to a common number larger than zero and every $C(u)-G(s)$. Recover $x=-X_J-z$. The miss follows at $t$. The chosen hit term beats every compatible pooled term by (4) and every other term by suppression. Neither chosen term must remain a maximizer. Terms shared by both witnesses have zero net effect in the hit comparison after normalization.
+\end{proof}
+
+\paragraph{A short certificate.}
+For fixed $s,t$, the dual maximizes $\sum_u\lambda_u(C(u)-G(s))$ over nonnegative multipliers with $\sum_{u:v\in L(u)}\lambda_u\le1$ for every changed coordinate. A positive demand with empty support is immediately impossible. Otherwise linear programming duality gives an obstruction whenever the optimum reaches $R(t)$. A single obstruction need not exclude other choices of $s,t$.
+
+\newpage
+\section{Where the auxiliary-account assumption matters}
+\begin{prop}[Asynchronous but universally exact]\label{aux}
+With two affected accounts and no other accounts, take exactly three dates with signatures $(a,c),(b,c),(d,f)$, where letters in each coordinate are distinct except for the repeated $c$. For every choice of known paths and a common positive threshold the pair relaxation is exact, despite different partitions.
+\end{prop}
+\begin{proof}
+Scale the threshold to one. Write $p_k$ and $q_l$ for the two rows' differences of block maxima in the first and second account. Write $L_r(u)$ for the sum of row $r$'s two block peaks at $u$ less its pooled known value there. It is nonnegative. At $e=(d,f)$ both losses vanish since both blocks are singletons. At one of the other two dates, say $z=(k,c)$, $L_J(z)=0$ since the second account attains its block peak somewhere and the first block is a singleton there.
+
+Whenever a free witness $(s,t)$ in (2) differs in one coordinate, it has a physical realization. In (4) the only possible competitors are $s,t$ themselves. Eligibility handles $s$ if observed, and (2) gives $C(t)-G(s)<R(t)$ with $R(t)>0$.
+
+Suppose there is no physical realization. Then $p_d$ and $q_f$ are coordinate maxima. Otherwise change the improved coordinate at $e$. The new word is unobserved and its gain strictly exceeds $B_I(e)-B_J(e)=p_d+q_f$, contradicting the preceding observation. Also $q_c=q_f$. Otherwise change $c$ to $f$ at $z$. The word $(k,f)$ is unobserved and $B_I(z)-B_J(z)=p_k+q_c-L_I(z)$, again giving a witness. Consequently no free witness can use $e$ as miss pivot. At either remaining pivot, $(d,c)$ is unobserved, achieves the global maximum gain and differs in only one coordinate. Any free witness could therefore be replaced by a physical one. This proves the claim.
+\end{proof}
+
+\paragraph{Nor does removal always restore exactness.}
+For signatures $00,10,11$ and threshold one take cumulative paths
+\[
+ I:\ (0,1+x,x),\ (0,0,y),\qquad
+ J:\ (0,x,x-1),\ (0,-1,y).
+\]
+A miss in $J$ forces $x^++y^+<1$ since the two noninitial pooled terms are at most $x^++y^+-1$. Then $F_I\le y^+<1$. But free scores $(y_{00},y_{10},y_{01},y_{11})=(0,-1,0,0)$ give gaps one and zero. Both examples require only two affected accounts. No complete classification for the restricted class without an auxiliary is claimed.
+
+\newpage
+\section{Polynomial time for arbitrary interval calendars}
+\begin{thm}[Two prefix trees]\label{interval}
+If all blocks are intervals of the same ordered timeline of $T$ dates, exact physical pair feasibility is polynomial in $T,h$ even when all calendars differ. One implementation uses $O(h^3T^4)$ arithmetic operations after forming coefficients, and returns a completion when feasible.
+\end{thm}
+\begin{proof}
+Fix a pivot $t\in H$ with $R(t)>0$. Use one occurrence as the center. On each side, list times moving away from the center. The sets $D_u=\{v:u_v\ne t_v\}$ grow by inclusion, since a block once left cannot recur. Order accounts by their first departure on that side, breaking ties arbitrarily. Thus each $D_u$ is a prefix. A word $u$ is compatible exactly when $s$ agrees with the string of its labels on that prefix.
+
+Insert those strings into a prefix tree, marking the corresponding times at their endpoints. The empty prefix may be marked. For each node take all words whose longest traversable prefix ends there. Fix its prefix, exclude all outgoing labels at the next coordinate if needed, and leave later coordinates unrestricted. Ignore empty sets. This gives at most $1+hT$ Cartesian boxes. All words in each box have the same compatible times on that side, namely marked ancestors including the node itself. This handles skipped labels as well as simultaneous changes.
+
+Intersect the two partitions box by box. In any nonempty intersection the compatible set $U$ is fixed. Every coordinate in $D^*=\bigcup_{u\in U}D_u$ is forced to a single value by some compatible word. In the complement $F$ every compatible word uses $t_v$. Each changed coordinate of $F$ therefore covers every constraint of (4). Their number beyond the first is irrelevant since all have unlimited capacity and the same unit cost.
+
+For each box retain at most two candidates, maximizing $G(s)$ separately with no change on $F$ and at least one change there. Constraints are identical within each case after merging the identical columns, and larger gain only lowers demands. Take coordinate maxima independently for the unrestricted optimum. If a change is required and none was chosen, use the best single replacement. If no change is allowed, fix all entries of $F$ at their pivot values. Skip impossible cases.
+
+It remains to solve (4). In chronological order restricted to $U$, the rows covered by a changed coordinate form an interval, since membership requires its pivot label. Sweep from left to right. For a positive remaining deficit spend exactly that amount on a covering column with furthest right endpoint, failing if there is none.
+
+\newpage
+To justify the greedy step, maintain an optimal feasible allocation containing every amount already committed. Earlier demands are met by commitments alone. At the current row transfer enough uncommitted covering mass to the selected column to meet the deficit. No later row loses coverage, since each donor contains the current row and ends no later. This gives the invariant by induction. It proves both optimality and failure detection. For integer data the greedy amounts are integral. A feasible pair therefore has an integer completion after normalization. The appendix gives an independent packing formula.
+
+There are at most $T$ pivots, $O(h^2T^2)$ intersections per pivot, and at most two candidates per intersection. Represent label sets by bit vectors of length at most $T$. Intersections, candidate selection, identifying compatible rows and the greedy sweep cost $O(hT)$ per box, precomputing last occurrences by one scan. The claimed bound follows. Partial sums and maxima have polynomial bit length for scaled rational inputs.
+\end{proof}
+
+\begin{prop}[Bounded chain extension]
+Suppose that for every pivot the difference sets $D_u$ admit a cover by at most $b$ inclusion chains. For fixed $b$ the pair test remains polynomial, even outside interval calendars.
+\end{prop}
+\begin{proof}
+Build one prefix tree per chain by ordering coordinates according to their first appearance. Intersect at most $(1+hT)^b$ boxes and use the same two candidates per intersection. Solve (4) by rational linear programming since columns need not be intervals. To find a minimum chain decomposition, discard duplicate sets and match left and right copies along strict inclusion. A matching joins sets into disjoint directed paths, since strict inclusion excludes cycles. Conversely, consecutive links of any chain decomposition form a matching. The fewest chains equal the vertex count minus maximum matching size.
+\end{proof}
+
+\paragraph{Scope.}
+The interval guarantee concerns an arbitrary number of accounts with the same unknown paths across the two rows. Multiple legs with identical exposure incidence on one account can be merged by taking the union of breakpoints. Each arbitrary jump of the resulting cumulative path can be assigned to a leg changing there. In contrast, differing portfolio exposures or restricted sizes of the jumps can invalidate the reduction. An exact test for each implication need not solve the joint count, as the conflict construction below shows.
+\newpage
+\section{Two distinct sources of computational hardness}
+\begin{thm}[Repeated labels]\label{np}
+For arbitrary partitions where a label may recur after an interruption, physical feasibility of one hit and one strict miss is strongly NP-complete, even with four labels per affected account, two known auxiliary accounts and a common threshold.
+\end{thm}
+\begin{proof}
+Use graph 3-colorability on a simple graph with $h\ge2$ vertices and no isolated vertices. Isolates can be removed without affecting colorability. Assign one account per vertex, with labels $0,1,2,3$. Include the all-zero signature and for each edge and color a signature carrying the color at its two endpoints and zero elsewhere. Threshold is $h$. Normalize $x_{v0}=0$ and let $z_v=\max(0,x_{v1},x_{v2},x_{v3})$.
+
+Row $J$ has zero affected coefficients. Its known auxiliary accounts have peaks zero and summed value $1-h$ at the zero word and $-h$ elsewhere. For example take the first account equal to $1-h$ only at the zero word and zero elsewhere, and the second equal to zero there and $-h$ elsewhere. The other pooled terms cannot exceed $\sum z_v-h$. Hence $J$ misses exactly when $\sum z_v<1$.
+
+Row $I$ has zero auxiliary paths, and each affected account receives bonus one on every color label. Its separate sum is at most $h+\sum z_v$ and its pooled peak is at least zero. If even one separate peak can be taken at label zero, the sum is less than $h$ given a miss in $J$. Otherwise choose a maximizing color at each vertex. If an edge has matching chosen colors, its signature captures both endpoint peaks. The gap is at most $h-2+\sum z_v<h$. Thus any feasible pair yields a proper coloring.
+
+Conversely set each chosen color's shift to zero and every other color's shift to $-2$. A proper coloring gives separate sum $h$ for $I$ and pooled peak zero, since every edge-color term contains at least one unchosen endpoint. Row $J$ misses. Initial values can be normalized as in Theorem~\ref{sync}. All magnitudes are polynomial. Membership follows by guessing maximizing labels and pooled indices and testing a rational linear system with a positive common slack for strict comparisons.
+\end{proof}
+
+The input in this reduction describes repeated equality restrictions, not a standard unbounded cumulative payment path. It separates arbitrary partitions from the ordered case. In particular it does not show hardness of the two-row test on a settlement calendar.
+
+\newpage
+\begin{thm}[One settlement, many decisions]\label{sparse}
+Deciding whether at least a specified number of hits, or of strict misses, are attainable is strongly NP-complete and W[1]-hard parameterized by $d$, the number of distinct missing payments. This holds with two accounts, one settlement, unit counts, threshold one, and each row loading at most two unknowns with unit positive coefficients on the first account. Incidence can differ across rows.
+\end{thm}
+\begin{proof}
+Combine the depth construction of Giannopoulos et al. with Sidon labeling as in \href{https://arxiv.org/pdf/2509.22849}{Froese et al., Section 4}. Write $z=x_i$ or $x_i+x_j$. The two final balances $(z-b+1,-1)$ produce a hit exactly when $z\ge b$, and $(z-b-1,1)$ exactly when $z\le b$. The offsets are known row-specific payments.
+
+Given a graph with $n$ vertices numbered from one and a request for a $k$-clique, introduce $d=k$ unknowns. Use codes
+\[
+ a_v=4\big((2n^2+1)v+v^2\big).
+\]
+An unordered pair is uniquely determined by its sum of codes. Division by four followed by quotient and remainder modulo $2n^2+1$ recovers the sum of indices and the sum of their squares, hence their product and unordered roots. Distinct values on this scale are at least four apart.
+
+Create one group per coordinate with targets $a_v$, and one group per coordinate pair with targets $a_u+a_v$ for edges $uv$. For maximizing hits encode each target $b$ by the two opposite weak inequalities at $b$. Each contributes one hit plus one for equality. With $M$ targets overall and $m=k+\binom{k}{2}$ groups the upper bound $M+m$ is reached precisely when each group earns one bonus, equivalently when the chosen vertices form a clique. Empty groups preclude equality.
+
+For maximizing misses use hit inequalities $z\ge b+1$ and $z\le b-1$. The miss count is one plus one for $|z-b|<1$. If every group earns a bonus, the selected two codes sum within strictly less than three of the selected edge code sum. Spacing forces equality. Conversely exact clique codes suffice. The construction has polynomial integral magnitudes and preserves the parameter. The usual linear feasibility argument gives NP membership.
+\end{proof}
+
+The contribution here is the realization in one-period cash-flow rows. Both the general depth reduction and the use of Sidon sums to identify edges have prior art. Its useful features are unit exposures, both endpoints and a single settlement. Theorem~\ref{interval} instead holds for two decisions sharing all affected exposures.
+
+\newpage
+\section{Exact endpoints with higher-order conflicts}
+\begin{prop}[Fixed dimension]
+For rational thresholds and weights, if cumulative paths are rational affine in $d$ real unknowns, both signed endpoints can be found in $L^{O(d+1)}$ time for input length $L$ and explicit nonempty rational polyhedral support.
+\end{prop}
+\begin{proof}
+Form the comparison hyperplanes between candidate times for each separate and pooled maximum, plus support boundaries. There are polynomially many. On each relatively open face choose any of its maximizing times. Every gap is now affine. Subdivide that face once more by the threshold hyperplanes and score one point of every nonempty face, including ties. With $m$ hyperplanes the number of faces in dimension $d$ is $(m+1)^{O(d+1)}$. Indeed each face span needs at most $d$ independent equations and the number of regions in each span obeys the addition recurrence $r(m,d)\le r(m-1,d)+r(m-1,d-1)$. Enumerate by successive splits into negative, zero and positive parts with rational feasibility checks, discarding empty faces. Strict inequalities use a shared slack bounded by one. There are two such subdivisions, giving the stated bound.
+\end{proof}
+
+\paragraph{Exact optimization by conflict generation.}
+For a maximization, demand a hit on positive rows and a strict miss on negative rows. Drop zero weights. Let $W=C_0+\sum_i w_i^+$. Call a set of demands a conflict if no single path satisfies them all. Starting with no conflicts, find a minimum-cost set of discarded demands meeting each recorded conflict, with costs $|w_i|$. Check the retained demands jointly. If feasible, return the path and $W$ less the discard cost. Otherwise extract a conflict among retained demands, optionally remove redundant members and repeat. Negate the objective for minimization.
+
+Every path's violated demands meet each recorded conflict, so the master cost lower-bounds unavoidable loss. A feasible retained set supplies a path losing at most that cost, hence equality. Each discovered conflict forbids the current discard choice, giving finite termination. This is an instance of the classical hitting-set formulation. With a partial list, any disjoint family of conflicts certifies a loss of at least the sum of their smallest weights. In the single-path case the Helly bound below permits branching on at most $K$ members after shrinking a conflict. For integer weights and loss budget $b$, at most $1+K+\cdots+K^b$ feasibility nodes suffice, excluding the polynomial number of feasibility calls per node for shrinking. This is an oracle bound. No polynomial-time assumption on the joint feasibility test is needed.
+
+
+\newpage
+\section{A sharp change in minimal conflict size}
+A demand is a hit or a strict miss. A conflict is a family of demands with no common completion. It is minimal if deleting any one demand restores feasibility.
+
+\begin{thm}[One affected venue]
+For one common free path on $K\ge2$ blocks, every conflict contains one of size at most $K$. This bound is attained within the cash-flow model.
+\end{thm}
+\begin{proof}
+Both sides of each comparison are max-linear in the shifts. Each demand, strict or weak, is preserved by coordinatewise maxima of translated feasible vectors. Strictness follows by selecting a maximizing vector on the smaller side. After fixing the first coordinate, the sets are tropically convex in dimension $K-1$, so tropical Helly applies.
+
+For completeness, suppose a minimal conflict has $m>K$ demands. For each omission take a finite feasible vector $z_i$ with first coordinate zero. For each integer $b>1$ the $m$ vectors $(b^{z_{ik}})_{k=1}^K$ lie in a common affine hyperplane. Linear dependence gives two disjoint nonempty subfamilies with equal convex combinations, since first coordinates are one. Pass to a subsequence with fixed supports and convergent base-$b$ log weights in $[-\infty,0]$. Each side has maximum limiting log weight zero. Taking logs and limits gives equal coordinatewise maxima of the translated vectors, since the log-sum error is at most $\log_b m$. For each demand one side omits its index entirely, so the common finite vector satisfies it. This contradicts infeasibility.
+
+For tightness use the directed $K$-cycle in the construction on the next page. All hits are impossible and deleting any arc permits them all.
+\end{proof}
+
+\begin{thm}[Two affected venues]\label{core}
+With two venues, one settlement, unrestricted shared payments and threshold one, minimal conflicts have unbounded size. The whole conflict can be feasible in the free lift.
+\end{thm}
+\begin{proof}
+Use final debits $(p+1-a,b-1-q)$ for a row $(a,b)$. The two unknown payments are $p,-q$ and private known debits provide the offsets. The hit is
+\[
+ (p\ge a,\ q\ge b)\quad\text{or}\quad(p\le a-2,\ q\le b-2).
+\]
+This follows by considering opposite debit signs. Require hits at $(i,4i)$ for $i=1,\dots,n$, $n\ge2$, and a miss at $(1,4n)$. The intervals $(i-2,i)$ forbid every $-1<p<n$. At $p\le-1$ the first hit forces $q\le2$, and at $p\ge n$ the last forces $q\ge4n$. Both violate the miss. Removing hit $i$ permits $(i-1,4(i-1))$, and removing the miss permits $(n,4n)$.
+
+\newpage
+In the free lift choose $y_{00}=y_{11}=y_{01}=0$ and $y_{10}=4n-1$. The hit reduces to $\max(4n-1-a,b-2)\ge\max(0,b-a)$. The first term works for $i<n$ and the second for $i=n$. Both fail at $(1,4n)$. Thus even imposing every lifted demand misses the contradiction.
+\end{proof}
+
+\begin{center}
+\includegraphics[width=.89\linewidth]{cores.pdf}\\[-2pt]
+\parbox{.94\linewidth}{\small Figure 1. Blue shows the common hit region for $n=4$. The red regions violate the required miss. Removing one hit opens a feasible vertical segment.}
+\end{center}
+
+\section{Hardness with only one shared trajectory}
+\begin{thm}
+Deciding whether at least $m$ hits, or at least $m$ misses, are attainable is strongly NP-complete for explicitly listed paths of variable length. This holds with one common affected venue, two venues in total, threshold one and unit positive count weights.
+\end{thm}
+\begin{proof}
+Reduce from maximum acyclic subgraph, the complement in edge count of minimum feedback arc set. For a loopless graph on $K$ vertices use one time per vertex. For arc $j\to i$ write the paths as $U+x$ and $z$ with arbitrary common $U$. To count hits set $x_i=x_j=1$ and all other $x_k=-K$. Set $z_i=-1$ and all other $z_k=0$. The hit is equivalent to
+\[
+ U_i\ge U_j+1,\qquad U_i\ge U_k-K\quad(k\notin\{i,j\}).
+\]
+Indeed only term $i$ in the first peak can beat the pooled peak by one. Hit arcs are acyclic. Every acyclic subset is attained or exceeded by taking $U$ to be topological ranks $1,\ldots,K$.
+
+To count misses take $x_i=-1,x_j=0$, other $x_k=-K$, and $z_i=1$, other $z_k=0$. A miss requires the pooled peak to exceed the first peak strictly. Only $i$ can do so, precisely when $U_i>U_j$ and $U_i>U_k-K$ for the remaining vertices. The same ordering argument applies.
+
+\newpage
+In both constructions subtract the first entry of each component path separately, including $U$. This preserves the gap and permits the first label to be time zero. First differences realize all paths, using a shared leg with zero companion and a private pair of known legs per row. Magnitudes of the given data are polynomial. For membership, guess the desired rows and maximizing indices in all peaks. The resulting rational linear system has weak and possibly strict constraints. Replace strict slacks by a common lower bound $\epsilon\in[0,1]$ and maximize it. Feasibility with a positive optimum, or ordinary feasibility without strict constraints, is equivalent and decidable in polynomial time.
+\end{proof}
+This reduction concerns the cash-flow class. It does not assert hardness of a fixed 24-hour single path, or that arbitrary constructed rows arise under the empirical ranking rule.
+
+\section{An exact scan for two final payments}
+Consider arbitrary earlier histories. Only two final debits $x,y$ are uncertain on distinct venues, with the same exposure in all affected rows. Other venues can have known payments. Expanding the two affected peaks gives
+\[
+ \max(a,b+x,c+y,d+x+y)\ \ge\ \max(e,f+x+y). \tag{5}
+\]
+Each row has its own six coefficients. The left coefficients include the unaffected peaks less the threshold, plus either the earlier maximum or final known balance of each affected venue. Right coefficients are the earlier pooled peak and final pooled balance. Shifts may be centered at any reference value.
+
+\begin{thm}[Two-axis scan]
+For $n\ge1$ rows of (5) with rational data and weights, both signed endpoints over the plane or a nonempty rational closed rectangle can be computed in $O(n^2\log(n+1))$ operations. After scaling to integers, quarter-unit resolution suffices for witnesses.
+\end{thm}
+\begin{proof}
+A hit requires some single left term to weakly dominate both right terms. After removing constant comparisons, all boundaries lie on
+\[
+ x=e-b,\ c-f,\qquad y=e-c,\ b-f,\qquad x+y=a-f,\ e-d.
+\]
+Include the rectangle boundaries if present. After a common scaling of amounts, coordinates and box endpoints every vertex is integral. Take each vertical line and its two half-unit neighbors, and repeat horizontally. Discard slices outside the box.
+
+To see why this suffices, partition by the full lines, including redundant ones. Every face has a vertex in its closure, since both axis directions occur and no face contains a full line. Every vertex lies on at least one axis-parallel line. Around it, lines not through the vertex have integer intercept gaps of at least one. If there is a vertical line through the vertex, a face incident along this line is already sampled whenever it lies on the line. Otherwise reflect both coordinates if necessary so that the desired face is to the right.
+\newpage
+In local coordinates centered at the vertex fix $\Delta x=1/2$. The possible dividing values for $\Delta y$ from incident lines are $-1/2$ and $0$. The five choices
+\[
+ \Delta y\in\{-3/4,-1/2,-1/4,0,1/4\}
+\]
+sample every open sector and edge on this side, even if both dividing lines occur. All three displacements $\Delta x,\Delta y,\Delta x+\Delta y$ have absolute value less than one, so no nonincident line is crossed. With only a horizontal axis line interchange the roles. Vertices themselves are included. This argument also respects boundary faces of the rectangle.
+
+On a fixed $x$ slice let $L=\max(a,b+x)$ and $R=\max(c,d+x)$. If $L\ge e$ and $R\ge f+x$ the row always hits. If both fail it always misses. If only the first fails the hit is $y\ge e-R$. If only the second fails it is $y\le L-f-x$. Sort the endpoints. Add starts before observing a tie and remove ends afterwards, grouping equal endpoints. Clip to the rectangle. Endpoints are half-integral and quarter units sample the open intervals. The symmetric scan interchanges the coordinates. There are $O(n)$ slices, each requiring $O(n\log(n+1))$ time.
+\end{proof}
+
+\paragraph{Box check.}
+For one row over a rectangle, extrema of the gap occur at corners. For a maximum, subtract the pooled peak from each left term. The four differences are monotone in the coordinate directions $(-,-),(+,-),(-,+),(+,+)$ respectively. For a minimum subtract each right term from the entire left maximum and take the smaller result. These two functions are respectively nondecreasing and nonincreasing in both coordinates. Hence corners suffice for separate row bounds. The aggregate signed count generally requires interior points.
+
+\paragraph{General designs.}
+Encode every peak by a binary tree of exact comparisons of rational affine forms. Link hit bits by equivalence, preserving weak ties, and test integer objective levels by pseudo-Boolean constraints. Splitting the finite range by satisfiability yields exact endpoints if allowed to finish. An unknown result leaves the bound unchanged. We recompute feasible scores directly with rational arithmetic. A second search holds all but one cumulative block shift fixed. Its hit is a ray, constant or empty by the same one-dimensional argument. Sweeping cuts gives a coordinate update, with no claim of global optimality. Integer steps restrict this heuristic alone.
+
+\newpage
+\section{The funding experiment}\label{emp}
+The unit of comparison is a date and a draw of candidate assets. Rank assets by the positive spread between the highest and lowest settled rate totals on the previous UTC day. Choose the long leg at the low venue and the short leg at the high venue. A positive rate debits a long position. Each pair receives one tenth of the reference notional on each leg. A hit means that keeping cash separate requires at least 10 basis points (bp) more than pooling, or 100 bp on the sum of ten unit pairs.
+
+Draw one permutation of each screened list. Compare the best ten among its first 18 assets with the best ten among its first $N$. For each draw give the latter indicator weight $+1$ and the former $-1$. Average over all draws and dates. Use $(N,R)=(60,256)$ or $(250,1024)$, with $R$ draws per date. We generate permutations by sorting NumPy random keys, seed 20261229. The realized menus define the estimand. The calculation does not average over hypothetical redraws.
+
+\paragraph{Conditioning.}
+Ranks and chosen venues are fixed before screening. No runner-up replaces a failed leg. Require seven valid, consecutive signal days at constant cadence on each leg, at least one nonzero payment per leg in that week, and no absolute signal-day payment of 2\% or more. Require positive recorded opening prices with their ratio within 2.5\% of one. Use the archived signal ranking and round outcome rates to $10^{-12}$ of notional. Dates with fewer than $N$ survivors are excluded.
+
+\paragraph{Support.}
+An admissible complete grid pays at precisely the multiples of 1, 2, 4 or 8 hours in $(0,24]$. On a failed grid retain recorded payments and allow any signed increment at every absent hour. Valid grids have no extra increments. This deliberately allows funding debits or credits at hours where no payment was due. Within each date a market occurs in only one candidate leg and is oriented identically in every draw. Even if an outcome enters a later signal, we never rerank it. The next section documents the retrospective screens.
+\paragraph{Separate benchmark.}
+For one row, at each venue start a new block with each unknown increment. Write $r_v(t)$ for the maximum known cumulative debit in the block containing $t$, less the known debit at $t$. Then $F\ge\min_t\sum_v r_v(t)$, since at the pooled peak each venue can use its within-block peak. Equality follows by making the blocks of a minimizing time dominant at each affected venue, suppressing all other blocks, then normalizing. With one affected venue the maximum of $F$ equals the maximum over its blocks of the within-block minimum of $\sum_v r_v(t)$. Use the block containing that venue's peak for the upper bound and dominate any chosen block to attain it. For two or more affected venues order two first breaks. Boost the earlier first block and the other venue’s last block by $M$. These intervals are disjoint. Before normalization the separate sum rises by $2M+O(1)$ as $M$ grows and the pooled peak by at most $M$. Normalization leaves the gap unchanged.
+
+\newpage
+\section{What the archives can support}
+\paragraph{Provenance.}
+The Binance and Bybit archive begins with 130 USDT perpetual symbols from a later Binance catalogue, listed before 2023, excluding names starting with 1000 and two indices. Require the outcome close to precede recorded Binance delivery. Historical coverage and symbol survival can therefore affect inclusion. The other archive is a Funding Spy extract for ten venues. We keep unit-factor contracts labelled crypto or unknown, require one accepted market per venue and asset and remove symbols flagged across asset classes.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Two venues & Ten venues\\\midrule
+First retained outcome & 2023-01-01 & 2026-10-09\\
+Last retained outcome & 2025-11-13 & 2026-12-06\\
+Eligible dates &718&50\\
+Archived payment rows before filters &1,171,076&2,195,393\\
+Candidate asset-days before final screens &75,715&40,902\\
+Retained asset-days &64,830&16,399\\
+Distinct retained assets &127&526\\
+Asset-days with a failed leg &23&452\\
+Irregular / wholly absent leg-days &27 / 0&675 / 30\\
+Dates with failed legs / ambiguous hits &18 / 9&39 / 36\\
+Free hourly increments &453&14,616\\\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Reconstruction.}
+We rehashed 522 files in the input manifests and three further comparison and price files. In both archives every market-hour key was unique and all rates were finite. The largest displacement from the assigned hour was 29 ms and 3 ms respectively. Midnight payments belong to the preceding interval. Daily and hourly price checks covered 382,978 and 312,749 rows. We reconstructed all selected paths, ambiguity flags, multiplicities and signs from the archived payments. Six ten-venue leg choices changed under an alternative rounding of signal totals, with no change in top-ten membership in the original unscreened ranking.
+
+\paragraph{Identity and vintage.}
+Among the 16,399 ten-venue asset-days, 14,927 have an unknown category on at least one leg. Only 1,451 have two positive verification flags. Neither removing unknown categories nor requiring verification leaves a single 60-candidate day in this panel. Matching prices do not establish a common payoff. In an earlier vintage, 1,841,841 matched payments agreed within $10^{-10}$ and the later extract contained 743 additional records in the comparison window. Opening prices, lifecycle metadata and the retrospective screens preclude a real-time trading interpretation.
+
+\newpage
+\section{How much of the contrast is identified?}
+Report percentage points. Optimizing each occurrence separately gives the first column. Grouping identical synchronized gaps and applying implication cuts gives the second. The last two columns give an outer interval and two attained values on the same frozen design. Equality at a given endpoint proves sharpness there. A pair of attained values does not establish attainability of every intermediate score.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Venues, draws & Separate & Grouped & Outer & Attained\\\midrule
+Two, 256 &4.467 to 5.191 &4.584 to 5.110 &4.591 to 5.101&4.592 to 5.099\\
+Ten, 1,024 &40.564 to 65.020&40.969 to 64.875&41.471 to 64.547&41.477 to 64.527\\
+\midrule
+Two, 16 &4.761 to 5.493 &4.849 to 5.458 &4.849 to 5.458 &4.849 to 5.458\\
+Two, 32 &4.509 to 5.249 &4.627 to 5.192 &4.627 to 5.192 &4.627 to 5.192\\
+Ten, 8 &36.50 to 62.50&36.50 to 62.50&37.25 to 62.50&37.25 to 62.50\\
+\bottomrule\end{tabular}
+\end{center}
+The three smaller designs redraw the entire calendar. They are exact finite examples. Both main contrasts already have a positive sign under separate treatment. Thus the empirical question here is how much precision sharing buys.
+
+\paragraph{Two venues.}
+In counts the minimum lies in $[8439,8440]$ and the maximum in $[9372,9376]$. Divide each by 183,808 for fractions. The reduction in outer width is 29.55\%. Only nine dates have ambiguous hits, involving 368 small and 962 large occurrences. On those dates the separate bounds are $[-16.23,41.49]$ points. The new outer interval is $[-6.34,34.33]$. Feasible paths give $[-6.29,34.16]$. The overall positive sign need not hold where uncertainty matters most.
+
+\paragraph{Ten venues.}
+The count brackets are $[21233,21236]$ for the minimum and $[33038,33048]$ for the maximum. The denominator is 51,200. Outer width falls by 5.64\%. The larger contrast involves different assets, calendar dates and search intensity, so it cannot be attributed to venue count. Endpoints agree on 45 of 50 dates, including 14 without ambiguity. The table below lists every remaining discrepancy in integer counts. Dates can have very different effects despite equal weights.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Outcome date&Lower bound&Attained low&Attained high&Upper bound\\\midrule
+2025-08-19&-39&-38&144&148\\
+2026-11-04&-51&-51&895&899\\
+2026-11-10&-438&-437&714&716\\
+2026-11-14&485&485&718&720\\
+2026-11-22&-194&-193&907&909\\
+2026-11-23&197&198&881&881\\
+\bottomrule\end{tabular}
+\end{center}
+\newpage
+\section{What is responsible for the tighter bounds?}
+\paragraph{Asynchronous calendars.}
+In the ten-venue panel, ten additional mixed-sign groups on nine dates have identical missing leg sets within a group but different breakpoints across affected accounts. We evaluated all 95,018 ordered opposite-sign comparisons in them. Of these, 21,576 were implications. Every other comparison has a reconstructed common path checked directly against the two original peak tests. Every implication also followed from the free test on this archive. Thus the improvement comes from covering additional groups. None of these comparisons measures an advantage of the exact oracle over the free test. One false positive occurred among 960 synthetic pairs. We recomputed both tests after correcting the pooling of repeated signatures in the free-test code.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Date in 2026 & Accounts & Rows & Tests & Implied & Gain (low, high)\\\midrule
+Oct 21 &2&53&204&15&2, 0\\
+Oct 29 &2&603&60,280&14,658&55, 4\\
+Nov 10 &2&454&18,186&4,945&21, 1\\
+Nov 10 &3&5&12&0&0, 0\\
+Nov 17 &2&3&4&0&0, 0\\
+Nov 18 &3&6&16&5&1, 1\\
+Nov 22 &3&125&248&0&0, 0\\
+Nov 23 &2&82&2,112&745&16, 2\\
+Dec 03 &2&83&2,832&960&29, 3\\
+Dec 04 &2&157&11,124&248&15, 1\\\midrule
+Total &&1,571&95,018&21,576&139, 12\\\bottomrule
+\end{tabular}
+\end{center}
+Gain is in raw count units. Cuts use direct opposite-sign arcs only in these new groups. Their dates do not overlap earlier extra solver improvements in the ten-venue design. Before adding same-side and further joint conflicts the ten-venue width falls from 12,236 to 12,085 counts, compared with 12,521 under separate treatment.
+
+\paragraph{A historical higher-order conflict.}
+On 19 August 2025 the two-venue minimizing direction demands a hit for row 37 and misses for rows 87, 166 and 202, using zero-based indices after deduplication. These four cannot coexist. All four single deletions admit rational completions. In the maximizing direction rows 11 and 19 must miss while 91 and 202 must hit, with the same minimality property. This establishes failure of every pair-only exclusion rule on each subsystem. The two directions are separate optimization problems. We independently refuted nine disjoint conflicts in the first direction and eight in the second. Those disjoint families give an initial certificate. The next step uses overlapping families as well. A separate conflict-generation run recovered all 64 nontrivial directional optima in the smaller ten-venue design.
+
+
+\newpage
+\section{Two demands on the same side}
+The implication cut considers a desired hit paired with a desired miss. Two desired misses can also be incompatible. Here is a short test that permits partial overlap of the two portfolios. Suppose each affected venue in each row has one free path, shared exactly when its key is shared, and no other restrictions. For row $i$ and candidate pooled time $t$, let $X_{iv}(t)$ be the known maximum over the block of $t$, using the full history at an unaffected venue. Write
+\[
+ R_i(t)=c_i+\sum_v D^0_{iv}(t)-\sum_v X_{iv}(t).
+\]
+A miss at this time means the separate sum is strictly less than the pooled value there plus the threshold. A row misses if and only if it does so at some time.
+
+\begin{prop}[Two strict misses]
+Let $H$ index the common keys, identifying their respective venues. A joint miss is feasible exactly when some times $t,u$ have $R_i(t),R_j(u)>0$ and
+\[
+ \sum_{v\in H}\left[X_{iv}(u)-X_{iv}(t)+X_{jv}(t)-X_{jv}(u)\right]_+
+ <R_i(t)+R_j(u).
+\]
+\end{prop}
+\begin{proof}
+At a shared venue retain only the blocks of $t,u$, suppressing every other block by the same sufficiently large finite decrease in both rows. Set $a=X_{iv}(u)-X_{iv}(t)$, $b=X_{jv}(t)-X_{jv}(u)$ and let $z$ be the shift at $u$ minus that at $t$. The excesses over the respective within-block peaks are $(a+z)_+$ and $(b-z)_+$. Their sum is at least $(a+b)_+$. When positive, every split of this minimum is attainable by varying $z$ from $-a$ to $b$. Otherwise both excesses can vanish. Identical blocks force $a=b=z=0$. Private keys can give zero excess by suppressing all but the indicated block. Hence the total minimum can be split arbitrarily between rows. Both strict budgets can be met precisely under the displayed conditions. Normalize first blocks afterwards.
+\end{proof}
+
+For two desired hits on a single common path, write the comparisons as $\max(A+x)\ge\max(B+x)$ and $\max(D+x)\ge\max(E+x)$. Pick witnesses $s,t$ with $A_s\ge B_s$ and $D_t\ge E_t$. The remaining requirement is $A_s-E_s+D_t-B_t\ge0$, obtained by eliminating $x_s-x_t$. All remaining blocks can be suppressed. These tests, followed by checks of larger infeasible sets, replace the bipartite cut by the weighted hitting-set problem. All retained edges and larger conflicts constrain the same single discard decision per portfolio.
+
+\newpage
+\section{Certification protocol}
+\paragraph{From a requested score to a certificate.}
+Merge identical portfolios within a date and keep their signed multiplicities. Remove fixed rows, recording their contribution $c$. Maximize each direction $\sigma\in\{-1,1\}$ separately. For the unresolved rows put $W=\sum_i(\sigma w_i)_+$. A conflict family $\mathcal C$ forces at least
+\[
+ L=\min_{D:\, D\cap Q\ne\varnothing\ \forall Q\in\mathcal C}
+ \sum_{i\in D}|w_i|
+\]
+units of loss. A verified common completion gives an oriented variable score $V$. Thus $V\le\max_u\sum_i\sigma w_i\ind_{E_i(u)}\le W-L$. Intersect with earlier certified bounds. A gap of one count still prevents a claim of exactness.
+
+\paragraph{Checking the discarded rows.}
+The discrete verifier separates connected components, forces singleton choices and branches on a row. Either discard it and remove all incident conflicts, or keep it and remove that row from each conflict. The two branches partition feasible decisions. The smaller total cost is exact by induction on the number of remaining rows. This can take exponential time. An optimal discard set alone cannot certify attainability of the remaining labels.
+
+\paragraph{Checking the continuous problem.}
+Use a variable for the peak at each affected venue. For a desired hit, require the peak variable to lie below or at some block value and require the sum to beat every pooled value by the threshold. For a desired miss, bound each peak variable below by all its block values and require the sum to fall strictly below a pooled value plus the threshold. Exact peaks satisfy these tests whenever the event holds. Conversely substituting exact peaks only helps the chosen inequalities. This one-sided encoding provides a second check on conflicts suggested by restricted subproblems. Only verified conflicts enter $L$.
+
+\paragraph{Feasible paths.}
+We search integer shifts by optimizing one coordinate at a time, moving several blocks to a common dominant time and repairing subsets of violated rows. These moves have no global optimality guarantee. Rescore the complete resulting paths with rational arithmetic at all 25 time points. We do not infer infeasibility from solver timeouts. On 10 November 2026 the previous minimum bracket alone spanned 411 counts. Jointly suppressing later blocks in two frequently reused legs was especially effective. The new bracket spans one count. Large shocks are allowed by the support and need not be economically likely.
+
+\newpage
+\section{A known-answer experiment}
+Rebuild the menus on complete outcome assets only and use 32 permutations per date. Hide both final payments of the highest ranked eligible asset, whether or not selected in a particular draw. This deliberate stress design targets a highly reused asset. Apply (5) to all affected portfolios and keep unaffected hits fixed. The experiment uses 717 and 50 dates. The complete-data contrast lies inside every sharp envelope across 2,301 date-threshold cases. This tests implementation and loss of information. It cannot validate a missingness mechanism.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Venues & bp & Truth & Separate & Grouped cut & Sharp \\ \midrule
+Two &5 &9.52&$[-22.54,66.43]$&$[-19.47,64.48]$&$[-12.06,56.51]$\\
+&10 &4.84&$[-21.10,67.87]$&$[-18.74,66.03]$&$[-11.14,57.85]$\\
+&20 &1.94&$[-20.65,68.31]$&$[-18.58,66.54]$&$[-10.92,58.17]$\\
+Ten &5 &55.94&$[45.88,72.38]$&$[47.19,71.81]$&$[47.63,71.81]$\\
+&10 &58.69&$[40.19,81.81]$&$[42.69,81.38]$&$[42.88,81.38]$\\
+&20 &36.00&$[22.81,82.63]$&$[26.25,82.19]$&$[26.63,82.06]$\\
+\bottomrule\end{tabular}
+\includegraphics[width=.96\linewidth]{widths.pdf}\\
+\parbox{.94\linewidth}{\small Figure 2. Daily widths at 10 bp. Exact optimization improves on the implication cut on 664 of 717 two-venue days and 3 of 50 ten-venue days. The latter curves nearly coincide.}
+\end{center}
+
+\paragraph{A failed support restriction.}
+Restrict each hidden final payment to $\pm25$ bp around zero. At 10 bp, on the 664 two-venue dates where both true amounts are inside the box, separate bounds are $[2.03,5.40]$ and sharp bounds $[2.28,5.17]$, with truth 3.26. The analogous 37 ten-venue dates give $[51.60,57.18]$, $[51.69,57.18]$ and 54.14. Conditioning on the withheld amounts is diagnostic only. In the other 53 and 13 dates, the cap excludes at least one true payment. It excludes the true daily contrast on 14 and 3 dates respectively. A cap can manufacture precision.
+
+\newpage
+\section{Schedule and selection sensitivity}
+\paragraph{Which hours are missing?}
+A failed hourly grid does not tell us when a payment was due. As an alternative retain all observed amounts and free only unrecorded multiples of the preceding week's cadence on failed legs. The free increments fall from 453 to 27 for two venues and from 14,616 to 2,254 for ten. Actual intervals can change, so this is a narrower hypothetical support. Setting every unobserved increment to zero gives a feasible point under both rules.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+ & All absent hours & Prior cadence only & Zero fill\\\midrule
+Two venues & $[4.467,5.191]$ & $[4.967,5.007]$ & 4.981\\
+Ten venues & $[40.564,65.020]$ & $[46.152,62.998]$ & 60.146\\\bottomrule
+\end{tabular}
+\end{center}
+These intervals optimize each occurrence separately. Under prior cadence the two-venue design has only three ambiguous dates. Solving both directions on each gives counts $[-17,-4]$ on 18 August, $[1,43]$ on 15 October and $[-18,-3]$ on 1 November 2025. The other dates contribute 9,165. The sharp joint endpoints are therefore $9,131/183,808$ and $9,201/183,808$, or 4.9677 and 5.0058 points. This is a separate conditional result. Substituting it for the broader support would hide uncertainty about the schedule.
+
+\paragraph{Alternative screens.}
+Each row redraws 128 permutations on the surviving dates with seed 20261229. The columns give separate outer bounds in points, without implication cuts. Unless indicated, the menu sizes are unchanged. The final rows reveal sensitivity to the number of candidates and contract classification.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Screen & Days & Lower & Upper\\\midrule
+Two, price deviation at most 1\% &718&4.32&5.01\\
+Two, remove cross-class name flags &635&4.68&5.61\\
+Two, complete outcomes only &717&4.78&4.78\\
+Two, exclude extreme outcome payments &718&4.15&4.33\\
+Ten, price deviation at most 1\% &49&42.63&63.90\\
+Ten, complete outcomes only &50&59.13&59.13\\
+Ten, exclude extreme outcome payments &50&41.70&62.75\\
+Ten, exclude flagged vintage changes &50&40.23&64.91\\
+Ten, search 60 &50&0.78&33.58\\
+Ten, search 30 &50&$-10.52$&23.70\\
+Ten, search 30 without unknowns &28&$-14.12$&22.38\\\bottomrule
+\end{tabular}
+\end{center}
+Extreme means at least 2\% in absolute value. Removing rows based on outcomes changes the sample. A straddling outer interval alone does not demonstrate a feasible sign reversal.
+
+\newpage
+\section{Sensitivity, verification and assessment}
+Using 128 permutations and three seeds at 10 bp, grouped lower endpoints range from 4.62 to 4.65 points for two venues and 41.00 to 41.38 for ten. The smallest leave-one-date lower endpoints across seeds are 4.50 and 40.00. Under the baseline seed, the 5 and 20 bp lower endpoints are 9.00 and 1.84 for two venues and 39.75 and 19.52 for ten. Holding the same 50 ten-venue dates fixed but searching 60 rather than 250 yields a 10 bp grouped envelope of $[2.52,32.70]$ and a 20 bp envelope of $[-6.64,22.84]$. These are outer bounds. The last does not certify a sign. Archive windows, asset sets and selection intensity differ. No venue-count effect is identified.
+
+\paragraph{Computational checks.}
+Direct real-arithmetic tests agreed on 1,728 ordered synthetic implications with one to four affected accounts. The two-axis scan agreed on both endpoints in 150 unrestricted and 150 boxed signed problems, and matched a slower scan of all crossing coordinates in the historical masking experiment. Minimal conflicts of sizes 3 through 51 were checked including every deletion. These are finite tests by the same researcher, without independent refereeing. The replication provides rational witnesses, cut recomputation and fresh unsatisfiability queries for improvements beyond the cut. Solver decisions are trusted, not machine-checked proof objects.
+
+\paragraph{Additional stress tests.}
+Enumerating all nonsynchronous multisets of two to six nonconstant interval calendars on three to five time points produced 55,911 failures of universal lift exactness by the construction of Theorem~\ref{sync}. We tested the constructed pair in each case with the interval algorithm and checked 1,994 of them independently by direct real arithmetic. For 960 random coefficient cases with two, three, four, five, six or eight affected accounts, the oracle and real arithmetic agreed in every case. For the no-auxiliary example 3,125 small parameter choices agreed with its analytical conclusion.
+
+The repeated-label reduction agreed with brute force on 814 simple labeled graphs without isolates on two through five vertices. The single-settlement count reductions agreed on all 64 labeled graphs on four vertices for a three-clique, in both directions. These checks test implementations and expose mistakes in candidate proofs. They cannot establish a universal theorem or independent scholarly validation.
+
+\paragraph{Further checks.}
+Independent enumeration and the interval dual agreed with the prefix algorithm in 2,100 synthetic cases. The same-side formulas agreed with direct real arithmetic on 500 pairs of each type, including 142 incompatible miss pairs and one incompatible hit pair. The discrete master agreed with enumeration on 450 weighted hypergraphs. Public scripts check the supplied conflict systems and aggregate arithmetic. Validating the provenance of these systems and the path witnesses requires the archived inputs.
+
+\paragraph{What remains open.}
+Classify universal exactness without a known account for more general partitions. Decide which restrictions on jumps preserve the covering algorithm, and whether the chain parameter can enter only as a multiplicative cost. Financial validation would require additional independent outage episodes, a dated instrument crosswalk and signal-time records. The only missing inputs treated here are settlement increments on already selected legs.
+\newpage
+\section{Related work and interpretation}
+\paragraph{Cash and identification.}
+The Basel Committee's intraday monitoring framework \cite{bis} uses the largest net cumulative shortfall as a liquidity measure. Our difference of peaks prices neither bank credit nor cross-venue transfers. Funding payments are part of the anchoring mechanism in perpetual futures \cite{perp}. Their timing can differ across contracts and change under venue rules \cite{bybit}. We take archived payments as inputs, without fitting a pricing model. Kasy \cite{kasy} studies rankings under partial identification. Here holding the portfolios fixed isolates uncertainty about realized cash requirements.
+
+\paragraph{Tropical geometry.}
+Gaubert and Katz \cite[Lemma 2]{gk} characterize half-space inclusion. Allamigeon et al.\ \cite[Section 4]{af} develop mixed tropical elimination. These results directly motivate caution about originality of the free-coordinate test. Our restriction $y_s=\sum_v x_{v s_v}$ involves ordinary sums of variables. Theorem~\ref{sync} asks when imposing it preserves every ordered pair decision. The one-path Helly upper bound uses established tropical convexity \cite{gm}. Bounds for families with topologically controlled intersections \cite{colin} need stronger assumptions than a small number of pieces in each individual event.
+
+\paragraph{Algorithms.}
+Nested domains also occur in queries with negation \cite{lanz}. Here compatibility must preserve a continuous covering cost and a strict budget. The proposed algorithm combines the projection in Theorem~\ref{cover} with two candidates per intersection of prefix boxes. The reductions use coloring \cite{gjs} and feedback arc set \cite{karp}. Geometric depth \cite[Theorems 13--14]{gi} and the Sidon construction for neural network verification \cite[Proposition 4.1 and Lemma 4.3]{fro} are close precedents for Theorem~\ref{sparse}. Its contribution is the realization with unit exposures at one settlement.
+
+The discrete stage uses classical closure, infeasible subsystems and hitting sets \cite{pic,amaldi,davies}. Planar sweeps have geometric precedents \cite{imai}. The case for a contribution rests primarily on the universal characterization and the projection and algorithm for ordered calendars. This comparison cannot establish priority.
+
+\paragraph{Conclusion.}
+Sharing unknown payments removes infeasible combinations of portfolio outcomes. In the two-venue panel the room for improvement is concentrated on a few dates. In the ten-venue panel the direct asynchronous test and its relaxation agree throughout the tested pairs. The strongest empirical lesson is the dependence of precision on which payments could be missing. These calculations concern a finite archive. They support no forecast of realized trading profit.
+
+\newpage
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{bis} Basel Committee on Banking Supervision (2013). \href{https://www.bis.org/publications/201304-standards-monitoring-tools-intraday-liquidity-management.pdf}{Monitoring tools for intraday liquidity management}. BIS, section on daily maximum usage.
+\bibitem{perp} D. Ackerer, J. Hugonnier and U. Jermann (2023). \href{https://arxiv.org/abs/2310.11771}{Perpetual futures pricing}. arXiv:2310.11771.
+\bibitem{bybit} Bybit. \href{https://www.bybit.com/en/help-center/article/Funding-fee-calculation}{Funding fee calculation}. Help Center. Current rules are illustrative only.
+\bibitem{kasy} M. Kasy (2016). \href{https://doi.org/10.1162/REST_a_00528}{Partial identification, distributional preferences, and the welfare ranking of policies}. Review of Economics and Statistics.
+\bibitem{gk} S. Gaubert and R. D. Katz (2009). \href{https://arxiv.org/abs/0908.1586}{Minimal half-spaces and external representation of tropical polyhedra}. arXiv:0908.1586.
+\bibitem{af} X. Allamigeon, U. Fahrenberg, S. Gaubert, R. D. Katz and A. Legay (2013). \href{https://arxiv.org/abs/1308.2122}{Tropical Fourier--Motzkin elimination, with an application to real-time verification}. arXiv:1308.2122.
+\bibitem{gm} S. Gaubert and F. Meunier (2008). \href{https://arxiv.org/abs/0804.1361}{Carathéodory, Helly and the others in the max-plus world}. arXiv:0804.1361.
+\bibitem{colin} É. Colin de Verdière, G. Ginot and X. Goaoc (2011). \href{https://arxiv.org/abs/1101.6006}{Helly numbers of acyclic families}. arXiv:1101.6006.
+\bibitem{lanz} M. Lanzinger (2020). \href{https://arxiv.org/abs/2007.08876}{Tractability beyond $\beta$-acyclicity for conjunctive queries with negation}. arXiv:2007.08876.
+\bibitem{gjs} M. R. Garey, D. S. Johnson and L. Stockmeyer (1976). \href{https://doi.org/10.1016/0304-3975(76)90059-1}{Some simplified NP-complete graph problems}. Theoretical Computer Science.
+\bibitem{karp} R. M. Karp (1972). \href{https://cgi.di.uoa.gr/~sgk/teaching/grad/handouts/karp.pdf}{Reducibility among combinatorial problems}. In Complexity of Computer Computations.
+\bibitem{gi} P. Giannopoulos, C. Knauer, G. Rote and D. Werner (2009). \href{https://arxiv.org/abs/0906.3469}{The parameterized complexity of some geometric problems in unbounded dimension}. arXiv:0906.3469.
+\bibitem{fro} V. Froese, M. Grillo, C. Hertrich and M. Stargalla (2025). \href{https://arxiv.org/abs/2509.22849}{Parameterized hardness of zonotope containment and neural network verification}. arXiv:2509.22849, version 3.
+\bibitem{pic} J.-C. Picard and M. Queyranne (1975). \href{https://publications.polymtl.ca/6083/1/EP-R-75-60_Picard.pdf}{Simple validation of maximum closure of a graph}. Technical report, Polytechnique Montréal.
+\bibitem{amaldi} E. Amaldi, M. E. Pfetsch and L. E. Trotter Jr. (2003). \href{https://doi.org/10.1007/s10107-002-0363-5}{On the maximum feasible subsystem problem, IISs and IIS-hypergraphs}. Mathematical Programming.
+\bibitem{davies} J. Davies and F. Bacchus (2011). \href{https://www.cs.toronto.edu/~fbacchus/Papers/DB_CP2011.pdf}{Solving MaxSAT by solving a sequence of simpler SAT instances}. CP 2011.
+\bibitem{imai} H. Imai and T. Asano (1983). \href{https://doi.org/10.1016/0196-6774(83)90012-3}{Finding the connected components and a maximum clique of an intersection graph of rectangles in the plane}. Journal of Algorithms.
+\end{thebibliography}
+\endgroup
+\newpage
+\appendix
+\section{Independent checks on the structural boundary}
+\paragraph{A packing identity for fixed witnesses.}
+In (4) retain only positive demands $d_u=C(u)-G(s)$. An empty covering set for such a demand means infeasibility. Otherwise, for consecutive blocks the optimal cost is
+\[
+  \max\left(\{0\}\cup\{d_u\}\cup
+  \{d_u+d_v:L(u)\cap L(v)=\varnothing\}\right).
+\]
+The cover matrix has consecutive ones down each column. Every square submatrix inherits this. Simultaneously subtracting each preceding row leaves at most one positive and one negative unit entry in each column. Its determinant is $0,1$ or $-1$ by expansion along a sparse column or by zero column sums. Thus the dual packing polytope with capacities one has integral vertices. It is bounded since each row has nonempty support. Each integral solution selects disjoint sets. On either side of the pivot these sets are nested, so it selects at most two. LP duality proves the formula. This argument concerns a fixed witness pair. It does not bound the number of portfolio labels in an infeasible subsystem.
+
+\paragraph{A counterexample without consecutive blocks.}
+Take words $000,100,010,001$ and threshold five. Row $I$ gives bonus two on each label 1. In row $J$ two known accounts have individual maxima zero and sum $-3$ at $000$ and $-5$ elsewhere, with zero known affected paths. All other known terms are zero. Giving each label 1 a shift of $1/2$ yields gaps $5$ and $9/2$. An integer solution would have at most one positive shift since a strict miss forces the sum of positive parts below two. The hit gap is the sum of the two smallest positive parts after adding the bonuses, at most four. Integer feasibility therefore fails. At $111,000$ the three positive cover rows intersect pairwise without a common column.
+
+\paragraph{Where the common threshold enters.}
+In Proposition~\ref{aux}, let $J$ have zero paths and threshold one. Give $I$ paths $(-1,0,0)$ and $(-1,-1,0)$ with threshold two. Use free scores zero on $ac,bf$ and $-4$ elsewhere. The two free gaps are two and zero. A physical miss allows budget one. Pivots $df,bc$ already cost at least two and one respectively. At $ac$ only $bf,df$ could supply sufficient gain. The observed $df$ fails its own comparison. At $bf$ the compatible $bc$ requires one, exhausting the strict budget. Initial values may be normalized as before. This explains why the special three-date conclusion is stated only for equal thresholds.
+\end{document}

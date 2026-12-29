@@ -1,0 +1,2 @@
+[((False, False), 358), ((False, True), 142), ((True, False), 499), ((True, True), 1)]
+450 exact hitting-set comparisons passed

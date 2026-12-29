@@ -1,0 +1,5 @@
+numeric guards, one block and depth 1050 passed
+raw-path necessity lifted witnesses including recurrences 4239
+partition checks 435 14145 62849
+complete dual vs two trees Counter({(True, True): 1212, (False, False): 887, (False, True): 1})
+third-grid vs axis sweep 3680
