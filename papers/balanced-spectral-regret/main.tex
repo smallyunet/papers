@@ -30,10 +30,10 @@ Optimality in Balanced Four-Point Sampling\par}
 \bigskip
 {\large Yu Wang}\\
 \textit{Independent Researcher}\\
-29 December 2026\quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Version 1
+29 December 2026\quad $\cdot$ \quad Working paper
 \end{center}
 \begin{abstract}
-An investor replaces daily purchases with four equal orders over $4q$ dates. Every date has the same inclusion probability and every draw matches the mean investment date. Placing one order in each quarter minimizes squared cumulative allocation error. Can that restriction increase the worst excess mean squared terminal error relative to an investor who knows the return spectrum? For the leading small-volatility loss, we certify a unique unrestricted minimax design with one order per quarter for every $2\le q\le20$. As $q$ grows, the unrestricted and restricted regret coefficients divided by $q^2$ converge to constants in the same interval $[0.018019282201,0.018019505]$. The proof pairs projected radii in reverse order and controls the imaginary component for arbitrary balanced quadruples. We give an explicit design and bounds for every integer $q$. Equality for all $q$ remains open. In a historical panel of 53 assets, the reduction in worst-case regret coexists with little average change in realized tracking loss.
+An investor replaces daily purchases by four equal orders over $4q$ dates. Each draw matches the mean date and each date has the same inclusion probability. Under stationary shocks we minimize the worst excess leading mean squared terminal error relative to a designer who knows the spectrum. We prove that the unrestricted value satisfies $-23/72\le V_q-\kappa q^2\le8.4$ for all $q\ge2$, where $\kappa$ is the continuous game value. A boundary property of optimal laws enables rounding with exact balance, distinct dates and uniform inclusion. For $2\le q\le80$ the unique minimizer places one order per quarter, also minimizing squared cumulative allocation error. In the continuum and for every sufficiently large integer, any strict improvement over stratification requires an odd number of orders in the two outer quarters with positive probability. We exhibit an obstruction to local repair of such draws. Unrestricted equality for all integers remains open. Historical tracking losses across 53 assets illustrate the difference between worst-case regret and realized performance.
 \par\medskip\noindent\emph{Keywords} \enspace Dollar-cost averaging, balanced sampling, minimax regret, stationary processes, optimal transport\\
 \emph{JEL classification} \enspace C61, C63, G11
 \end{abstract}
@@ -51,6 +51,8 @@ Pye \cite{pye} relates dollar averaging to minimax regret in an arithmetic rando
 Exact balance on the calendar and on stratum indicators belongs to the framework of balanced sampling \cite{chauvet}. Randomized minimax regret has a standard game formulation \cite{mastin}. In our setting the oracle itself must match the prescribed inclusion probabilities. This makes the benchmark at a single frequency a constrained coupling problem. Classical bivariate countermonotonicity \cite{pw} solves it once every realization consists of two reflected pairs. Averaging a law with its reflection does not imply that property for individual draws. Lemma~\ref{pair} establishes the required reduction on three bands.
 
 Our numerical tools draw on sparse multimarginal optimization \cite{gencol} and mean-preserving quantization \cite{quant}. The evidence for optimality consists of inequalities checked over all feasible rows and the full frequency interval. The distinction between search and verification matters here. For $q=19$, local searches initially suggested normalized regret near $0.01805403$. The corresponding stationary equations gave a negative probability. Searching separately against several comparison schedules led to the certified value $0.01805733$.
+
+Koike, Lin and Wang \cite{mix} study constant-sum couplings for quadratic costs under uncertainty. Our date sum is fixed but the complex phase sum is not, and the comparison value changes with frequency. The constrained transport framework of Zaev \cite{zaev} explains dual prices. It does not by itself establish that a price on one feasible face extends to another. The additional steps here are the projection estimate, the restriction on optimal support near the endpoints, and a rounding rule that enforces distinctness along with exact intensity.
 
 \section{Calendar balance and the financial loss}
 Index dates by $i=0,\ldots,n-1$ with $n=4q$. A draw $S$ is a set of four distinct dates. A design $\pi\in\PP_q$ satisfies
@@ -118,7 +120,7 @@ Use $\kappa_A$ for the same objective restricted to $\A_\infty$. Sorting the poi
 
 \section{Results and a benchmark}
 \begin{theorem}[Finite common optimality]\label{finite}
-For every integer $2\le q\le20$, $V_q=V_q^A$. The unrestricted minimizer is unique. At $q=1$ the only schedule is daily investment.
+For every integer $2\le q\le80$, $V_q=V_q^A$. The unrestricted minimizer is unique. At $q=1$ the only schedule is daily investment.
 \end{theorem}
 \begin{theorem}[Limits and finite bounds]\label{main}
 As $q\to\infty$, $V_q/q^2\to\kappa$ and $V_q^A/q^2\to\kappa_A$. Put
@@ -138,7 +140,7 @@ For $M\in\{256,512\}$, let $Q_M=M\lceil q/M\rceil$ and $a=1/6+1/36+\pi^2/48$. Fo
 The upper bound is constructive.
 \end{theorem}
 
-Theorem~\ref{finite} is a finite computer-assisted result. Section~\ref{finiteproof} describes its certificates. Sections~\ref{oracle}--\ref{transfer} prove Theorem~\ref{main}. The width in \eqref{limits} bounds $(\kappa_A-\kappa)/\kappa$ by $0.001237\%$. This is a bound on a relative regret coefficient. The fixed width also explains why \eqref{bounds} leaves open both exact equality and a bounded remainder for $V_q-\kappa q^2$.
+Theorem~\ref{finite} is a finite computer-assisted result. Section~\ref{finiteproof} describes its certificates. Sections~\ref{oracle}--\ref{transfer} prove Theorem~\ref{main}. The width in \eqref{limits} bounds $(\kappa_A-\kappa)/\kappa$ by $0.001237\%$. This is a bound on a relative regret coefficient. Section~\ref{remainder} proves the stronger $V_q=\kappa q^2+O(1)$ directly. Section~\ref{even} identifies which departures from stratification could improve the value.
 
 For a benchmark, draw a uniform rank $j\in\{0,\ldots,q-1\}$. In each block use rank $j$ for a plus sign and $q-1-j$ for a minus sign. Let $E$ be the equal mixture of the rules $++--$, $+-+-$ and $+--+$. All minimize $L$. At $z=\pi/2$ the block phase is $\ii$. The common cosine term in the four purchase phases cancels, and the three signed phase sums have squared moduli $8,0,8$. The daily sum also vanishes. The second rule attains zero, so averaging $\sin^2((j-(q-1)/2)\pi/(2q))$ yields
 \begin{equation}\label{benchmark}
@@ -216,7 +218,38 @@ Bisect $[0,1]$ and express all responses in the Bernstein basis on each leaf. Fo
 Away from contacts this gives a coefficientwise bound $f_p-f_\rho\le v$ uniformly in $\rho$, with the worst allowed perturbation of $p$ and $v$. On a contact leaf the checker proves optimality of the specified $\rho_h$ throughout the leaf. Its $q$ reflected quadruples cover each folded date twice. Each uses two folded dates twice each. For every coefficient add one fourth of that row's pricing residual to each of its two prices, making the row tight, and check feasibility on all rows. Strict negativity of all second differences of the Bernstein coefficients of $g_h$ then gives strict concavity. The stationary point inside the leaf is its maximum. This step checks the full interval, including both ends.
 
 \paragraph{Uniqueness.}
-Strict slack confines every optimum to $J$. All positive-mass comparisons must be tight, and the fixed-comparison derivatives must vanish at the interior contacts. A second folded optimum would therefore give a nonzero null vector of the root Jacobian by varying $p$ alone, since all equations are affine in $p$. Finally, the incidence differences between each non-self-reflected support row and its reflection have full row rank by rational elimination. Equal original marginals force the unique unfolding. Every supported row passes the one-per-block check, proving Theorem~\ref{finite}.
+Strict slack confines every optimum to $J$. All positive-mass comparisons must be tight, and the fixed-comparison derivatives must vanish at the interior contacts. A second folded optimum would therefore give a nonzero null vector of the root Jacobian by varying $p$ alone, since all equations are affine in $p$. Finally, the incidence differences between each non-self-reflected support row and its reflection have full row rank by rational elimination. Equal original marginals force the unique unfolding. Every supported row passes the one-per-block check, proving the assertion through $q=20$.
+
+\subsection{Certificates for 21 through 80 dates per quarter}
+For larger calendars it is more efficient to verify the stationary equations directly in $z$. Put $D_q(z)=32q^2\sin^2(z/(2q))$ and let $C(z)$ be the vector of raw row costs $C_z$. Write $r_j(z)$ for the raw cost of a fixed feasible comparison distribution at contact $j$. With independent columns $K$ of $X_J$, solve
+\[
+\begin{aligned}
+ X_{J,K}^\top p&=(2/q)\ind,&
+ \sum_j m_j C_J(z_j)&=X_J y,&\sum_j m_j D_q(z_j)&=1,\\
+ p^\top C_J(z_j)-r_j(z_j)&=vD_q(z_j),&
+ p^\top C'_J(z_j)-r'_j(z_j)&=vD'_q(z_j).
+\end{aligned}
+\]
+Here $v$ is the normalized value, the adversary has masses $m_jD_q(z_j)$ and only $y_K$ varies. The root and rank argument above applies with box radius $10^{-22}$. The smallest certified off-support slack across the 60 problems exceeds $1.60\cdot10^{-9}$. There are 41 certificates with three positive frequency masses and 19 with four.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$q$ & $V_q/q^2$ (approx.) & Folded support & Contacts\\
+\midrule
+21&0.018059901887&37&3\\
+22&0.018052265876&39&4\\
+32&0.018033542153&55&3\\
+80&0.018021557456&140&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+On each contact neighborhood of radius at most $1/3000$, the order of the radius projections is fixed. An exchange requires $z=2\pi q j/l$ for positive integers $l<4q$, and $j\le4$ suffices here. The largest absolute paired sum at the center is below $0.57$. Each projection has derivative at most two in modulus. The oracle result below therefore applies throughout. The second derivative of the gap after subtracting $vD_q$ is negative at the center with margin exceeding 200 times the radius. This covers variation by the third derivative bound from $\sum_{i<j}|x_i-x_j|^3\le4\sum_{i<j}(x_i-x_j)^2$ in expectation and the derivatives of $D_q$. The stationary root is the unique local maximum there.
+
+On the rest of $[0.14,9]$, adaptive bisection bounds each fixed-comparator raw gap by its endpoint maximum plus $44\ell^2/8$ on an interval of length $\ell$. The expected squared-distance sum is at most $64/3$ for both laws. Lower bounds for the comparator use the projection rule, Jensen's inequality or exhaustive price checks. Below $0.14$ the stratified design has normalized response at most $2z^2/3$ by Cauchy--Schwarz on the centered prefix transform and Proposition~\ref{white}. Above 9 use $8/D_q(9)$. This completes the verification of Theorem~\ref{finite}.
+
+
+
 
 \section{An oracle for balanced quadruples}\label{oracle}
 A single frequency is easy to hedge if the real projections can be paired to cancel while preserving the date constraints. Here the residual need not vanish. The following lemma gives a closed expression on the bands needed for the limit calculation.
@@ -262,9 +295,36 @@ For any draw let $a_i=z(x_i-2)$, $S+\ii I=\sum_i e^{\ii a_i}$, $y_i=\cos a_i$ an
 If $|\sin b_j|>|\cos b_j|$ for some $j$, then $|I|\ge|D_j|$ and $S^2+I^2\ge S^2+D_j^2\ge2\sum_i W(y_i)$ by the first price inequality. Otherwise $|S|\ge\sqrt2>4D$ and $|D_j|\le |S|$. The two real sums have the same weak sign. The second inequality gives $2\sum_i W(y_i)\le4D|S|\le S^2$. The price expectation depends only on intensity. The reflected construction, grouping one point from each radius together, attains equality. This controls the imaginary part even for asymmetric competitors.
 \end{proof}
 
+\subsection{An oracle beyond the three bands}
+\begin{lemma}\label{wide}
+Pair the projections $Y=\cos(zT)$ in reverse quantile order. If $|Y+Y'|\le1$ almost surely, the reflected construction minimizes the raw cost over all balanced laws, with minimum $4(\E Y^2+\E YY')-2$. This holds also for the $2q$ equiprobable midpoint radii. In the continuum it applies at every $z\ge\pi/3$.
+\end{lemma}
+\begin{proof}
+Use the price construction of Lemma~\ref{pair} with $D=1$. By moving one argument towards the negative of the other until the absolute sum reaches one, the Lipschitz bound gives
+\[
+ W(y)+W(y')\le (y+y')^2-(|y+y'|-1)_+^2.
+\]
+Keep the notation $S,I,D_j,b_j$ there. The case $|\sin b_j|\ge|\cos b_j|$ for some $j$ already follows. Otherwise order the absolute tangents as $u\ge v\ge w$. For the grouping corresponding to $u$, write $s=|S|$ and $d=|D_j|=svw$. Then $|I|=ud$. The two absolute group sums are $(s\pm d)/2$. Keeping only the larger truncation discount, $S^2+I^2\ge2\sum_i W(y_i)$ follows if
+\[
+ s+d-2\ge\sqrt{2(1-u^2)}\,d .
+\]
+This is immediate for $u=0$. Put $t=u^2$, $p=vw$. Since $(1+v^2)(1+w^2)\le(1+t)(1+p^2/t)$, division by $s$ reduces sufficiency to
+\[
+ 1+(1-\sqrt{2(1-t)})p-\tfrac12(1+t)\sqrt{1+p^2/t}\ge0.
+\]
+The left side is concave in $p\in[0,t]$. At zero the bound holds. At $t$ use $\sqrt{1+t}\le1+t/2$, leaving $[(1+t)(2-t)]^2\ge32t^2(1-t)$. For a direct check set $v_0=t-2/3$. The difference of the two sides is
+\[
+ t^2(1-t)^2+4\left(1/27-v_0/3+(7+8v_0)v_0^2\right)>0
+\]
+since $7+8v_0\ge5/3$ and the resulting quadratic has negative discriminant. The reflected construction attains equality in expectation. In the finite case the even number of ranks guarantees distinct partners, with ties broken arbitrarily.
+
+For the continuum set $k=\lceil L/\pi\rceil$ in the folded quantile formula. The deviation of the paired angle sum from $\pi$ is at most $d_0/k$, where $d_0=k\pi-L$. Indeed the quantile is concave, so the sum is largest at $L/2$ and smallest at an endpoint. For $k=2$ the midpoint formula gives $\min(d_0/2,L-\pi)$. This is at most $\pi/3$, as is $d_0/k$ for $k\ge3$ or for $k=1$ with $L\ge2\pi/3$. The projection sum is bounded by $2\sin(\pi/6)=1$.
+\end{proof}
+
+
 \section{Two certificates for the limiting game}\label{cert}
 \subsection{An unrestricted lower bound}
-Use the following frequencies and masses, interpreted as exact decimals:
+Use the following frequencies and masses, interpreted as exact decimals.
 \[
 \begin{array}{c|rrr}
  z_\ell &1.47672&2.95805&4.44910\\
@@ -356,6 +416,182 @@ Use the uniform midpoint variances and the first identity for the second. The ab
 
 Finally, lifting any discrete comparator by independent balanced signs bounds its discrete cost below by $m(z)-2(1-\alpha_q)$. This contributes $1/(36q^2)$. Adding the sinc correction proves the upper bound in \eqref{bounds} and completes Theorem~\ref{main}. The file \texttt{draw.py} implements the construction. For small $q$ the direct solutions of Table~\ref{tab:finite} are preferable.
 
+\section{A bounded remainder for the unrestricted value}\label{remainder}
+The fixed interval in \eqref{limits} cannot by itself give a bounded error after multiplication by $q^2$. We now work with an actual continuum optimizer.
+\begin{theorem}\label{bounded}
+For every integer $q\ge2$,
+\[
+ -23/72\ \le\ V_q-\kappa q^2\ \le\ 8.4 .
+\]
+For $q\ge512$ the upper bound improves to $5.67$.
+\end{theorem}
+
+\subsection{Localizing the adversary and proving the lower bound}
+Write $G(\rho,z)=(\E_\rho C_z-m(z))/(8z^2)$. Both continuous games have a saddle after randomizing $z$. Indeed the Taylor expansion at zero has common expected quadratic term and the tail is bounded by $1/z^2$. Compactify the frequency interval at both ends and apply the compact convex minimax theorem. Any optimal frequency law $\lambda$ is supported on contacts of every optimal design.
+
+\begin{lemma}\label{low}
+If $G$ is at most $0.018020$ at the three frequencies in \eqref{price}, it is at most $0.018018$ throughout $[0,1.05]$.
+\end{lemma}
+\begin{proof}
+For $z\le0.06$, the mean of four centered phases differs from one by at most $2z^2$ in modulus because the linear term vanishes. Its squared deviation bounds the variance, giving $G\le4z^2$. For the rest round to the endpoint grid with $M=64$ as in Section~\ref{cert}. Put $c_z=C_z/(8z^2)$ and $R_j=m(z_j)/(8z_j^2)+0.018020+1/(6M^2)$. At each test frequency $u$, the certificate supplies nonnegative multipliers $l_j$ and prices $y$. Compute the minimum residual $s$ of $\sum_j l_j c_{z_j}-c_u-Xy$ over all grid rows. Then
+\[
+ \E c_u\le l^\top R-\beta^\top y-s+1/(6M^2).
+\]
+For the oracle use Jensen or a separate $M=24$ price bound. Subtract $0.018018$, multiply the gap by $8u^2$ and use the chord allowance $44\ell^2/8$ from Section~\ref{cert}. The file \texttt{low.py} checks 38 endpoints, allowing $10^{-9}$ in normalized cost for arithmetic.
+\end{proof}
+
+Thus both optimal adversaries live in $[1.05,7.5]$ by \eqref{limits} and the tail bound. For $q\ge3$ this band lies below $q\pi$. Lemma~\ref{wide} permits the same midpoint comparison as in Section~\ref{transfer} at every frequency on the band. Lift a finite optimizer by random balanced signs. Throughout the band its $G$ is at most $(V_q+23/72)/q^2$. Integration against an unrestricted optimal adversary proves the lower bound. At $q=2$ use $V_2=1/12$.
+
+\subsection{Why the outer boundary matters}
+Reflect a draw if needed to put its largest absolute centered coordinate on the negative side. Sorting gives the representation
+\[
+ (-a-b-c,-a+b+c,a-b+c,a+b-c),\qquad a\ge b\ge c\ge0 .
+\]
+Indeed $a,b,c$ are the negatives of the three half sums with the first coordinate. Put $\delta=2-a-b-c$. The draw consists of two reflected pairs exactly when $c=0$. We symmetrize before replacement, since reflection preserves cost and marginals. All replacements include the reflected orientations with equal probability.
+
+\begin{lemma}\label{boundary}
+In any unrestricted continuum optimum, almost every draw with $\delta\le1/128$ consists of two reflected pairs.
+\end{lemma}
+\begin{proof}
+When $a\le1.85$, keep the first two coordinates and add their reflections with probability one half, doing the same with the last two otherwise. Counting intensity is unchanged. The old cost minus the new cost divided by $8z^2$ is $c^2 h$, where
+\[
+ h(a,b,c,z)=-\cos(2az)\sin^2(bz)\sinc^2(cz).
+\]
+This follows by expanding $(I^2-D_2^2)/(16z^2)$ in Lemma~\ref{pair}. The certificate below gives $\int h\,\dd\lambda>0$ uniformly on this region. Thus positive mass there with $c>0$ would strictly improve against an optimal adversary.
+
+When $a>1.85$ every radius exceeds $1.70$. Draw one such row from the conditional distribution and an independent row from the original law. Take a uniformly selected radius from each row and both signs of each radius. This replaces the average of the two laws. If the event has mass $p>0$, one can remove equal masses $p/(1+p)$ of both laws before adding the replacement. Let $\bar y,s^2$ be the empirical mean and variance of the first row's projections. For a uniform radius write
+\[
+ \mu=\sinc(2z),\qquad v=(1+\sinc(4z))/2-\mu^2.
+\]
+The total normalized saving for the two rows is at least
+\[
+ h_*=\frac{(\bar y-\mu)^2-s^2-v}{2z^2}.
+\]
+Indeed drop the imaginary squares in the original rows and use Jensen on the second real sum. In the replacement the expected squared sum per row is $4[(\bar y+\mu)^2+s^2+v]$. The certificate below gives a strictly positive integrated saving, again impossible at a saddle.
+\end{proof}
+
+\subsection{Certificates for unknown optimal frequency laws}\label{mesh}
+Use 22 feasible stratified test laws obtained by the repair and jitter construction of Section~\ref{cert}. For either game $r_j(z)=G(\rho_j,z)-B$ satisfies $\int r_j\,\dd\lambda\ge0$. On 924 nodes $z_i$ in $[1.05,7.5]$, \texttt{mesh.py} supplies numbers $A_{ij}$ such that
+\[
+ 8z^2 r_j(z)\le \mathcal I[8z_i^2 A_{ij}](z),
+\]
+where $\mathcal I$ denotes piecewise linear interpolation. For each endpoint use the oracle bounds above and add $44\ell_i^2/8$ in the numerator, with $\ell_i$ the larger adjacent step, at most $0.025$.
+
+For $|f|\le1$, $|f'|\le4$ and $|f''|\le16$, subtract $7\ell_i^2$ from each nodal lower bound to get $H_i$. Then $8z^2f(z)\ge\mathcal I[8z_i^2 H_i]$. Indeed $(z^2f)''$ is bounded in modulus by $2+16z+16z^2$, and $(2+16(z_i+0.025)+16(z_i+0.025)^2)/(8z_i^2)<7$. The function $h$ qualifies by representing sinc as a uniform average of cosines, since $2(a+b+c)\le4$. For $h_*$ directly bound the numerator on both adjacent cells. Enclose all projections with radii in $[1.69,2]$ in $[l,r]$, use the distance of $\mu$ to that interval and $s^2\le(r-l)^2/4$, and allow $|\mu'|\le1$, $|v'|\le4$. Divide the numerator bound by $2(z_i+\ell_i)^2$ if positive and by $2(z_i-\ell_i)^2$ otherwise. Each resulting $8z_i^2H_i$ bounds $8z^2 h_*$ from below on both cells.
+
+For each parameter vertex the checker verifies $H_i-\sum_j A_{ij}t_j\ge d$ at every node for stored $t_j\ge0$. For $d>0$, convexity of $z^2$ gives $\int f\,\dd\lambda\ge d$. For $h$ substitute $b=2-a-c-\delta$. Cover
+\[
+ (2-1/128)/3\le a\le1.85,\quad 0\le c\le(2-a)/2,\quad 0\le\delta\le1/128 .
+\]
+Pure second derivatives in $a,c,\delta$ are bounded by $900,900,225$ from the trigonometric products. For cell sides $(k,k,8)/1024$, deduct $(225k^2+29\cdot64)/1024^2$ by successive linear interpolation. The 15,332 vertex checks of \texttt{strip.py} leave a minimum margin above $3.12\cdot10^{-6}$ on 6,969 terminal cells. The $h_*$ margin exceeds $0.01496$.
+
+\subsection{Rounding without discarding any draw}
+For $q\ge512$ set $h_0=1/q$. Use the unrestricted continuum optimum. On rows without two reflected pairs use the distinct residue construction in Section~\ref{transfer}. By Lemma~\ref{boundary} their distance to an endpoint exceeds $4h_0$ almost surely. On rows consisting of reflected pairs, randomly assign the two residue pairs $\{0,3\},\{1,2\}$ to the two radius pairs, with random orientations. Round just one member per pair and reflect its partner. This gives the same single-coordinate law since index reflection sends $i$ to $4q-1-i$. If a node lies outside, reflect it back by $i\mapsto-1-i$ on the left or $i\mapsto8q-1-i$ on the right. Partners move together, exchanging residues within a pair. Distinct pairs cannot collide and no midpoint lies at the center.
+
+On the infinite grid each node $y$ receives weight $\tfrac14(1-|x-y|/(4h_0))_+$ from $x$. Its integral on the line is $h_0$. The part lost at an endpoint is restored exactly by the reflected exterior node. Thus the finite intensity is exact. Before reflection the rounding is conditionally unbiased with zero total change. The spatial average of each conditional variance is $(4h_0)^2/6$, by integrating $u(4h_0-u)$ over a period. The squared-distance identity in Section~\ref{cert} bounds the normalized cost change by $8h_0^2/3$.
+
+Each exterior node at distance $s h_0$, $s=1/2,3/2,5/2,7/2$, has mass $h_0(4-s)^2/32$. Its displacement is $2s h_0$. Both ends together contribute $11h_0^2/4$ in expected absolute displacement. On the segment of reflection the coordinates sum to 8 and lie in $[-4h_0,4+4h_0]$. Each partial derivative of $C_z/(8z^2)$ is bounded by $\sum_{j\ne i}|x_i-x_j|/8\le 1+2h_0$. For the last inequality include the zero self-distance and maximize the convex sum of distances over the two endpoints.
+
+Adding the comparator lift and denominator corrections gives
+\[
+ V_q-\kappa q^2\le 8/3+(11/4)(1+2/q)+1/36+\pi^2/48<5.67.
+\]
+For $81\le q<512$ supplement the two anchors of Section~\ref{transfer} by $41\le M\le80$. Verified continuous bounds $b_M$ are $0.01806$ through 47, $0.01805$ for 48 through 63 and $0.01804$ thereafter through 80. The maximum over these $q$ of $\min_M[(b_M-B)q^2+0.401+(Q_M-q)/2]$ is below 8.396, at $q=491$. For $q\le80$ use the certified values. This proves Theorem~\ref{bounded}. Neither sharpness of the constants nor convergence of the remainder is claimed.
+
+\section{Which departures from stratification can matter?}\label{even}
+Call $m$ the number of purchases in the first and last quarters together. Let $\mathcal E$ impose only that $m$ is even on every draw, retaining all original balance constraints. Use a subscript $q$ for finite calendars. The oracle remains unrestricted.
+
+\begin{theorem}\label{parity}
+In the continuum the value for $\mathcal E$ is $\kappa_A$ and every optimal law in $\mathcal E$ is stratified almost surely. The analogous statement holds for every sufficiently large integer $q$, and separately for $2\le q\le80$. The proof supplies no effective starting integer for the asymptotic assertion.
+\end{theorem}
+
+\subsection{A bound for integrals against the unknown adversary}
+Take an optimal stratified adversary $\lambda$. Write $\zeta=(1.47672,2.95805,4.44910)$ and $w=(0.4602,0.3527,0.1871)$. For every test $f$ satisfying the three norm bounds in Section~\ref{mesh},
+\begin{equation}\label{weak}
+ \left|\int f\,\dd\lambda-\sum_j w_j f(\zeta_j)\right|\le0.01732 .
+\end{equation}
+Indeed for each $s\in\{-1,1\}^3$ and $j(i)$ a nearest atom, \texttt{middle.py} verifies, with its own nonnegative multiplier vector,
+\[
+ s_{j(i)}-w^\top s-4|z_i-\zeta_{j(i)}|-7\ell_i^2
+ \ \ge\ \sum_l A_{il}t_l-0.017316.
+\]
+Extend by convex combination to $s_j=f(\zeta_j)$ and use the derivative bound and chord argument. The negative constant is inflated by at most $1+0.025^2/(4\cdot1.05^2)$. Apply also to $-f$. This does not assume the existence of a three-atom saddle.
+
+\subsection{Rows with two outer dates}
+If such a row violates stratification, both inner dates are on the same side of the center. Both outer dates cannot be on the same side by balance. In the coordinates of Lemma~\ref{boundary} the closed parameter region satisfies
+\[
+ 1/2\le b\le a\le1,\quad 0\le c\le1/2,\quad
+ b+c\ge a,\quad a+b-c\ge1,\quad a+b+c\le2 .
+\]
+Indeed the second coordinate is nonnegative and the last lies in the outer quarter. The first replacement in Lemma~\ref{boundary} is now stratified. A mesh of width $1/128$ gives $\sum_j w_j h(a,b,c,\zeta_j)>0.02913$. The check in \texttt{middle.py} includes all corners of cells meeting the region and deducts $3\cdot81/(8\cdot128^2)$ for interpolation, since each pure second derivative is at most $4\max_j\zeta_j^2<81$. Equation~\eqref{weak} gives a strictly positive integrated saving divided by $c^2$. The case $c=0$ would require a center date, which has zero intensity.
+
+\subsection{Rows with zero or four outer dates}
+The intensity condition $\E m=2$ implies that these two types have equal probability within $\mathcal E$. We can therefore replace them jointly. For centered coordinates $u_i$ put $r_i=|u_i|$, $I=\sum_i\sin(zu_i)$ and
+\[
+ f_i=\frac{\cos(zr_i)-\cos z}{z},\qquad
+ J_z=\left(\sum_i f_i\right)^2-2\sum_i f_i^2+I^2/z^2 .
+\]
+The expected normalized cost differs from $\E J_z/16$ by a quantity fixed by the intensity. The subtraction of twice the diagonal is essential. On a reflected row with radii $r,s$ the reduced cost $J_z$ is $8f_r f_s$, using subscripts for radii.
+
+Define $\phi_r=(\cos z-\cos(zr))/(z(r-1))$, with the continuous extension at one. This equals $\int_0^1\sin((1+t(r-1))z)\,\dd t$. Products $\phi_r\phi_s$ meet the norm bounds of \eqref{weak}. On $[0,2]^2$, \texttt{transfer.py} gives
+\[
+ \int\phi_r\phi_s\,\dd\lambda>0.04.
+\]
+It evaluates the three-atom average on a mesh of width $1/200$, deducting $0.018+14/(8\cdot200^2)+10^{-7}$ since the two pure second derivatives at the reference frequencies are bounded by $\zeta_j^2/3<7$. Thus a reflected row with one inner and one outer radius has strictly negative mixed reduced cost.
+
+We next show that each row with $m=0$ or 4 has strictly positive mixed reduced cost. Up to permutation and reflection its coordinates can be written
+\[
+ (-R_0,R_s,R_t,-R_{s+t}),\qquad R_x=1+\sigma(d+x),\quad d,s,t\ge0,
+\]
+where $\sigma=1$ for four outer dates and $-1$ for none. For two dates on each side the extreme radii sum to the sum of the middle radii. Take $d$ to be the least distance to radius one, with middle distances $d+s,d+t$. Then $d+s+t\le1$. The only other possibility is three inner dates $u\le v\le w$ on one side and radius $u+v+w$ opposite. Take $d=1-u-v-w$, $s=u+v$, $t=u+w$. Then $R_{s+t}=-u$, $d+s+t\le4/3$, and $2d+2s+t,2d+s+2t\le2$. These latter inequalities hold also in the two-against-two case.
+
+Write $f_x^*=(\cos(zR_x)-\cos z)/z$. Expansion by the two groups $\{0,s+t\}$ and $\{s,t\}$ gives exactly
+\[
+ \begin{split}
+ J_z={}&4 f_0^*f_{s+t}^*+4 f_s^* f_t^*
+ -s^2t^2 z^2 K_z,\\
+ K_z={}&\cos((2+\sigma(2d+s+t))z)\sinc^2(sz/2)\sinc^2(tz/2).
+ \end{split}
+\]
+In fact the discarded square of the difference of the two real sums combines with the imaginary square to give the last term. The first product has nonnegative integral by the preceding secant bound, even if $R_{s+t}$ is negative. Since $(d+s)(d+t)\ge st$, it suffices to show
+\begin{equation}\label{evenineq}
+ \int \left[4\phi_{R_s}\phi_{R_t}-st z^2 K_z\right]\dd\lambda>0.
+\end{equation}
+Indeed $R_s,R_t$ are nonnegative, and the first and middle products use radii strictly away from one almost surely. For $st=0$ the middle product alone suffices.
+
+The cosine representation of $K_z$ has absolute frequencies at most four by the parameter constraints. Hence $z^2 K_z/70$ meets the three norm bounds on the adversary band, using $2+16z+16z^2\le1022$. Evaluate the bracket at the three reference frequencies and deduct $0.018(4+70st)$. The file \texttt{even.py} uses a mesh of width $1/64$ including all corners of intersecting boxes. Pure parameter second derivatives of this adjusted average are bounded by 2400. Indeed the phase slopes in each product are at most $2z$, $s,t\le1$, and $4(2z)^2+z^2(4z^2+4z)<2400$ at $z\le4.45$. Deducting $3\cdot2400/(8\cdot64^2)$ and $10^{-5}$ for arithmetic leaves lower bounds above $0.80$ for inner rows and $0.77$ for outer rows. This proves \eqref{evenineq}.
+
+Now draw a row of each type from the respective conditional laws and select one radius uniformly from each. Use both signs of the selected radii. This preserves the intensity of the equal mixture after symmetrization. The strict change from positive to negative mixed reduced cost proves the required improvement. Together with the $m=2$ replacement, any nonstratified law in $\mathcal E$ has strictly larger cost against $\lambda$ than some stratified law, hence strictly larger worst regret than $\kappa_A$.
+
+\subsection{Passage to finite calendars}
+Use an optimal stratified adversary $\lambda_q$ and integrate the same reduced inequalities against $\sinc^{-2}(z/(2q))\,\dd\lambda_q$. The selected inner and outer radii are distinct, so the replacements remain legal. Eventually the supports lie in $[0.06,9]$ by the small-frequency prefix bound, $8/D_q(9)$ and Theorem~\ref{main}. Along any weakly converging subsequence the limit is a stratified optimal adversary by the uniform response approximations in Section~\ref{transfer}. More explicitly, approximate each fixed continuous stratified law by finite ones and pass its integrated lower bound $V_q^A/q^2$ to the limit. The oracle converges uniformly on the band by the unrestricted approximation. The extra sinc factor converges uniformly to one. Failure of any of the three strict bounds for $h$, the secant product or \eqref{evenineq} along arbitrarily large $q$ would thus contradict the continuum bounds after taking converging parameter subsequences. The factors $c^2$ and the distances from radius one were removed before passing to limits. The finite result through 80 follows independently from Theorem~\ref{finite}. This proves Theorem~\ref{parity}.
+
+\subsection{An obstruction to repairing odd counts locally}
+Two rows with outer counts one and three need not admit any cost-reducing stratified repair, even at a certified optimal adversary. At $q=60$ use the frequency law from Theorem~\ref{finite}. Mix the following two rows equally and randomize their orientations by reflection, with dates indexed from zero.
+\[
+ (18,104,177,179),\qquad (9,107,180,182).
+\]
+For the mixed raw cost $k(s)=\sum_j m_j C_{z_j}(s)$, every stratified law with this subpopulation's counting intensity costs at least $0.00007246$ more. To see this, label a radius by $h=q r-1/2$. In the order
+\[
+ (101,15,57,59,110,12,60,62)
+\]
+each label has expected count $1/2$. Use prices in units $10^{-12}$ given by the following entries minus 10 each.
+\[
+\begin{array}{rrrr}
+-7729417969&-18633614751&-12127269800&-12192530871\\
+-4218028603&-17072965871&361784159&0 .
+\end{array}
+\]
+For outer labels $a,e$ and inner labels $b,c$, enumerate all 18 rows $(119-a,119-b,120+c,120+e)$ with $a+b=c+e$. Their price sums are below their respective costs. Half the total price exceeds the original mean cost by the claimed amount. The file \texttt{odd.py} checks this with a separate degree-118 cosine evaluation and $10^{-16}$ allowance per row for the root box and arithmetic. The example concerns a conditional distribution. Its marginal counts are not the uniform counts of the calendar, and the full game at 60 does have a stratified optimum.
+
+For a finite stratified saddle let $y$ be optimal folded prices for its mixed row cost $k_s$ and write $e_s=k_s-X_sy$. Adding $t$ to outer prices and subtracting it from inner prices preserves both the total marginal price and every stratified row sum. The shift works on all rows precisely when
+\[
+ e_s\ge0\quad(m_s=2),\qquad
+ \max_{m_s<2}\frac{e_s}{2m_s-4}\le \min_{m_s>2}\frac{e_s}{2m_s-4}.
+\]
+Existence of some stratified saddle and prices satisfying this test is equivalent to common optimality. Sufficiency follows by weak duality. For necessity take a common optimizer with an unrestricted optimal adversary and supporting prices. Theorem~\ref{parity} resolves the even subproblem in its stated range. It does not guarantee a compatible price extension to odd counts.
+
+
 \section{What the regret coefficient predicts}
 \subsection{A controlled stress test}
 We generate 1,024 equally spaced phases for each contact frequency of the finite certificates with $3\le q\le20$. Direct summation of squared linearized terminal errors relative to the supplied comparisons recovers the 60 contact values to within $10^{-10}$. For a nonlinear check we replace the cumulative log shock by its exponential and retain the same comparison design. Table~\ref{stress} shows that the three equal peaks separate as the scale increases. The fixed comparator delivers a lower bound on excess relative to a reoptimized oracle at that same frequency and design. These calculations give no claim of minimax optimality at fixed positive volatility.
@@ -408,10 +644,25 @@ We retain windows starting in the same 66 complete months from January 2021 thro
 
 All simultaneous bands include zero for each block length. The effective number of long blocks is small. Figure~\ref{fig} summarizes sampling sensitivity for these data, with no adjustment for other exploratory choices. This evidence does not establish equivalence. Nor does it measure an expected return benefit, which the marginal constraints rule out conditional on prices.
 
-\section{Conclusion}
-For four purchases the calendar that minimizes cumulative allocation error need not be specified uniquely. That freedom can be used to reduce exposure to unknown serial dependence. For each of the first 19 nontrivial block lengths, the unique regret minimizer lies on the allocation-optimal face. The two limiting coefficients differ by at most $2.22799\cdot10^{-7}$. Even if their limits coincide, a strict gap at an intermediate integer remains logically possible.
+\subsection{Longer calendars and a reweighted benchmark}
+For $21\le q\le80$ we also compare with $W$, a calendar-specific mixture of the same three rules with weights selected for small spectral regret. The fixed weights are columns A, B and C of \texttt{data/results.csv}. No historical returns enter their selection. We evaluate $100(\mathrm{MSE}_R/\mathrm{MSE}_W-1)$ for each of the 3,180 asset-calendar combinations using the same 53 histories. The common period now ends in June 2025 to allow complete 320-date windows.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Window starts & Windows & $R$ wins & Median (\%) & Mean (\%)\\
+\midrule
+All available &14,954,640&1,252&0.522&0.598\\
+Every $4q$ dates &87,261&1,566&0.119&0.311\\
+Jan 2021 to Jun 2025 &3,609,240&1,388&0.737&1.515\\
+\bottomrule
+\end{tabular}
+\end{center}
+The common-period average against the equal mixture $E$ is $+2.011\%$. Against $W$, averaging after pooling all squared errors gives $+0.723\%$. The equal-weight estimate of $+1.515\%$ splits into $+2.657\%$ and $+0.045\%$ over successive halves. With 10,000 synchronized circular block samples, the central 95\% intervals are $[0.235,2.893]$, $[0.023,2.984]$ and $[-0.059,3.069]$ percent for 6, 12 and 18 months. The longest block leaves only three blocks in 54 months. These are exploratory comparisons with substantial overlap. Replacing the price relatives by cumulative log returns reverses the full-history ranking in 243 cells. At 84 and 320 dates SPY changes from $-2.042\%$ to $+1.308\%$, whereas TLT gives $-2.354\%$ and $-1.746\%$. The percentages describe tracking loss. Conditional expected wealth is identical.
 
-The outstanding problem is to construct supporting prices that work outside the stratified face for every integer. The three-frequency bound on the limiting value does not certify a three-frequency saddle. Some finite certificates use four frequencies. A second question is whether $V_q-\kappa q^2$ stays bounded or exhibits a larger correction. The constructive calendar bounds and the convergence proof address different parts of that question.
+\section{Conclusion}
+The unrestricted regret coefficient has a bounded remainder around its quadratic limit. The proof uses the structure of optimal draws near the physical endpoints to round an entire law without losing balance, intensity or distinctness. Every certified integer through 80 has a unique stratified minimizer. In the continuum and for all sufficiently large calendars any strict improvement over stratification requires positive mass on odd outer counts. The two-row example shows why a proof by repairing isolated pairs of such draws cannot work in general.
+
+Equality for all integers, equality of the two continuum values, and a bounded remainder relative to $\kappa_A$ for the stratified problem remain open. An investor comparing daily, weekly and monthly purchases from successive paychecks faces a different funding constraint and a variable number of orders. Our results address the choice of four dates after funding.
 
 \appendix
 \section{Arithmetic and exhaustive checks}\label{arith}
@@ -427,8 +678,14 @@ The checker \texttt{certify\_limit.py} treats the decimal candidates as rational
 
 In Lemma~\ref{pair}, varying $\pi$ by $10^{-18}$ changes $x,h,A$ by at most $1,5,6$ units of $10^{-18}$ respectively. Substituting $k\le3$ and $L>2.79$ in the displayed formula bounds the propagated error by $10^{-14}$. We allow $10^{-12}$ for the final evaluations, in addition to the residual and grid allowances. The small-grid raw cosine minima subtract another 12 units of $10^{-15}$ for six distances. Bounded short sums use signed 64-bit integers. Price-weighted dot products and fractions use arbitrary precision. The primal checker tests $6$ times the total integer mass against $2^{62}$ before accumulating distance counts.
 
+\paragraph{The additional certificates.}
+For $21\le q\le80$ the root centers use denominator $10^{48}$. In \texttt{fixed.py} a degree-79 Taylor expansion for $z/q$ and integer phase recurrence at that scale have error below $5\cdot10^{-48}$ per step. At most 640 steps, six distances, derivatives through order two, dimension at most 900 and unknowns below five in modulus give a conservative $10^{-36}$ entrywise error. The rational preconditioner rounds a numerical inverse to multiples of $10^{-15}$. Exact products verify the contraction inequalities with $10^7$ times the radius for each Jacobian entry's variation, using $6\cdot4^j$ for order-$j$ cost derivatives through order three. Row prices and mixed distance costs are truncated at $10^{-15}$ with 100 units reserved for arithmetic and perturbations. The remaining frequency checks allow $10^{-11}$ in raw cost.
+
+The mesh checker accumulates products in base $10^6$ chunks with at most 2049 terms before arbitrary-precision recombination. The boundary checker propagates trigonometric values at scale $10^9$ with step $z/1024$. The accumulated phase error at index $j$ is below $5j\cdot10^{-9}$. For nonzero sinc indices the divisor is at least $1.05j/1024$. The allowance $10^{-4}$ covers products and squares. Multiplier checks use matrix scale $10^{12}$ and multiplier scale 100. Absolute integer matrix entries are below $10^{11}$ and the sum of nonnegative integer multipliers below $6\cdot10^7$. The parity checker uses direct Taylor tables at scale $10^8$, truncating after each product. With $z^2<20$ and at most two sinc squares, $10^{-5}$ dominates the accumulated function error. All these verification steps use bounds on integer or rational quantities. Floating-point optimization supplies candidates only.
+
+
 \paragraph{Reproduction and disclosure.}
-The \pkg{} contains the finite roots and interval witnesses, continuous prices, exact checks, schedule probabilities, stress calculations, and monthly loss totals for the joint resampling. Third-party price histories are excluded. Their sources, sample boundaries and digests are supplied for readers with matching snapshots. The results describe a frictionless comparison under the stated assumptions. This working paper has not been independently refereed. OpenAI Codex assisted with the literature search, mathematical derivations, proofs, code, empirical analysis, writing and typesetting.
+The \pkg{} contains the finite roots and interval witnesses, continuous prices, exact checks, schedule probabilities, stress calculations, and monthly loss totals for the joint resampling. The checks for $21\le q\le80$, the bounded remainder and the even-count restriction are under \texttt{replication/extended/}. Third-party price histories are excluded. Their sources, sample boundaries and digests are supplied for readers with matching snapshots. The results describe a frictionless comparison under the stated assumptions. This working paper has not been independently refereed. OpenAI Codex assisted with the literature search, mathematical derivations, proofs, code, empirical analysis, writing and typesetting.
 
 \begin{thebibliography}{9}
 \bibitem{chauvet} Chauvet, G. (2009).
@@ -437,6 +694,9 @@ The \pkg{} contains the finite roots and interval witnesses, continuous prices, 
 \href{https://doi.org/10.1137/21M140732X}{Genetic column generation: Fast computation of high-dimensional multimarginal optimal transport problems}. \emph{SIAM Journal on Scientific Computing}.
 \bibitem{kirkby} Kirkby, J. L., S. Mitra and D. Nguyen (2020).
 \href{https://doi.org/10.1016/j.ejor.2020.04.055}{An analysis of dollar cost averaging and market timing investment strategies}. \emph{European Journal of Operational Research} 286, 1168--1186.
+\bibitem{mix} Koike, T., L. Lin and R. Wang (2024).
+\href{https://arxiv.org/abs/2204.11438}{Joint mixability and notions of negative dependence}. arXiv:2204.11438.
+
 \bibitem{mastin} Mastin, A., P. Jaillet and S. Chin (2014).
 \href{https://arxiv.org/abs/1401.7043}{Randomized minmax regret for combinatorial optimization under uncertainty}. arXiv:1401.7043.
 \bibitem{quant} Pagès, G. and B. Wilbertz (2010).
@@ -445,5 +705,8 @@ The \pkg{} contains the finite roots and interval witnesses, continuous prices, 
 \href{https://arxiv.org/abs/1512.03232}{Extremal dependence concepts}. \emph{Statistical Science} 30, 485--517.
 \bibitem{pye} Pye, G. (1971).
 \href{https://doi.org/10.1287/mnsc.17.7.379}{Minimax policies for selling an asset and dollar averaging}. \emph{Management Science} 17, 379--393.
+\bibitem{zaev} Zaev, D. (2014).
+\href{https://arxiv.org/abs/1404.4962}{On the Monge-Kantorovich problem with additional linear constraints}. arXiv:1404.4962.
+
 \end{thebibliography}
 \end{document}
