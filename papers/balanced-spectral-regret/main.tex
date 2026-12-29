@@ -1,0 +1,449 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Spectral Minimax Regret and Common Optimality in Balanced Four-Point Sampling},pdfauthor={Yu Wang}}
+\linespread{1.08}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=9000
+\clubpenalty=9000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pkg}{\href{https://github.com/smallyunet/papers/tree/main/papers/balanced-spectral-regret}{replication package}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Spectral Minimax Regret and Common\\[4pt]
+Optimality in Balanced Four-Point Sampling\par}
+\bigskip
+{\large Yu Wang}\\
+\textit{Independent Researcher}\\
+29 December 2026\quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Version 1
+\end{center}
+\begin{abstract}
+An investor replaces daily purchases with four equal orders over $4q$ dates. Every date has the same inclusion probability and every draw matches the mean investment date. Placing one order in each quarter minimizes squared cumulative allocation error. Can that restriction increase the worst excess mean squared terminal error relative to an investor who knows the return spectrum? For the leading small-volatility loss, we certify a unique unrestricted minimax design with one order per quarter for every $2\le q\le20$. As $q$ grows, the unrestricted and restricted regret coefficients divided by $q^2$ converge to constants in the same interval $[0.018019282201,0.018019505]$. The proof pairs projected radii in reverse order and controls the imaginary component for arbitrary balanced quadruples. We give an explicit design and bounds for every integer $q$. Equality for all $q$ remains open. In a historical panel of 53 assets, the reduction in worst-case regret coexists with little average change in realized tracking loss.
+\par\medskip\noindent\emph{Keywords} \enspace Dollar-cost averaging, balanced sampling, minimax regret, stationary processes, optimal transport\\
+\emph{JEL classification} \enspace C61, C63, G11
+\end{abstract}
+
+\section{Which four dates?}
+Suppose a budget is available on the first of 48 trading dates. An investor who can trade just four times could pick a rank uniformly from 1 to 12, use that rank in the first two quarters, and reverse it in the last two. Rank 3 produces dates 3, 15, 34 and 46. Reversing the rank in the second and fourth quarters instead gives 3, 22, 27 and 46. The mean date is 24.5 in both cases. Each date receives the same amount in expectation under either rule.
+
+The rules differ in how early purchases come together. That matters when return shocks are correlated. A design selected for one pattern of serial dependence can perform poorly for another. We compare the investor with an oracle that knows the law of returns before choosing a distribution over schedules. Both investors face the same budget, number of orders, mean date and inclusion probabilities. Neither sees future prices.
+
+For 48 dates, a simple mixture of three rank rules has worst excess loss at least 3.5218 in units of the leading variance coefficient. The unrestricted optimum is 2.6109. Its distribution uses 31 calendars, each with one order per quarter. The economic distinction is important. In the same example the historical median reduction in mean squared error across 53 assets is only $0.31\%$. The first comparison concerns a worst-case difference from an oracle. The second uses observed price paths and compares two implementable designs directly.
+
+\subsection{Relation to earlier work}
+Pye \cite{pye} relates dollar averaging to minimax regret in an arithmetic random walk for purchasing power. Kirkby, Mitra and Nguyen \cite{kirkby} study wealth moments and the effect of contribution frequency. We hold the order count fixed. The decision variable is the joint law of the dates. Funds arrive before the first order, so the analysis does not compare investing a salary on receipt with delaying future earnings.
+
+Exact balance on the calendar and on stratum indicators belongs to the framework of balanced sampling \cite{chauvet}. Randomized minimax regret has a standard game formulation \cite{mastin}. In our setting the oracle itself must match the prescribed inclusion probabilities. This makes the benchmark at a single frequency a constrained coupling problem. Classical bivariate countermonotonicity \cite{pw} solves it once every realization consists of two reflected pairs. Averaging a law with its reflection does not imply that property for individual draws. Lemma~\ref{pair} establishes the required reduction on three bands.
+
+Our numerical tools draw on sparse multimarginal optimization \cite{gencol} and mean-preserving quantization \cite{quant}. The evidence for optimality consists of inequalities checked over all feasible rows and the full frequency interval. The distinction between search and verification matters here. For $q=19$, local searches initially suggested normalized regret near $0.01805403$. The corresponding stationary equations gave a negative probability. Searching separately against several comparison schedules led to the certified value $0.01805733$.
+
+\section{Calendar balance and the financial loss}
+Index dates by $i=0,\ldots,n-1$ with $n=4q$. A draw $S$ is a set of four distinct dates. A design $\pi\in\PP_q$ satisfies
+\[
+ \sum_{i\in S}i=2(n-1)\quad\text{on every draw},\qquad
+ \Pr_\pi(i\in S)=1/q\quad\text{for each }i .
+\]
+Let $\A_q$ require one point in each consecutive block of $q$ dates. We call these blocks quarters irrespective of their length. Write
+\[
+ d_i=\tfrac14\ind_{\{i\in S\}}-1/n,\qquad
+ e_j=\sum_{i=0}^j d_i,\qquad L(\pi)=\E_\pi\sum_{j=0}^{n-2}e_j^2 .
+\]
+The two balance conditions give $\sum_i d_i=\sum_j e_j=0$ pathwise and $\E_\pi d_i=0$ at every date.
+
+\begin{proposition}\label{white}
+The minimum of $L$ is $(q^2-1)/(24q)$. Its minimizers are exactly $\A_q$.
+\end{proposition}
+\begin{proof}
+The number bought by date $j$ has mean $(j+1)/q$. An integer random variable of mean $a+t$, with $a$ integral and $0\le t<1$, has variance at least $t(1-t)$ by taking expectations of $(X-a)(X-a-1)\ge0$. Equality requires adjacent rounding. At block ends this forces the cumulative count to equal its integer mean. Conversely, one order per block achieves adjacent rounding throughout. Sum the four copies of $\sum_{k=1}^q(k/q)(1-k/q)/16$. The rank rules in the introduction establish feasibility.
+\end{proof}
+
+\subsection{From terminal wealth to a game over frequencies}
+Let $P_i>0$ be the execution price. The budget is one, uninvested cash earns zero, fractional shares are allowed and trading is costless. Relative to spending $1/n$ each day, terminal wealth differs by
+\[
+ D_S=\sum_i d_i P_{n-1}/P_i.
+\]
+The schedule is independent of prices. Conditional on any price path, $\E_\pi D_S=0$. Thus changing the design changes dispersion while leaving conditional mean wealth fixed.
+
+Let $\log(P_{j+1}/P_j)=\sqrt r Z_j+r b_j$ where $Z$ is centered, weakly stationary with unit variance and the $b_j$ are uniformly bounded. At each fixed $q$, assume a uniform positive exponential moment for the maximum absolute cumulative shock over the horizon. Taylor expansion in $L^2$ gives
+\[
+ D_S=\sqrt r\sum_{j=0}^{n-2}e_j Z_j+O_{L^2,q}(r),\quad
+ \E D_S^2=r\int_0^\pi f_\pi(\theta)\,\dd\nu(\theta)+O_q(r^{3/2}),
+ \; f_\pi(\theta)=\E_\pi\left|\sum_{j=0}^{n-2}e_j e^{\ii j\theta}\right|^2 .
+\]
+Here $\nu$ is the probability measure representing the real autocovariances by cosine moments. The remainder follows by bounding the exponential remainder by half the squared argument times its absolute exponential, then applying Cauchy--Schwarz. The order of limits throughout is small $r$ first, large $q$ second.
+
+Assume that every random-phase sinusoid $Z_j=\sqrt2\cos(j\theta+\Phi)$ with uniform phase is available. For a fixed design the supremum of the excess coefficient is
+\begin{equation}\label{game}
+ R_q(\pi)=\max_{0\le\theta\le\pi}
+ \left[f_\pi(\theta)-\min_{\rho\in\PP_q}f_\rho(\theta)\right],\quad
+ V_q=\min_{\PP_q}R_q,\quad V_q^A=\min_{\A_q}R_q .
+\end{equation}
+Indeed, taking the supremum over the market and the comparison design commutes. A single frequency attains the maximum for each fixed pair. Uniformity of the expansion gives optimal worst excess MSE $rV_q+O_q(r^{3/2})$. The comparator always ranges over $\PP_q$, even when the designer must use $\A_q$. For white noise the coefficient reduces to $L$. Common optimality means that at least one minimizer of $R_q$ also minimizes $L$.
+
+\subsection{A common scale}
+Set $x_i=(i+1/2)/q$, $z=q\theta$ and $\sinc(t)=\sin(t)/t$, extended at zero. For a quadruple of coordinates write
+\[
+ C_z(x)=\sum_{a<b}\cos(z(x_a-x_b)),\qquad
+ h_\pi(z)=\E_\pi(C_z-6)/(8z^2).
+\]
+Summation by parts multiplies the prefix transform by $1-e^{\ii\theta}$ to give the transform of $d$. The cross term with the daily benchmark cancels in differences by equal inclusion. Hence
+\begin{equation}\label{scale}
+ \frac{f_\pi(\theta)-f_\rho(\theta)}{q^2}
+  =\big(h_\pi(z)-h_\rho(z)\big)\sinc^{-2}(z/(2q)).
+\end{equation}
+At zero the difference vanishes. The identity $2C_z+4=|\sum_a e^{\ii z(x_a-2)}|^2$ gives $-2\le C_z\le6$.
+
+In the continuous problem $\PP_\infty$ consists of four points in $[0,4]$ with sum 8 and expected counting measure equal to Lebesgue measure. Coincidences are allowed. The subclass $\A_\infty$ takes one in each unit interval. Boundaries carry no marginal mass. Define
+\[
+ m(z)=\min_{\rho\in\PP_\infty}\E_\rho C_z,\qquad
+ \kappa=\min_{\pi\in\PP_\infty}\sup_{z>0}
+ \frac{\E_\pi C_z-m(z)}{8z^2}.
+\]
+Use $\kappa_A$ for the same objective restricted to $\A_\infty$. Sorting the points gives compact feasible sets of laws in the weak topology. The balance constraints are closed, using the fixed diffuse intensity for stratum boundaries. A supremum of continuous affine functionals is lower semicontinuous. The minima therefore exist.
+
+\section{Results and a benchmark}
+\begin{theorem}[Finite common optimality]\label{finite}
+For every integer $2\le q\le20$, $V_q=V_q^A$. The unrestricted minimizer is unique. At $q=1$ the only schedule is daily investment.
+\end{theorem}
+\begin{theorem}[Limits and finite bounds]\label{main}
+As $q\to\infty$, $V_q/q^2\to\kappa$ and $V_q^A/q^2\to\kappa_A$. Put
+\[
+ B=0.018019282201,\quad b_{256}=0.018019607,\quad b_{512}=0.018019505.
+\]
+Then
+\begin{equation}\label{limits}
+ B\le\kappa\le\kappa_A\le b_{512}.
+\end{equation}
+For $M\in\{256,512\}$, let $Q_M=M\lceil q/M\rceil$ and $a=1/6+1/36+\pi^2/48$. For every $q\ge2$,
+\begin{equation}\label{bounds}
+ B-\frac{23}{72q^2}\le\frac{V_q}{q^2}\le\frac{V_q^A}{q^2}
+ \le \min_M\left\{b_M+\frac{a}{q^2}
+ +\frac12\sum_{p=q}^{Q_M-1}\frac1{p^2}\right\}.
+\end{equation}
+The upper bound is constructive.
+\end{theorem}
+
+Theorem~\ref{finite} is a finite computer-assisted result. Section~\ref{finiteproof} describes its certificates. Sections~\ref{oracle}--\ref{transfer} prove Theorem~\ref{main}. The width in \eqref{limits} bounds $(\kappa_A-\kappa)/\kappa$ by $0.001237\%$. This is a bound on a relative regret coefficient. The fixed width also explains why \eqref{bounds} leaves open both exact equality and a bounded remainder for $V_q-\kappa q^2$.
+
+For a benchmark, draw a uniform rank $j\in\{0,\ldots,q-1\}$. In each block use rank $j$ for a plus sign and $q-1-j$ for a minus sign. Let $E$ be the equal mixture of the rules $++--$, $+-+-$ and $+--+$. All minimize $L$. At $z=\pi/2$ the block phase is $\ii$. The common cosine term in the four purchase phases cancels, and the three signed phase sums have squared moduli $8,0,8$. The daily sum also vanishes. The second rule attains zero, so averaging $\sin^2((j-(q-1)/2)\pi/(2q))$ yields
+\begin{equation}\label{benchmark}
+ R_q(E)\ge H_q=\frac{1-1/(q\sin(\pi/(2q)))}{24\sin^2(\pi/(4q))},
+ \qquad \lim_q H_q/q^2=\frac{2(1-2/\pi)}{3\pi^2}.
+\end{equation}
+Combining \eqref{limits} and \eqref{benchmark} gives $\liminf_q(1-V_q^A/R_q(E))\ge 26.58\%$. Thus the choice of dependence within the set of allocation minimizers can matter much more than the cost of requiring one order per quarter.
+
+\section{Certifying the finite game}\label{finiteproof}
+\subsection{The eight-date case}
+For $q=2$ there are eight four-subsets of sum 14. Six have one point per block and consist of the three rank rules and their sign reversals. The exceptions are $\{0,1,6,7\}$ and $\{2,3,4,5\}$. At $\theta=\pi/4,\pi/2,3\pi/4$ the oracle attains zero at each frequency by choosing a suitable rank rule. Direct substitution gives a sum of responses over those frequencies of $1/4$ for each stratified draw and $3/4$ for either exception. Equal weights on the three frequencies give a lower bound of $1/12$, strict if either exception is used.
+
+On the stratified face equal marginals force equal mass on each sign pattern and its reverse, by linear independence of the three sign vectors. With $w=e^{2\ii\theta}$ the response of a rule with signs $s$ is $|\sum_{j=0}^3s_j w^j|^2/64$. The mixture $E$ gives $(16-|1+w+w^2+w^3|^2)/192$, attaining the bound. Equality at $\pi/2$ fixes the mass of $+-+-$ at $1/3$. At $\pi/4$ compare with the fixed rule attaining zero there. Its response has zero derivative, so the optimum's derivative must vanish too. The other two signs $++--$ and $+--+$ have opposite nonzero derivatives there, while $+-+-$ has zero derivative. This fixes both remaining masses at $1/3$.
+
+\subsection{Certificates for three through twenty dates per quarter}
+Table~\ref{tab:finite} records the results. We describe the proof algorithm in detail because a stationary point alone can give a spurious certificate. The files \texttt{root$q$all.json} supply rational witnesses and \texttt{exact.py} checks them with integer and fraction arithmetic, with assertions enabled. It uses no optimization solver. The verification below constitutes the computer-assisted part of Theorem~\ref{finite}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Finite optima. Support counts refer to the original distribution. Contacts are frequencies used in the certificate. The final column is a lower bound on percentage improvement over $E$, rounded down to two decimals.}\label{tab:finite}
+\begin{tabular}{rrrrrr}
+\toprule
+$q$ & $V_q$ & $V_q/q^2$ & Support & Contacts & $100(1-V_q/H_q)$\\
+\midrule
+2 & 0.0833333 & 0.02083333 & 6 & 3 & 0.00 \\
+3 & 0.1800540 & 0.02000600 & 11 & 3 & 13.15 \\
+4 & 0.3071828 & 0.01919893 & 13 & 3 & 19.07 \\
+5 & 0.4650088 & 0.01860035 & 15 & 4 & 22.58 \\
+6 & 0.6612765 & 0.01836879 & 15 & 3 & 24.05 \\
+7 & 0.8981881 & 0.01833037 & 22 & 3 & 24.51 \\
+8 & 1.1697588 & 0.01827748 & 21 & 3 & 24.92 \\
+9 & 1.4748222 & 0.01820768 & 23 & 3 & 25.34 \\
+10 & 1.8132878 & 0.01813288 & 27 & 4 & 25.74 \\
+11 & 2.1943154 & 0.01813484 & 31 & 4 & 25.79 \\
+12 & 2.6109129 & 0.01813134 & 31 & 3 & 25.86 \\
+13 & 3.0599027 & 0.01810593 & 31 & 3 & 26.00 \\
+14 & 3.5447544 & 0.01808548 & 33 & 3 & 26.12 \\
+15 & 4.0677608 & 0.01807894 & 42 & 3 & 26.17 \\
+16 & 4.6284120 & 0.01807973 & 37 & 4 & 26.19 \\
+17 & 5.2238489 & 0.01807560 & 48 & 4 & 26.22 \\
+18 & 5.8545913 & 0.01806973 & 48 & 3 & 26.26 \\
+19 & 6.5186975 & 0.01805733 & 47 & 3 & 26.32 \\
+20 & 7.2224916 & 0.01805623 & 53 & 4 & 26.34 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reflection and polynomials.}
+Reflect a schedule by $i\mapsto n-1-i$. Its response is unchanged. For each orbit keep the lexicographically smaller representative. The matrix $X$ counts, in each row, the multiplicity of each of the $2q$ reflected date pairs. The folded marginal equation is $X^\top p=(2/q)\mathbf 1$. Unfolding with equal orientation probabilities restores the original marginals. Write $u=(1+\cos\theta)/2$. Each row response $f_s$ is a polynomial in $u$ of degree at most $d=n-2$, obtained from the prefix autocorrelations and the Chebyshev recurrence.
+
+\paragraph{Root and supporting prices.}
+Let $J$ be a proposed support, $C$ an independent column set of $X_J$, and $\rho_h$ the comparison schedule distribution supplied at contact $h$. Each $\rho_h$ is verified to meet the folded marginal equation. The unknowns are $p_J$, prices $y_C$ with remaining prices fixed, positive masses $\lambda_h$, interior frequencies $u_h$ and value $v$. For $g_h=f_p-f_{\rho_h}$ the square system $F=0$ is
+\[
+ \begin{aligned}
+ X_{J,C}^\top p_J&=(2/q)\mathbf1,&
+ \sum_h\lambda_h f_s(u_h)&=(Xy)_s\quad(s\in J),\\
+ \sum_h\lambda_h&=1,&
+ g_h(u_h)&=v,\qquad g_h'(u_h)=0.
+ \end{aligned}
+\]
+Exact ranks including the augmented marginal row verify consistency of the discarded equations. For rational center $t$, approximate inverse $M$, radius $\delta=10^{-32}$ and dimension $\ell$, the checker establishes
+\[
+ \|MF(t)\|_\infty<\delta/2,\qquad
+ \|I-MF'(t)\|_\infty+\|M\|_\infty\ell^2(\ell+2)n^2(2d^2)^3\delta<1/2 .
+\]
+Indeed $\|f_s\|_\infty\le n^2$ and repeated Markov inequalities on $[0,1]$ bound derivatives of order $j$ by $n^2(2d^2)^j$. The displayed allowance bounds the Jacobian variation on the ball by bounding each second partial of $F$ and summing over coordinates. The masses and probabilities remain positive there. The map $x\mapsto x-MF(x)$ contracts the closed ball into itself. Both $M$ and the Jacobian at the fixed point are invertible, so the fixed point is a root.
+
+The checker verifies that every off-support row satisfies $\sum_h\lambda_h f_s(u_h)>(Xy)_s$, allowing for perturbations throughout the ball. Thus averaging the excess over the supplied comparisons with weights $\lambda_h$ gives a lower bound of $v$ for every feasible distribution. At the root the supporting rows meet that bound.
+
+\paragraph{Excluding other frequencies.}
+Bisect $[0,1]$ and express all responses in the Bernstein basis on each leaf. For a vector $c$ of row coefficients at one index and any price vector $y$, the coefficient of any comparison distribution is bounded below by
+\[
+ (2/q)\mathbf1^\top y+\min_s(c_s-(Xy)_s).
+\]
+Away from contacts this gives a coefficientwise bound $f_p-f_\rho\le v$ uniformly in $\rho$, with the worst allowed perturbation of $p$ and $v$. On a contact leaf the checker proves optimality of the specified $\rho_h$ throughout the leaf. Its $q$ reflected quadruples cover each folded date twice. Each uses two folded dates twice each. For every coefficient add one fourth of that row's pricing residual to each of its two prices, making the row tight, and check feasibility on all rows. Strict negativity of all second differences of the Bernstein coefficients of $g_h$ then gives strict concavity. The stationary point inside the leaf is its maximum. This step checks the full interval, including both ends.
+
+\paragraph{Uniqueness.}
+Strict slack confines every optimum to $J$. All positive-mass comparisons must be tight, and the fixed-comparison derivatives must vanish at the interior contacts. A second folded optimum would therefore give a nonzero null vector of the root Jacobian by varying $p$ alone, since all equations are affine in $p$. Finally, the incidence differences between each non-self-reflected support row and its reflection have full row rank by rational elimination. Equal original marginals force the unique unfolding. Every supported row passes the one-per-block check, proving Theorem~\ref{finite}.
+
+\section{An oracle for balanced quadruples}\label{oracle}
+A single frequency is easy to hedge if the real projections can be paired to cancel while preserving the date constraints. Here the residual need not vanish. The following lemma gives a closed expression on the bands needed for the limit calculation.
+
+\begin{lemma}\label{pair}
+For $k\in\{1,2,3\}$ let $L=2z$, $d=k\pi-L$, $j=k-1$, $A=jd$, $x=d/k$ and $h=(2k-1)x$. If $0<x<0.35$ and $2A<L$, set
+\[
+ r_0=\frac{kj}{2}\left(\sin x+\frac{\sin h}{2k-1}\right),\qquad
+ t_0=\frac12\left[(L/2-A)\cos x-\frac k2\sin h\right].
+\]
+Then
+\[
+ m(z)=4\left(\frac12+\frac{\sin(2L)}{4L}-\frac{2(r_0+t_0)}L\right)-2.
+\]
+\end{lemma}
+\begin{proof}
+A point drawn from the normalized intensity has distance $T$ from the center uniform on $[0,2]$. Fold its angle $zT$ into $[0,\pi]$ by the cosine map. If necessary replace all folded angles by their supplements, changing all projection signs together, so the shortened last layer misses length $d$ at the left. In cumulative length coordinates its quantile is
+\[
+ \phi(u)=
+ \begin{cases}u/j&0\le u<A,\\
+ (u+d)/k&A\le u\le L.
+ \end{cases}
+\]
+For $j=0$ the first branch is empty. Pair $u$ uniform on $[0,L]$ with $L-u$. The angles sum to $\pi+x$ on the central interval and to $\pi+u/(jk)$ on the left interval. Hence paired projections $Y,Y'$ satisfy $|Y+Y'|\le D=0.35$. Lift each angle by sampling its conditional radius and take both signs of each radius about the center. The four-point law has sum 8 and the required intensity. Its expected cost is $4(\E Y^2+\E YY')-2$. The second moment is $1/2+\sin(2L)/(4L)$, while
+\[
+ -\tfrac L2\E YY'=
+ \int_0^A\cos(u/j)\cos(u/k)\,\dd u+
+ \int_A^{L/2}\cos((u+d)/k)\cos(u/k)\,\dd u=r_0+t_0 .
+\]
+Use zero for the empty first integral.
+
+To prove optimality among arbitrary draws, sort $Y$ and $-Y'$ in the same order. Their monotone graph lies in the diagonal strip of width $D$. Complete any jumps by vertical segments, interpolate any gaps and extend at the ends with slope one. A convex primitive $F$ of this graph and its conjugate give the squared-distance prices $s^2-2F(s)$ and $t^2-2F^*(t)$. They are $2D$-Lipschitz because the graph and inverse graph remain in the strip. Substitute $t=-y'$ and average the prices with the roles reversed. Exchangeability of the matched projections gives a common price $W$ with
+\[
+ W(y)+W(y')\le(y+y')^2,\qquad W(y)+W(y')\le 2D|y+y'|.
+\]
+The first inequality is tight on the matched pairs. The second uses the first at $(y,-y)$ and the Lipschitz bound.
+
+For any draw let $a_i=z(x_i-2)$, $S+\ii I=\sum_i e^{\ii a_i}$, $y_i=\cos a_i$ and $b_j=(a_1+a_j)/2$ for $j=2,3,4$. Write $D_j$ for the difference between the real sums of the pair $(1,j)$ and the other two. Since $\sum a_i=0$, expansion gives
+\[
+ S=4\prod\cos b_j,\quad I=-4\prod\sin b_j,\quad
+ |D_j|=4|\cos b_j\prod_{\ell\ne j}\sin b_\ell|.
+\]
+If $|\sin b_j|>|\cos b_j|$ for some $j$, then $|I|\ge|D_j|$ and $S^2+I^2\ge S^2+D_j^2\ge2\sum_i W(y_i)$ by the first price inequality. Otherwise $|S|\ge\sqrt2>4D$ and $|D_j|\le |S|$. The two real sums have the same weak sign. The second inequality gives $2\sum_i W(y_i)\le4D|S|\le S^2$. The price expectation depends only on intensity. The reflected construction, grouping one point from each radius together, attains equality. This controls the imaginary part even for asymmetric competitors.
+\end{proof}
+
+\section{Two certificates for the limiting game}\label{cert}
+\subsection{An unrestricted lower bound}
+Use the following frequencies and masses, interpreted as exact decimals:
+\[
+\begin{array}{c|rrr}
+ z_\ell &1.47672&2.95805&4.44910\\
+ \lambda_\ell&0.460223523305&0.352720894012&0.187055582683 .
+\end{array}
+\]
+They sum to unit mass and satisfy Lemma~\ref{pair} for $k=1,2,3$, respectively. Any maximum dominates this weighted average. Put $c(t)=\sum_\ell\lambda_\ell\cos(z_\ell t)/(8z_\ell^2)$, so $|c''|\le1/8$.
+
+Round all four coordinates to adjacent nodes of mesh $1/M$ on $[0,4]$ with their conditional means and total preserved. The fractional parts in mesh units have integer sum. A vertex of the fixed-sum cube slice cannot have two fractional coordinates, since one could be raised and the other lowered. A single fractional coordinate is impossible. Convex decomposition into vertices therefore supplies the rounding kernel. Repetitions are permitted. Uniform intensity implies the trapezoidal expected node counts. Writing $\eta_i$ for the changes,
+\[
+ \E\sum_i\eta_i^2=\frac4{6M^2},\qquad
+ \sum_{i<j}(\eta_i-\eta_j)^2=4\sum_i\eta_i^2.
+\]
+The linear terms cancel conditionally. The expected sum of the six costs changes by at most $1/(6M^2)$.
+
+Use $M=1024$ and fold reflected nodes. The intensity vector $\beta$ has entries $2/M$ except for the two ends of the folded grid, which have $1/M$. For each row of node indices $s$ let $X_s$ count its folded nodes with multiplicity. The file \texttt{price1024.json} gives prices $y$ which, after rounding to multiples of $10^{-15}$, pass the residual test in Appendix~\ref{arith}. With $\epsilon=6\cdot10^{-10}$ and the final arithmetic allowance, the resulting lower bound for every continuous design is
+\begin{equation}\label{price}
+ \beta^\top y-\epsilon-\sum_\ell\frac{\lambda_\ell m(z_\ell)}{8z_\ell^2}
+ -\frac1{6M^2}-10^{-12}\ \ge\ B .
+\end{equation}
+This is a bound on the weighted average itself. It will be useful when transferring the result to a finite calendar.
+
+\subsection{A stratified upper bound}
+For $M=256,512$ the witness in \texttt{primal$M$.json} contains a distribution over midpoint quadruples and a choice of two plus and two minus signs for each row. The checker first converts the weights to integers. It scales them down if any folded marginal exceeds its target, then fills the deficits by taking an outer and an inner point with their mirrors. The two groups have equal total deficit since every row uses two points of each kind after folding. It verifies every final count, row sum and stratum. Random reflection recovers the individual marginals.
+
+For a given row add the signed offsets $\pm U/M$, with one uniform $U$ on $[-1/2,1/2]$, and reflect the whole draw with probability one half. Each midpoint cell becomes uniform, the sum remains 8 and each quarter retains one purchase. Equal-sign pairs keep their cosine costs. Opposite-sign pairs multiply them in expectation by $\sinc(z/M)$. Call the resulting law $\pi_M$.
+
+We check $\E_{\pi_M}C_z-m(z)-8b_M z^2\le0$ everywhere. For $z\le0.13$, the continuous cumulative allocation error $e(t)=\tfrac14\sum_i\ind_{\{x_i\le t\}}-t/4$ has integral zero. Within each unit interval its random part is a centered Bernoulli divided by four, giving $\E\int e^2=1/24$. The normalized excess is bounded by the designed law's own normalized squared Fourier error, since the comparator has nonnegative squared error and both have the same mean transform. Integration by parts and Cauchy--Schwarz give
+\[
+ \E\left|\int_0^4 e(t)(e^{\ii z(t-2)}-1)\,\dd t\right|^2
+ \le 4\cdot4z^2/24=2z^2/3<b_M.
+\]
+For $z\ge7.5$, the cost range gives $1/z^2<b_M$.
+
+On the remaining interval write the expression being checked as the supremum over fixed comparators of smooth functions. Each has second derivative bounded in absolute value by $128/3+16b_M<44$, since for either design
+$\E\sum_{i<j}(x_i-x_j)^2=4\E\sum_i(x_i-2)^2=64/3$.
+On a subinterval of length $l$ take the larger endpoint upper bound plus $44l^2/8$. This chord estimate holds before taking the supremum, so switches of the optimal comparator are allowed.
+
+At the endpoints of the recursive subdivision we use three lower bounds for $m$.
+\begin{itemize}
+\item On $[1.397,1.56]$, $[2.795,3.10]$ and $[4.21,4.63]$ use Lemma~\ref{pair}.
+\item On $[0.95,1.397)$ and $[2.70,2.795)$ use the prices in \texttt{far.json} on a 40-step-per-unit grid. Add the exact minimum row residual at the working precision, then subtract $8z^2/(6\cdot40^2)$ for rounding and the arithmetic allowance.
+\item Elsewhere Jensen's inequality gives $m(z)\ge8\sinc^2(2z)-2$ from the mean complex sum.
+\end{itemize}
+The recursive check terminates with 247 distinct endpoints for $M=512$ and 253 for $M=256$. Together with \eqref{price} this proves \eqref{limits}.
+
+\section{Transferring the bounds to integer calendars}\label{transfer}
+\subsection{The limit and an effective approximation}
+Given any midpoint design, add the signed uniform offset used above, now with an independent uniform choice of the balanced signs. Each pair has equal signs with probability $1/3$. Thus the expected cost $C_z$ is multiplied by
+\[
+ \alpha_q(z)=\frac{1+2\sinc(z/q)}3,\qquad
+ 0\le1-\alpha_q(z)\le z^2/(9q^2).
+\]
+The uniform change in $h$ is at most $1/(12q^2)$. Also, on $0\le z\le q\pi$, replacing the factor in \eqref{scale} by one costs at most $\pi^2/(48q^2)$ in a difference of responses. Use $t=z/(2q)$, $\sin t\ge2t/\pi$ and $t^2-\sin^2t\le t^4/3$. Beyond that range the continuous excess is at most $1/(q\pi)^2$.
+
+For the reverse approximation take $q\ge4$ and symmetrize by reflection. To handle possibly coincident points in $\PP_\infty$, assign the four residues $r_i=0,1,2,3$ uniformly without replacement. Round $(qx_i-r_i-1/2)/4$ to the two adjacent integers, preserving conditional means and the sum $2q-2$. Map back to the infinite midpoint grid. Distinct residues guarantee distinct dates. At any valid node the expected count is at most $1/q$, by integrating its triangular interpolation weight of area $4/q$ against the unit intensity and multiplying by $1/4$. Reflect the output law with probability one half. Discard samples outside the interval, losing mass at most $8/q$ by the boundary length. Multiply the remainder by $1-1/q$. The missing mass $\epsilon$ is between $1/q$ and $9/q$. Each mirrored pair's single-side deficit divided by $\epsilon$ is at most one, and these ratios sum to two. The fixed-sum cube argument fills the deficit by choosing two distinct mirror pairs.
+
+For $\A_\infty$ use adjacent midpoint rounding of mesh $1/q$ without residue assignment, preserving the sum $8q-2$ in index units. Discard draws that leave their own blocks, with mass at most $8/q$ by the same boundary estimate. Symmetrize and fill block deficits by sampling the first two blocks from their normalized deficits and reflecting those points into the last two. If the deficit is zero no filling is necessary.
+
+Before discarding, the Taylor error for $h$ is at most $4/q^2$ since conditional variances are at most $4/q^2$ per coordinate. All extended coordinates are within three units of the center, hence $-9\le(C_z-6)/(8z^2)\le0$. Replacing the discarded and rescaled mass costs at most $81/q$. These constructions approximate each of the designer and comparator response sets in uniform norm within $82/q$. Taking minima and suprema proves both limits.
+
+An alternative exact representation follows. Let $T_q$ denote the normalized finite game on the mesh $u=i/q^3$, including the endpoints. Linear programming over rational coefficient arrays determines it exactly. Each fixed normalized difference has degree at most $4q-2$ and absolute value at most 16. Two applications of Markov's inequality and interpolation yield error at most $8(4q-2)^4/q^6$. Consequently
+\[
+ \kappa=T_4+\sum_{j=2}^{\infty}(T_{2^{j+1}}-T_{2^j}),
+ \qquad |\kappa-T_q|\le 164/q+2049/q^2.
+\]
+The series converges absolutely. The same conclusion holds for the restricted designer. The direct certificates in Section~\ref{cert} give much tighter numerical results.
+
+\subsection{A lower bound using three finite comparators}
+At the three frequencies in \eqref{price}, start with any finite design. Its cost is at least its continuous perturbed cost minus $2(1-\alpha_q)$, since $C_z\ge-2$. We need a comparison in the opposite direction for the oracle.
+
+Round the paired radii of Lemma~\ref{pair} to the nearest of the $2q$ radius midpoints. The two marginal errors have zero mean within each bin and second moment $s=1/(12q^2)$. In the continuous pairing, $Y'$ is a $2z$-Lipschitz function of $T$. Indeed, the fold has slope at most $z$, the map from angle to cumulative length has slope at most $k$, and the reflected quantile has slope at most $1/(k-1)$ when $k>1$. For $k=1$ both quantile maps have unit slope on their support. The same argument applies on exchanging radii.
+
+The change in $\E Y^2$ is at most $z^2s$ by midpoint expansion. For the product $\E YY'$, write each rounded projection as the original plus its increment. In the term containing one increment, expand that increment at the bin center. Its linear term has zero conditional mean, so the partner projection can be replaced by its difference from its value at that center. The Lipschitz bound gives $2z^2s$ and the Taylor remainder adds $z^2s/2$. There are two such terms. The product of increments contributes at most $z^2s$. The total product error is at most $6z^2s$.
+
+Rounding may pair a radius with itself. Reverse sorting the discrete projections only decreases their average product by the rearrangement inequality. An even number of ranks makes this matching fixed-point free, including when tied ranks are ordered arbitrarily. Taking both signs recovers four distinct dates with the required marginals. Thus the discrete minimum cost is at most $m(z)+28z^2s$. All three frequencies lie in $[0,q\pi]$ for $q\ge2$. In \eqref{scale} the oracle excess is nonnegative, so dropping the sinc factor gives a lower bound. The two normalized deductions are $1/(36q^2)$ and $7/(24q^2)$. Averaging as in \eqref{price} proves the left inequality of \eqref{bounds}.
+
+\subsection{A policy for every integer}
+In the construction of $\pi_M$ replace $U$ by a uniform draw from the $Q_M/M$ equal-cell midpoints of $[-1/2,1/2]$. This realizes a stratified $Q_M$-grid law. Midpoint integration over the four opposite-sign pairs changes $h$ by at most $1/(6Q_M^2)$.
+
+To pass from $m$ to $p=m-1$ dates per quarter, write the four local ranks as $r_i$ starting at zero. They sum to $2p$. Concatenate four half-open intervals of integer lengths $r_i$. Choose an integer $t$ uniformly from $0,\ldots,p-1$. Decrement the ranks whose intervals contain $t$ and $t+p$. Exactly two distinct ranks are decremented, each with probability $r_i/p$. A zero rank cannot be decremented and rank $p$ must be. Each new rank is uniform because the two inflows to rank $j$ sum to $(1-j/p+(j+1)/p)/m=1/p$. The new sum is $2(p-1)$.
+
+For old within-block coordinate $u_i=(r_i+1/2)/m$ and change $\eta_i$, direct calculation gives
+\[
+ \mu_i=\E(\eta_i\mid r)=-(u_i-1/2)/p^2,\qquad
+ \E\sum_i\eta_i^2=(m^{-2}+p^{-2}-2/(mp)^2)/3 .
+\]
+Use the uniform midpoint variances and the first identity for the second. The absolute derivative of $\cos(zt)/(8z^2)$ is bounded by $|t|/8$. Since $\E\sum_{i<j}(\mu_i-\mu_j)^2\le4/(3p^4)$, Cauchy--Schwarz with the earlier $64/3$ bound gives a linear cost of at most $1/(3p^2)$. The second-order cost is at most $\E\sum_i\eta_i^2/4\le1/(6p^2)$. Summing yields the last term of \eqref{bounds}.
+
+Finally, lifting any discrete comparator by independent balanced signs bounds its discrete cost below by $m(z)-2(1-\alpha_q)$. This contributes $1/(36q^2)$. Adding the sinc correction proves the upper bound in \eqref{bounds} and completes Theorem~\ref{main}. The file \texttt{draw.py} implements the construction. For small $q$ the direct solutions of Table~\ref{tab:finite} are preferable.
+
+\section{What the regret coefficient predicts}
+\subsection{A controlled stress test}
+We generate 1,024 equally spaced phases for each contact frequency of the finite certificates with $3\le q\le20$. Direct summation of squared linearized terminal errors relative to the supplied comparisons recovers the 60 contact values to within $10^{-10}$. For a nonlinear check we replace the cumulative log shock by its exponential and retain the same comparison design. Table~\ref{stress} shows that the three equal peaks separate as the scale increases. The fixed comparator delivers a lower bound on excess relative to a reoptimized oracle at that same frequency and design. These calculations give no claim of minimax optimality at fixed positive volatility.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Random-phase excess MSE divided by daily log variance, $q=12$. Columns give the linear coefficient and three values of $\sqrt r$, with zero drift.}\label{stress}
+\begin{tabular}{rrrrr}
+\toprule
+$z=q\theta$ & Linear & $0.01\%$ & $1\%$ & $3\%$\\
+\midrule
+1.47558 & 2.610913 & 2.610917 & 2.647622 & 2.946274\\
+2.95700 & 2.610913 & 2.610914 & 2.626259 & 2.750830\\
+4.45534 & 2.610913 & 2.610913 & 2.615970 & 2.656647\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Historical terminal errors}
+We compare the certified design, denoted by $R$, with the implementable mixture $E$. For every rolling window we evaluate $D_S$ from actual prices and sum its square over the entire schedule distribution. We use 40 exchange-traded funds (adjusted closes from Yahoo Finance), 12 equity indices (local closes from Yahoo Finance), and Bitstamp BTC/USD (UTC daily closes). Observations run through November 2026. The index sample starts as early as 1997, the funds in 2009 or 2010, and bitcoin in October 2019. The unequal starts reflect a reused research panel. Each asset uses its own observed dates. Index levels need not include distributions. We make no currency conversion. Shared exposures, selection of surviving series, revisions to adjusted prices and window overlap limit inference.
+
+Over the 18 calendars there are 4,635,216 overlapping asset windows. The full-history MSE of $R$ is smaller in 454 of 954 asset-calendar comparisons. Table~\ref{assets} illustrates the scale of dispersion. At $q=12$, 33 of 53 assets favor $R$. The median percentage difference in MSE is $-0.306\%$ and the median change in root MSE is $-0.14$ basis points of initial budget. Different spectra give different weights to frequencies where one design outperforms the other. Exponentiation adds a further source of disagreement with a linear calculation.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Selected full-history comparisons for 48 dates. Root MSE is in basis points of the initial budget. The last column uses the unrounded squared errors.}\label{assets}
+\begin{tabular}{lrrr}
+\toprule
+Series & Root MSE of $R$ & Root MSE of $E$ & Change in MSE (\%)\\
+\midrule
+SPY &71.789&72.429&$-1.761$\\
+QQQ &87.463&87.670&$-0.473$\\
+EEM &91.514&91.654&$-0.306$\\
+GLD &73.794&74.328&$-1.431$\\
+TLT &60.944&60.580&$+1.206$\\
+SHY &5.502&5.451&$+1.877$\\
+BTC/USD &231.077&229.840&$+1.079$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparisons on common start months}
+We retain windows starting in the same 66 complete months from January 2021 through June 2026. For each asset and $q$ we form $100(\mathrm{MSE}_R/\mathrm{MSE}_E-1)$ over these windows. The average across assets and then calendars is $-0.022\%$. Each bootstrap draw samples circular blocks of consecutive start months uniformly with replacement, truncating to 66 months. We resample the same months across all assets, horizons and rules, recomputing ratios after aggregating the losses. With 10,000 draws, the central 95\% percentile intervals for the pooled statistic are $[-0.870,0.926]$, $[-0.897,0.991]$ and $[-0.832,1.012]$ in percent for blocks of 6, 12 and 18 months, respectively.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{joint-intervals.pdf}
+\caption{Mean percentage change in MSE across assets, by calendar. Negative estimates favor $R$. The 12-month block bootstrap gives pointwise percentile intervals and a simultaneous band using the 95th percentile of the largest absolute centered change across the 18 calendars.}\label{fig}
+\end{figure}
+
+All simultaneous bands include zero for each block length. The effective number of long blocks is small. Figure~\ref{fig} summarizes sampling sensitivity for these data, with no adjustment for other exploratory choices. This evidence does not establish equivalence. Nor does it measure an expected return benefit, which the marginal constraints rule out conditional on prices.
+
+\section{Conclusion}
+For four purchases the calendar that minimizes cumulative allocation error need not be specified uniquely. That freedom can be used to reduce exposure to unknown serial dependence. For each of the first 19 nontrivial block lengths, the unique regret minimizer lies on the allocation-optimal face. The two limiting coefficients differ by at most $2.22799\cdot10^{-7}$. Even if their limits coincide, a strict gap at an intermediate integer remains logically possible.
+
+The outstanding problem is to construct supporting prices that work outside the stratified face for every integer. The three-frequency bound on the limiting value does not certify a three-frequency saddle. Some finite certificates use four frequencies. A second question is whether $V_q-\kappa q^2$ stays bounded or exhibits a larger correction. The constructive calendar bounds and the convergence proof address different parts of that question.
+
+\appendix
+\section{Arithmetic and exhaustive checks}\label{arith}
+\paragraph{Dyadic pruning.}
+In \eqref{price} a row residual is the sum of six distance costs less four node prices. If a fine row has residual at most $t$, round its odd indices onto adjacent even nodes, preserving means and sum. At mesh $1/M$ the expected cost increases by at most $1/M^2$, using $|c''|\le1/8$ and the sum of squared pair differences. The four prices decrease in expectation by at most
+\[
+ 2\max_i(2y_{2i+1}-y_{2i}-y_{2i+2})_+ .
+\]
+Some parent therefore passes the threshold enlarged by both terms. Recursing to $M=16$ leaves a grid small enough to enumerate. On ascent double each surviving parent and add all four-coordinate offsets in $\{-1,0,1\}$ with zero sum. Sorting cannot enlarge the maximum coordinate displacement when both rows are sorted, and reflection can be applied to parent and child together. The resulting test includes repeated nodes. No row fails the final tolerance. The checker in \texttt{lower.py} inflates the first Taylor allowance by 100 units of $10^{-15}$ after rounding up and multiplies the allowance by four on each coarsening.
+
+\paragraph{Numerical enclosures.}
+The checker \texttt{certify\_limit.py} treats the decimal candidates as rational inputs and checks feasibility after integer repair. Machin's identity with alternating arctangent sums bounds $\pi$ in an interval of width $10^{-18}$. On $|t|\le31$ the degree-159 complex exponential expansion has remainder at most $31^{160}/160!<10^{-40}$. The code computes scaled rational Taylor values and propagates the phase on the grid with scale $10^{36}$. One step adds less than $5\cdot10^{-36}$ in complex norm and multiplies prior error by at most $1+2\cdot10^{-36}$. There are at most 16,384 steps. Rounding down to scale $10^{15}$ gives cosine error below $2\cdot10^{-15}$ and weighted kernel error below $4\cdot10^{-15}$ per distance. This covers parent and child rounding in the pruning allowance.
+
+In Lemma~\ref{pair}, varying $\pi$ by $10^{-18}$ changes $x,h,A$ by at most $1,5,6$ units of $10^{-18}$ respectively. Substituting $k\le3$ and $L>2.79$ in the displayed formula bounds the propagated error by $10^{-14}$. We allow $10^{-12}$ for the final evaluations, in addition to the residual and grid allowances. The small-grid raw cosine minima subtract another 12 units of $10^{-15}$ for six distances. Bounded short sums use signed 64-bit integers. Price-weighted dot products and fractions use arbitrary precision. The primal checker tests $6$ times the total integer mass against $2^{62}$ before accumulating distance counts.
+
+\paragraph{Reproduction and disclosure.}
+The \pkg{} contains the finite roots and interval witnesses, continuous prices, exact checks, schedule probabilities, stress calculations, and monthly loss totals for the joint resampling. Third-party price histories are excluded. Their sources, sample boundaries and digests are supplied for readers with matching snapshots. The results describe a frictionless comparison under the stated assumptions. This working paper has not been independently refereed. OpenAI Codex assisted with the literature search, mathematical derivations, proofs, code, empirical analysis, writing and typesetting.
+
+\begin{thebibliography}{9}
+\bibitem{chauvet} Chauvet, G. (2009).
+\href{https://www150.statcan.gc.ca/n1/en/pub/12-001-x/2009001/article/10888-eng.pdf}{Stratified balanced sampling}. \emph{Survey Methodology} 35, 115--119.
+\bibitem{gencol} Friesecke, G., A. S. Schulz and D. V\"ogler (2022).
+\href{https://doi.org/10.1137/21M140732X}{Genetic column generation: Fast computation of high-dimensional multimarginal optimal transport problems}. \emph{SIAM Journal on Scientific Computing}.
+\bibitem{kirkby} Kirkby, J. L., S. Mitra and D. Nguyen (2020).
+\href{https://doi.org/10.1016/j.ejor.2020.04.055}{An analysis of dollar cost averaging and market timing investment strategies}. \emph{European Journal of Operational Research} 286, 1168--1186.
+\bibitem{mastin} Mastin, A., P. Jaillet and S. Chin (2014).
+\href{https://arxiv.org/abs/1401.7043}{Randomized minmax regret for combinatorial optimization under uncertainty}. arXiv:1401.7043.
+\bibitem{quant} Pagès, G. and B. Wilbertz (2010).
+\href{https://arxiv.org/abs/1010.4642}{Intrinsic stationarity for vector quantization: Foundation of dual quantization}. arXiv:1010.4642.
+\bibitem{pw} Puccetti, G. and R. Wang (2015).
+\href{https://arxiv.org/abs/1512.03232}{Extremal dependence concepts}. \emph{Statistical Science} 30, 485--517.
+\bibitem{pye} Pye, G. (1971).
+\href{https://doi.org/10.1287/mnsc.17.7.379}{Minimax policies for selling an asset and dollar averaging}. \emph{Management Science} 17, 379--393.
+\end{thebibliography}
+\end{document}

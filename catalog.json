@@ -1,5 +1,15 @@
 [
   {
+    "slug": "balanced-spectral-regret",
+    "date": "2026-12-29",
+    "revision": "2026-12-29",
+    "topic": "dca",
+    "pages": 14,
+    "zh": "四点均衡抽样中的谱最小最大遗憾与共同最优性",
+    "summary_zh": "把预算分四笔投入，每段买一次会增加最坏情形下的跟踪损失吗？当每段含 2 至 20 个交易日时，唯一的最小最大遗憾方案都满足每段一笔。53 个资产的历史样本中，平均跟踪误差改善很小。",
+    "summary_en": "With four equal purchases, can requiring one per quarter increase worst-case regret? For every quarter length from 2 to 20 trading dates, the unique minimax design already satisfies that rule. Across 53 assets, the historical average change in squared tracking error was close to zero."
+  },
+  {
     "slug": "dca-identification",
     "date": "2026-12-24",
     "revision": "2026-12-24",
