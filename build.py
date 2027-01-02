@@ -44,12 +44,12 @@ def catalog():
 
 
 def page(entries):
-    topics = {'all': 'All', 'dca': 'DCA & backtests', 'funding': 'Funding rates'}
+    topics = {'all': 'All', 'dca': 'DCA & Backtests', 'funding': 'Funding Rates'}
     filters = []
     for topic, label in topics.items():
         count = sum(topic in ('all', p['topic']) for p in entries)
         pressed = 'true' if topic == 'all' else 'false'
-        filters.append(f'<button value="{topic}" aria-pressed="{pressed}">{escape(label)}<span class="number">{count}</span></button>')
+        filters.append(f'<button value="{topic}" aria-pressed="{pressed}">{escape(label)} <span class="number">({count})</span></button>')
     rows = []
     for p in entries:
         slug = p['slug']
@@ -57,18 +57,22 @@ def page(entries):
         title, *sub = re.split(r': |(?<=\?) ', p['title'], maxsplit=1)
         subtitle = sub[0] if sub else ''
         summary = p['summary_en']
+        def stamp(key):
+            value = p[key]
+            d = date.fromisoformat(value)
+            month = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[d.month - 1]
+            return f'<time datetime="{value}">{month} {d.day}, {d.year}</time>'
+
+        revised = f' · Revised {stamp("revision")}' if p['date'] != p['revision'] else ''
         rows.append(f'''<article id="{slug}" data-topic="{p['topic']}">
-  <a class="preview" href="{pdf}"><img src="previews/{slug}.png" width="340" height="480" alt="{escape(title)} (PDF)"></a>
-  <div>
-    <div class="by"><time datetime="{p['date']}">{p['date']}</time><span class="tag">{escape(topics[p['topic']])}</span><span>Revised {p['revision']} · {p['pages']} pages</span></div>
-    <h2 lang="en"><a href="{pdf}">{escape(title)}</a></h2>
-    <p class="subtitle">{escape(subtitle)}</p>
-    <p class="summary">{escape(summary)}</p>
-    <div class="actions">
-      <a class="pdf" href="{pdf}">Read PDF ↗</a>
-      <a href="{REPO}/tree/main/papers/{slug}">Source &amp; replication</a>
-      <a href="cite/{slug}.bib" download>BibTeX ↓</a>
-    </div>
+  <h2><a href="{pdf}">{escape(title)}</a></h2>
+  <p class="subtitle">{escape(subtitle)}</p>
+  <p class="by">{stamp('date')}{revised} · {p['pages']} pages</p>
+  <p class="summary">{escape(summary)}</p>
+  <div class="actions">
+    <a href="{pdf}">PDF</a>
+    <a href="{REPO}/tree/main/papers/{slug}">Source &amp; Replication</a>
+    <a href="cite/{slug}.bib" download>BibTeX</a>
   </div>
 </article>''')
     return f'''<!doctype html>
@@ -76,22 +80,18 @@ def page(entries):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Working papers · Yu Wang</title>
+<title>Working Papers · Yu Wang</title>
 <meta name="description" content="Research by Yu Wang on regular investing, backtests and perpetual funding rates. Papers, code and replication materials.">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script defer src="catalog.js"></script>
 </head>
 <body>
 <header>
-  <a class="brand" href="./"><img width="32" height="32" src="mark.svg" alt="">Yu Wang</a>
+  <a class="brand" href="./">Yu Wang</a>
   <a href="{REPO}">GitHub ↗</a>
 </header>
-<div class="intro">
-  <small>RESEARCH ARCHIVE</small>
-  <h1>Working papers</h1>
-  <p>Ordered by first draft date. Select a title to read the latest revision.</p>
-</div>
+<h1>Working Papers</h1>
 <nav hidden aria-label="Filter and sort">
   {" ".join(filters)}
   <select aria-label="Sort by first draft date">

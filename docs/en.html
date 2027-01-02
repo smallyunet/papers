@@ -3,24 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Working papers · Yu Wang</title>
+<title>Working Papers · Yu Wang</title>
 <meta name="description" content="Research by Yu Wang on regular investing, backtests and perpetual funding rates. Papers, code and replication materials.">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script defer src="catalog.js"></script>
 </head>
 <body>
 <header>
-  <a class="brand" href="./"><img width="32" height="32" src="mark.svg" alt="">Yu Wang</a>
+  <a class="brand" href="./">Yu Wang</a>
   <a href="https://github.com/smallyunet/papers">GitHub ↗</a>
 </header>
-<div class="intro">
-  <small>RESEARCH ARCHIVE</small>
-  <h1>Working papers</h1>
-  <p>Ordered by first draft date. Select a title to read the latest revision.</p>
-</div>
+<h1>Working Papers</h1>
 <nav hidden aria-label="Filter and sort">
-  <button value="all" aria-pressed="true">All<span class="number">9</span></button> <button value="dca" aria-pressed="false">DCA &amp; backtests<span class="number">5</span></button> <button value="funding" aria-pressed="false">Funding rates<span class="number">4</span></button>
+  <button value="all" aria-pressed="true">All <span class="number">(9)</span></button> <button value="dca" aria-pressed="false">DCA &amp; Backtests <span class="number">(5)</span></button> <button value="funding" aria-pressed="false">Funding Rates <span class="number">(4)</span></button>
   <select aria-label="Sort by first draft date">
     <option value="desc">Newest first</option>
     <option value="asc">Oldest first</option>
@@ -28,129 +24,102 @@
 </nav>
 <main>
 <article id="fundingformer" data-topic="funding">
-  <a class="preview" href="pdf/fundingformer.pdf"><img src="previews/fundingformer.png" width="340" height="480" alt="Forecasting Perpetual Funding Rates (PDF)"></a>
-  <div>
-    <div class="by"><time datetime="2027-01-01">2027-01-01</time><span class="tag">Funding rates</span><span>Revised 2027-01-02 · 21 pages</span></div>
-    <h2 lang="en"><a href="pdf/fundingformer.pdf">Forecasting Perpetual Funding Rates</a></h2>
-    <p class="subtitle">Prediction Heads, Residual Learning, and the Limits of Model Complexity</p>
-    <p class="summary">How much does a Transformer improve on LightGBM when forecasting the next day of funding? Across 1,341 dates, its error advantage falls from 9.33% to 0.48% once both models can combine five reference forecasts and add a correction. Averaging the models helps on this sample, but its advantage over the network is uncertain on earlier dates with different assets.</p>
-    <div class="actions">
-      <a class="pdf" href="pdf/fundingformer.pdf">Read PDF ↗</a>
-      <a href="https://github.com/smallyunet/papers/tree/main/papers/fundingformer">Source &amp; replication</a>
-      <a href="cite/fundingformer.bib" download>BibTeX ↓</a>
-    </div>
+  <h2><a href="pdf/fundingformer.pdf">Forecasting Perpetual Funding Rates</a></h2>
+  <p class="subtitle">Prediction Heads, Residual Learning, and the Limits of Model Complexity</p>
+  <p class="by"><time datetime="2027-01-01">Jan 1, 2027</time> · Revised <time datetime="2027-01-02">Jan 2, 2027</time> · 21 pages</p>
+  <p class="summary">How much does a Transformer improve on LightGBM when forecasting the next day of funding? Across 1,341 dates, its error advantage falls from 9.33% to 0.48% once both models can combine five reference forecasts and add a correction. Averaging the models helps on this sample, but its advantage over the network is uncertain on earlier dates with different assets.</p>
+  <div class="actions">
+    <a href="pdf/fundingformer.pdf">PDF</a>
+    <a href="https://github.com/smallyunet/papers/tree/main/papers/fundingformer">Source &amp; Replication</a>
+    <a href="cite/fundingformer.bib" download>BibTeX</a>
   </div>
 </article>
 <article id="shared-missing-cash-flows" data-topic="funding">
-  <a class="preview" href="pdf/shared-missing-cash-flows.pdf"><img src="previews/shared-missing-cash-flows.png" width="340" height="480" alt="Shared Missing Cash Flows and Exact Relaxation (PDF)"></a>
-  <div>
-    <div class="by"><time datetime="2026-12-29">2026-12-29</time><span class="tag">Funding rates</span><span>Revised 2026-12-29 · 28 pages</span></div>
-    <h2 lang="en"><a href="pdf/shared-missing-cash-flows.pdf">Shared Missing Cash Flows and Exact Relaxation</a></h2>
-    <p class="subtitle"></p>
-    <p class="summary">When the same payment is missing from many portfolios, which combinations of cash shortfalls are possible? Sharing the unknown payments reduces the width of outer bounds by 29.55% in a two-venue sample and 5.64% in a ten-venue sample.</p>
-    <div class="actions">
-      <a class="pdf" href="pdf/shared-missing-cash-flows.pdf">Read PDF ↗</a>
-      <a href="https://github.com/smallyunet/papers/tree/main/papers/shared-missing-cash-flows">Source &amp; replication</a>
-      <a href="cite/shared-missing-cash-flows.bib" download>BibTeX ↓</a>
-    </div>
+  <h2><a href="pdf/shared-missing-cash-flows.pdf">Shared Missing Cash Flows and Exact Relaxation</a></h2>
+  <p class="subtitle"></p>
+  <p class="by"><time datetime="2026-12-29">Dec 29, 2026</time> · 28 pages</p>
+  <p class="summary">When the same payment is missing from many portfolios, which combinations of cash shortfalls are possible? Sharing the unknown payments reduces the width of outer bounds by 29.55% in a two-venue sample and 5.64% in a ten-venue sample.</p>
+  <div class="actions">
+    <a href="pdf/shared-missing-cash-flows.pdf">PDF</a>
+    <a href="https://github.com/smallyunet/papers/tree/main/papers/shared-missing-cash-flows">Source &amp; Replication</a>
+    <a href="cite/shared-missing-cash-flows.bib" download>BibTeX</a>
   </div>
 </article>
 <article id="balanced-spectral-regret" data-topic="dca">
-  <a class="preview" href="pdf/balanced-spectral-regret.pdf"><img src="previews/balanced-spectral-regret.png" width="340" height="480" alt="Spectral Minimax Regret and Common Optimality in Balanced Four-Point Sampling (PDF)"></a>
-  <div>
-    <div class="by"><time datetime="2026-12-29">2026-12-29</time><span class="tag">DCA &amp; backtests</span><span>Revised 2026-12-29 · 23 pages</span></div>
-    <h2 lang="en"><a href="pdf/balanced-spectral-regret.pdf">Spectral Minimax Regret and Common Optimality in Balanced Four-Point Sampling</a></h2>
-    <p class="subtitle"></p>
-    <p class="summary">With four equal purchases, does requiring one per quarter increase worst-case regret? For quarter lengths of 2 to 80 trading dates, the unique minimax design already follows this rule. For every quarter length, the optimal regret coefficient differs from its quadratic approximation by a bounded amount.</p>
-    <div class="actions">
-      <a class="pdf" href="pdf/balanced-spectral-regret.pdf">Read PDF ↗</a>
-      <a href="https://github.com/smallyunet/papers/tree/main/papers/balanced-spectral-regret">Source &amp; replication</a>
-      <a href="cite/balanced-spectral-regret.bib" download>BibTeX ↓</a>
-    </div>
+  <h2><a href="pdf/balanced-spectral-regret.pdf">Spectral Minimax Regret and Common Optimality in Balanced Four-Point Sampling</a></h2>
+  <p class="subtitle"></p>
+  <p class="by"><time datetime="2026-12-29">Dec 29, 2026</time> · 23 pages</p>
+  <p class="summary">With four equal purchases, does requiring one per quarter increase worst-case regret? For quarter lengths of 2 to 80 trading dates, the unique minimax design already follows this rule. For every quarter length, the optimal regret coefficient differs from its quadratic approximation by a bounded amount.</p>
+  <div class="actions">
+    <a href="pdf/balanced-spectral-regret.pdf">PDF</a>
+    <a href="https://github.com/smallyunet/papers/tree/main/papers/balanced-spectral-regret">Source &amp; Replication</a>
+    <a href="cite/balanced-spectral-regret.bib" download>BibTeX</a>
   </div>
 </article>
 <article id="dca-identification" data-topic="dca">
-  <a class="preview" href="pdf/dca-identification.pdf"><img src="previews/dca-identification.png" width="340" height="480" alt="A Logarithmic Transition in the Identification of Dollar-Cost Averaging Returns (PDF)"></a>
-  <div>
-    <div class="by"><time datetime="2026-12-24">2026-12-24</time><span class="tag">DCA &amp; backtests</span><span>Revised 2026-12-24 · 24 pages</span></div>
-    <h2 lang="en"><a href="pdf/dca-identification.pdf">A Logarithmic Transition in the Identification of Dollar-Cost Averaging Returns</a></h2>
-    <p class="subtitle"></p>
-    <p class="summary">Two markets can agree on the joint returns of any q holding periods yet disagree on expected log wealth after q + 2 deposits. Under the paper’s bounded-return and drift conditions, the number of deposits needed for the worst gap to reach its long-run scale grows like q² log q.</p>
-    <div class="actions">
-      <a class="pdf" href="pdf/dca-identification.pdf">Read PDF ↗</a>
-      <a href="https://github.com/smallyunet/papers/tree/main/papers/dca-identification">Source &amp; replication</a>
-      <a href="cite/dca-identification.bib" download>BibTeX ↓</a>
-    </div>
+  <h2><a href="pdf/dca-identification.pdf">A Logarithmic Transition in the Identification of Dollar-Cost Averaging Returns</a></h2>
+  <p class="subtitle"></p>
+  <p class="by"><time datetime="2026-12-24">Dec 24, 2026</time> · 24 pages</p>
+  <p class="summary">Two markets can agree on the joint returns of any q holding periods yet disagree on expected log wealth after q + 2 deposits. Under the paper’s bounded-return and drift conditions, the number of deposits needed for the worst gap to reach its long-run scale grows like q² log q.</p>
+  <div class="actions">
+    <a href="pdf/dca-identification.pdf">PDF</a>
+    <a href="https://github.com/smallyunet/papers/tree/main/papers/dca-identification">Source &amp; Replication</a>
+    <a href="cite/dca-identification.bib" download>BibTeX</a>
   </div>
 </article>
 <article id="funding-leaderboards" data-topic="funding">
-  <a class="preview" href="pdf/funding-leaderboards.pdf"><img src="previews/funding-leaderboards.png" width="340" height="480" alt="How Deep Must a Funding Leaderboard Be? (PDF)"></a>
-  <div>
-    <div class="by"><time datetime="2026-12-23">2026-12-23</time><span class="tag">Funding rates</span><span>Revised 2026-12-23 · 24 pages</span></div>
-    <h2 lang="en"><a href="pdf/funding-leaderboards.pdf">How Deep Must a Funding Leaderboard Be?</a></h2>
-    <p class="subtitle">Sharp Bounds for Disjoint Trades</p>
-    <p class="summary">In a ten-venue sample, finding ten pairs that shared no contracts took a median of 31 rows. At that point, the best combination captured an average of 98.43% of the spread available from the full list under the same constraint.</p>
-    <div class="actions">
-      <a class="pdf" href="pdf/funding-leaderboards.pdf">Read PDF ↗</a>
-      <a href="https://github.com/smallyunet/papers/tree/main/papers/funding-leaderboards">Source &amp; replication</a>
-      <a href="cite/funding-leaderboards.bib" download>BibTeX ↓</a>
-    </div>
+  <h2><a href="pdf/funding-leaderboards.pdf">How Deep Must a Funding Leaderboard Be?</a></h2>
+  <p class="subtitle">Sharp Bounds for Disjoint Trades</p>
+  <p class="by"><time datetime="2026-12-23">Dec 23, 2026</time> · 24 pages</p>
+  <p class="summary">In a ten-venue sample, finding ten pairs that shared no contracts took a median of 31 rows. At that point, the best combination captured an average of 98.43% of the spread available from the full list under the same constraint.</p>
+  <div class="actions">
+    <a href="pdf/funding-leaderboards.pdf">PDF</a>
+    <a href="https://github.com/smallyunet/papers/tree/main/papers/funding-leaderboards">Source &amp; Replication</a>
+    <a href="cite/funding-leaderboards.bib" download>BibTeX</a>
   </div>
 </article>
 <article id="missed-contributions" data-topic="dca">
-  <a class="preview" href="pdf/missed-contributions.pdf"><img src="previews/missed-contributions.png" width="340" height="480" alt="Catching Up After Missed Contributions (PDF)"></a>
-  <div>
-    <div class="by"><time datetime="2026-12-23">2026-12-23</time><span class="tag">DCA &amp; backtests</span><span>Revised 2026-12-23 · 16 pages</span></div>
-    <h2 lang="en"><a href="pdf/missed-contributions.pdf">Catching Up After Missed Contributions</a></h2>
-    <p class="subtitle">The Value of Flexibility Under Monthly and Total Spending Limits</p>
-    <p class="summary">In a twelve-month example with a budget of 18,000, a monthly cap of 1,875 and price changes limited to 10%, a monthly schedule with 329.60 extra covers every path feasible in hindsight under the original budget.</p>
-    <div class="actions">
-      <a class="pdf" href="pdf/missed-contributions.pdf">Read PDF ↗</a>
-      <a href="https://github.com/smallyunet/papers/tree/main/papers/missed-contributions">Source &amp; replication</a>
-      <a href="cite/missed-contributions.bib" download>BibTeX ↓</a>
-    </div>
+  <h2><a href="pdf/missed-contributions.pdf">Catching Up After Missed Contributions</a></h2>
+  <p class="subtitle">The Value of Flexibility Under Monthly and Total Spending Limits</p>
+  <p class="by"><time datetime="2026-12-23">Dec 23, 2026</time> · 16 pages</p>
+  <p class="summary">In a twelve-month example with a budget of 18,000, a monthly cap of 1,875 and price changes limited to 10%, a monthly schedule with 329.60 extra covers every path feasible in hindsight under the original budget.</p>
+  <div class="actions">
+    <a href="pdf/missed-contributions.pdf">PDF</a>
+    <a href="https://github.com/smallyunet/papers/tree/main/papers/missed-contributions">Source &amp; Replication</a>
+    <a href="cite/missed-contributions.bib" download>BibTeX</a>
   </div>
 </article>
 <article id="information-decay" data-topic="funding">
-  <a class="preview" href="pdf/information-decay.pdf"><img src="previews/information-decay.png" width="340" height="480" alt="How Quickly Does Funding Information Decay? (PDF)"></a>
-  <div>
-    <div class="by"><time datetime="2026-12-22">2026-12-22</time><span class="tag">Funding rates</span><span>Revised 2026-12-23 · 12 pages</span></div>
-    <h2 lang="en"><a href="pdf/information-decay.pdf">How Quickly Does Funding Information Decay?</a></h2>
-    <p class="subtitle">Evidence from Cross-Venue Perpetual Futures</p>
-    <p class="summary">Adding a pair’s recent history to a peer-based forecast reduces next-day absolute error by about 13% and 15% across two panels. By day two, the gains have roughly halved.</p>
-    <div class="actions">
-      <a class="pdf" href="pdf/information-decay.pdf">Read PDF ↗</a>
-      <a href="https://github.com/smallyunet/papers/tree/main/papers/information-decay">Source &amp; replication</a>
-      <a href="cite/information-decay.bib" download>BibTeX ↓</a>
-    </div>
+  <h2><a href="pdf/information-decay.pdf">How Quickly Does Funding Information Decay?</a></h2>
+  <p class="subtitle">Evidence from Cross-Venue Perpetual Futures</p>
+  <p class="by"><time datetime="2026-12-22">Dec 22, 2026</time> · Revised <time datetime="2026-12-23">Dec 23, 2026</time> · 12 pages</p>
+  <p class="summary">Adding a pair’s recent history to a peer-based forecast reduces next-day absolute error by about 13% and 15% across two panels. By day two, the gains have roughly halved.</p>
+  <div class="actions">
+    <a href="pdf/information-decay.pdf">PDF</a>
+    <a href="https://github.com/smallyunet/papers/tree/main/papers/information-decay">Source &amp; Replication</a>
+    <a href="cite/information-decay.bib" download>BibTeX</a>
   </div>
 </article>
 <article id="overlapping-backtests" data-topic="dca">
-  <a class="preview" href="pdf/overlapping-backtests.pdf"><img src="previews/overlapping-backtests.png" width="340" height="480" alt="Sharp Coverage Bounds for Overlapping Backtests (PDF)"></a>
-  <div>
-    <div class="by"><time datetime="2026-12-21">2026-12-21</time><span class="tag">DCA &amp; backtests</span><span>Revised 2026-12-23 · 18 pages</span></div>
-    <h2 lang="en"><a href="pdf/overlapping-backtests.pdf">Sharp Coverage Bounds for Overlapping Backtests</a></h2>
-    <p class="subtitle">Rolling Quantiles and the Risk of a Future Investment Horizon</p>
-    <p class="summary">Thirty years of monthly data yield 241 overlapping ten-year backtests. Under cyclic invariance, the worst-case marginal coverage of the historical 95th percentile for the next decade is 70%.</p>
-    <div class="actions">
-      <a class="pdf" href="pdf/overlapping-backtests.pdf">Read PDF ↗</a>
-      <a href="https://github.com/smallyunet/papers/tree/main/papers/overlapping-backtests">Source &amp; replication</a>
-      <a href="cite/overlapping-backtests.bib" download>BibTeX ↓</a>
-    </div>
+  <h2><a href="pdf/overlapping-backtests.pdf">Sharp Coverage Bounds for Overlapping Backtests</a></h2>
+  <p class="subtitle">Rolling Quantiles and the Risk of a Future Investment Horizon</p>
+  <p class="by"><time datetime="2026-12-21">Dec 21, 2026</time> · Revised <time datetime="2026-12-23">Dec 23, 2026</time> · 18 pages</p>
+  <p class="summary">Thirty years of monthly data yield 241 overlapping ten-year backtests. Under cyclic invariance, the worst-case marginal coverage of the historical 95th percentile for the next decade is 70%.</p>
+  <div class="actions">
+    <a href="pdf/overlapping-backtests.pdf">PDF</a>
+    <a href="https://github.com/smallyunet/papers/tree/main/papers/overlapping-backtests">Source &amp; Replication</a>
+    <a href="cite/overlapping-backtests.bib" download>BibTeX</a>
   </div>
 </article>
 <article id="value-averaging" data-topic="dca">
-  <a class="preview" href="pdf/value-averaging.pdf"><img src="previews/value-averaging.png" width="340" height="480" alt="Performance Reversals in Value Averaging (PDF)"></a>
-  <div>
-    <div class="by"><time datetime="2026-12-20">2026-12-20</time><span class="tag">DCA &amp; backtests</span><span>Revised 2026-12-23 · 25 pages</span></div>
-    <h2 lang="en"><a href="pdf/value-averaging.pdf">Performance Reversals in Value Averaging</a></h2>
-    <p class="subtitle">A Sharp Bound on Ranking Changes and the Role of Cash Reserves</p>
-    <p class="summary">With equal deposits, a linear target, no borrowing and cash reserves for both strategies, varying the initial reserve on a fixed path can reverse the terminal wealth ranking at most max(0, T − 2) times over T returns.</p>
-    <div class="actions">
-      <a class="pdf" href="pdf/value-averaging.pdf">Read PDF ↗</a>
-      <a href="https://github.com/smallyunet/papers/tree/main/papers/value-averaging">Source &amp; replication</a>
-      <a href="cite/value-averaging.bib" download>BibTeX ↓</a>
-    </div>
+  <h2><a href="pdf/value-averaging.pdf">Performance Reversals in Value Averaging</a></h2>
+  <p class="subtitle">A Sharp Bound on Ranking Changes and the Role of Cash Reserves</p>
+  <p class="by"><time datetime="2026-12-20">Dec 20, 2026</time> · Revised <time datetime="2026-12-23">Dec 23, 2026</time> · 25 pages</p>
+  <p class="summary">With equal deposits, a linear target, no borrowing and cash reserves for both strategies, varying the initial reserve on a fixed path can reverse the terminal wealth ranking at most max(0, T − 2) times over T returns.</p>
+  <div class="actions">
+    <a href="pdf/value-averaging.pdf">PDF</a>
+    <a href="https://github.com/smallyunet/papers/tree/main/papers/value-averaging">Source &amp; Replication</a>
+    <a href="cite/value-averaging.bib" download>BibTeX</a>
   </div>
 </article>
 </main>
