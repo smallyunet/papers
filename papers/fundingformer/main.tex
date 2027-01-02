@@ -1,0 +1,457 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdfauthor={Yu Wang},pdftitle={Forecasting Perpetual Funding Rates: Prediction Heads, Residual Learning, and the Limits of Model Complexity}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\linespread{1.08}
+\newsavebox{\dataBox}
+\newenvironment{dataTable}[1]{\par\centering\small\renewcommand{\arraystretch}{1.18}\begin{lrbox}{\dataBox}\begin{tabular}{@{}#1@{}}\toprule}{\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\dataBox>\linewidth\resizebox{\linewidth}{!}{\usebox{\dataBox}}\else\usebox{\dataBox}\fi\par}
+\raggedbottom
+\input{rows}
+\newcommand{\captext}[1]{\par\smallskip{\small\noindent #1\par}}
+\newcommand{\thead}[1]{\par\medskip\begin{center}\textbf{#1}\\[5pt]}
+\newcommand{\tend}{\end{center}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Forecasting Perpetual Funding Rates\par\medskip
+\Large Prediction Heads, Residual Learning,\par and the Limits of Model Complexity\par}
+\bigskip
+{\large Yu Wang}\\
+\textit{Independent Researcher}\\
+2 January 2027\quad $\cdot$ \quad Working paper
+\end{center}
+\begin{abstract}
+Does a Transformer forecast funding more accurately because it learns how to weight the past, or because it can combine simple forecasts at its output? I forecast the next 24 hours of cumulative funding on cryptocurrency perpetual futures. A Transformer reduces mean absolute error by 9.33\% relative to direct LightGBM regression on 1,341 dates. When LightGBM can also weight five reference forecasts and add a correction, the difference falls to 0.48\%, with a paired interval spanning zero. A static combination plus 20 rounds of residual boosting comes close to both learners. Conditioning correction strength on recent funding volatility and intraday changes fails to improve reliably on this simpler rule. An equal average of the network and the joint tree reduces error by 0.0169 and 0.0257 basis points relative to its components. On 541 earlier dates with different tickers, the advantage over the network is uncertain. The evidence supports matching the form of the forecast before comparing learners. All accuracy estimates are retrospective.
+
+\smallskip\noindent\textbf{Keywords}\quad perpetual futures, forecast combination, gradient boosting, model evaluation
+
+\smallskip\noindent\textbf{JEL}\quad C53, C55, G14
+
+\smallskip\noindent\textbf{AI disclosure}\quad OpenAI Codex assisted with the literature search, research design, programming, numerical checks, interpretation, drafting and typesetting.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose the last three funding payments sum to twelve basis points and the latest payment alone is six. Continuing yesterday's daily total predicts twelve. Repeating the latest eight-hour rate predicts eighteen. A model that combines these quantities can change its forecast substantially even if it leaves its weights unchanged. A regression tree puts the same number on all observations reaching a given leaf.
+
+This distinction complicates a familiar comparison between sequence models and trees. The network can receive credit for an effective way of constructing a forecast that a much simpler model could also use. I measure how much of the difference survives when both learners can form the same combination.
+
+\newpage
+\section{The comparison and its motivation}
+
+I separate three decisions. First, should a learner estimate the daily rate directly or start from a few forecasts that preserve its scale? Second, once a starting forecast is available, how much should a tree change it? Third, when a tree and a network make different errors, can an average improve on the better component?
+
+The first decision concerns the prediction head, the map from learned outputs to the final number. The second concerns the reliability of departures from a simple forecast. The third concerns the joint distribution of two forecast errors. A favorable answer to one question need not imply a favorable answer to another. For instance, two models can have nearly equal average loss but miss the same large observations in the same direction.
+
+\subsection{Related work}
+
+Bates and Granger \cite{bg} study combinations of competing forecasts. FFORMA learns how to combine forecasts using characteristics of a series \cite{fforma}. In the present setting the same seven-day history both supplies the candidate forecasts and determines the conditions under which each receives more weight. A separate outer average gives one half to each of two trained learners.
+
+Hyper-Trees \cite{hyper} use boosted trees to estimate parameters of a target forecasting model. The joint tree below uses this principle to produce combination coefficients and a correction. Its purpose here is to provide a more informative control for a small Transformer \cite{attention} than a tree trained solely to predict a scalar. LightGBM provides the boosting implementation \cite{lgb}.
+
+Zeng et al.\ \cite{zeng} show how competitive simple linear models can be in long-horizon time-series forecasting. Nie et al.\ \cite{patch} use patches to represent local history. Here the seven tokens have a fixed economic interpretation. Each covers a full day of settlements, potentially at several frequencies. The research question concerns one future day and transfer across contracts.
+
+Inan \cite{inan} studies one-step Bitcoin funding forecasts on Binance and Bybit using double autoregressive models. My target sums all payments in a fixed horizon, and each fitted model predicts families withheld from its training set. This design does not establish superiority to every econometric model for individual payments.
+
+An earlier paper by the author \cite{wang} studies how quickly information about \emph{cross-venue spreads} decays. Here the outcome is one contract's signed funding total. The studies overlap in some markets and dates. The contribution here is an empirical comparison of forecast construction, correction and combination under common evaluation rules.
+
+\newpage
+\section{Measurement and sampling}
+
+\subsection{One target, several settlement frequencies}
+
+Let $r_{iv\tau}$ be the signed funding rate in decimal units for family $i$ on venue $v$ at settlement $\tau$. Take the forecast origin $t$ just after the payment at the UTC day boundary is available. The outcome in basis points is
+\begin{equation}
+ Y_{ivt}=10^4\sum_{t<\tau\le t+24\mathrm{h}}r_{iv\tau}.
+\end{equation}
+The opening payment belongs to history. The closing payment belongs to the target. I add rates without compounding. A positive sum represents funding paid by a long under the usual sign convention. A forecast error of one basis point has the same weight in the loss regardless of the contract's trading volume or the number of payments.
+
+For each of seven completed days I record the daily sum, the sums in three consecutive eight-hour bins and the three payment counts. Bins are open on the left and closed on the right. An empty bin within an accepted day has a zero sum and count. A missing contract-day cannot fill a lag. The predictors exclude prices, open interest, order books, future schedules and ticker identifiers.
+
+\subsection{Historical eligibility}
+
+For the main panels I normalize timestamps within 60 seconds of the hourly grid. I require an opening tick and a full uniform grid of 3, 4, 6, 8, 12 or 24 payments through the close. A forecast enters scoring when seven contiguous history days and the target day qualify. This last condition is known only after the event. The estimand is therefore conditional on a regular, observable outcome. A grid can conceal systematic omissions, and exclusions during schedule changes can remove difficult days.
+
+The rolling archive runs from 25 December 2022 through the closing boundary on 1 January 2027. Exchange histories, monthly files and a cached boundary observation supplied 439,862 retained events and 138,506 admitted contract-days including warm-up. The 48 ticker families cover linear USDT perpetuals on Binance and Bybit. Listing dates and availability differ. The analysis uses at most one contract for each family, venue and date.
+
+The earlier archive covers 2020--22. I stop evaluation on 23 December 2022 so that targets close before the rolling archive begins. Separate checks use KuCoin's 04 UTC day boundary and hourly rate sums for two inverse Deribit contracts. The latter are rate proxies with different contract economics. I report them separately.
+
+\newpage
+\section{Forecast construction}
+
+Write $d_1,\ldots,d_7$ for daily totals in chronological order and $u$ for the final eight-hour sum. Define five reference forecasts, called anchors,
+\begin{equation}
+ a(x)=\left(d_7,\ \operatorname{median}_j d_j,\ \tfrac{1}{7}\sum_j d_j,\ 3u,\ 0\right)^\top.
+\end{equation}
+They represent persistence, robust and ordinary location, continuation of the latest pace and shrinkage toward zero. Even when payment counts vary, $3u$ repeats an eight-hour \emph{sum}. It never assumes that a single payment covers eight hours.
+
+\subsection{A common prediction head}
+
+For six learner outputs $z(x)$, let $w_k=\exp(z_k)/\sum_{j=1}^5\exp(z_j)$ for $k\le5$. The common output is
+\begin{equation}
+ f(x)=a(x)^\top w(x)+3z_6(x).
+\end{equation}
+The correction can move the forecast outside the anchor range. Its scale factor is in basis points. As a result, the weights cannot be uniquely interpreted as economic preferences. Different weights and corrections can give the same forecast.
+
+\paragraph{Transformer.} The FundingFormer encoder transforms each of the 49 inputs by $\operatorname{asinh}(x/3)$ and projects each daily vector to width 32. It adds learned positions and applies two encoder layers with four heads, feed-forward width 64, GELU and zero dropout. A linear projection maps the final token to $z$. All seven tokens precede the target. The anchors in (2) use the original scale. The network has 17,766 parameters. I train for ten epochs with AdamW, learning rate 0.002, batches of 512, gradient norm clipping at one and seeds 17, 29 and 43.
+
+\paragraph{Joint tree.} The main tree uses the 49 entries, three daily summaries, six daily differences and twenty successive differences of the eight-hour sums. For error $e=f(x)-Y$ the smooth loss is $\ell(e)=\sqrt{e^2+0.01}$, also used by the network. Put $J_k=w_k(a_k-a^\top w)$ for $k\le5$ and $J_6=3$. I use
+\begin{equation}
+ g_k=J_ke/\ell(e),\qquad h_k=J_k^2/\ell(e)+|g_k|+10^{-4}.
+\end{equation}
+Here $g_k$ is the gradient and $h_k$ a positive diagonal surrogate for curvature. This is an optimization choice. Each of 160 rounds adds six trees with at most 15 leaves and learning rate 0.05. A shorter checkpoint uses 26 rounds.
+
+\newpage
+\subsection{Static forecasts and residual trees}
+
+For training rows $(x_i,Y_i)$ in a particular fit, define the static estimate
+\begin{equation}
+ \widehat w=\arg\min_{w\ge0,\ {\bf 1}^\top w=1}
+ \frac{1}{n}\sum_i \ell(a(x_i)^\top w-Y_i),\qquad S(x)=a(x)^\top\widehat w.
+\end{equation}
+The weights stay fixed through the test window. The anchors change with the observed history. A second stage fits a scalar LightGBM model to the in-sample residuals $Y_i-S(x_i)$. With $b$ rounds its forecast is $R_b=S+T_b$. I retain $b=20,80,160$ from the same fit. The direct tree $D$ uses the original target. Both scalar trees use absolute loss, 15 leaves, learning rate 0.05 and the same 78 features. An extra-feature control gives $S(x)$ to direct regression as one more input.
+
+The correction in (3) is estimated jointly with the weights. In (5) the weights are already fixed when the tree is trained. The second procedure limits how the model can trade off the two terms. It also avoids learning six trees per round.
+
+\section{Evaluation design}
+
+\subsection{Rolling sample}
+
+I randomly permute the sorted list of 48 families with each of five NumPy generator seeds, 801 through 805. For each permutation I train on 24 families and test on the rest, then reverse roles. Each of 22 windows fits on four calendar months and evaluates the next two, from May 2023 through December 2026. No fitted weights move backward in time.
+
+For a given direction and window, I intersect the two training venues' family-date keys. Each venue supplies its own model fitted on those same keys. Both models forecast every held-out contract using its own history. This design holds the training examples' family and date composition fixed when changing source. It also prevents training on another venue's copy of a test ticker in the same fit.
+
+The ten orientations have 636,715 target appearances. Each of 127,343 distinct venue-family-dates appears five times. Two training sources and three network seeds yield further paired predictions. The number of independent market histories does not increase in proportion. The 440 training cells imply 1,320 network fits. The amount of training data ranges from 2,431 to 2,952 matched rows per venue and fit.
+
+\newpage
+\subsection{Earlier dates and different tickers}
+
+A fixed pool of 24 familiar families supplies the training data. Eight other familiar families serve as controls. I also selected 48 ticker codes absent from the earlier model panels. Of these, 32 supply eligible observations on the two principal venues. A code can have appeared in a broad inventory. Renamings and changes in economic exposure limit what ticker-level exclusion can guarantee.
+
+I use the same four-month training and two-month evaluation schedule. A matched fit needs at least 300 common training rows and four distinct training families. Early Bybit coverage delays the first eligible matched evaluation until July 2021. Both target venues must be represented on each scored date. The resulting panel contains 24,009 targets across 541 days. A separate Binance-only history reaches back to 2020. No model trained on the later period forecasts these earlier outcomes.
+
+\subsection{Loss and uncertainty}
+
+Let $N_s$ be one network at seed $s$ and $J$ the main joint tree. Their blend is $B_s=(N_s+J)/2$. I evaluate $|B_s-Y|$ separately at each seed and then average the losses. Thus the primary comparison asks about one network and one tree drawn from this procedure. Averaging the three predictions first gives a different model.
+
+For each orientation, venue and date I average losses over eligible families and training sources, then average equally over venues, orientations and dates. Each date has unit total weight before the final normalization. In a forecast comparison the statistic is the mean of daily paired loss differences. A positive value favors the second model named in a difference.
+
+I resample the calendar in circular blocks of 14 days with 10,000 draws from seed 17. All methods and orientations use the same dates in a draw. I concatenate blocks and truncate the last to restore the calendar length. Within the two blend comparisons in each main panel I use two-sided 97.5\% percentile intervals. The residual and calibration experiments each have four comparisons across the two panels, with 98.75\% intervals. These are separate Bonferroni families. Other intervals are descriptive 95\% intervals.
+
+These procedures preserve short-run dependence. Consecutive models share training data and market conditions can persist beyond a block. I also use 7, 28 and 61 days. None of these intervals accounts for the earlier selection of questions, data, architectures or tickers. Section~\ref{sec:limits} discusses this distinction.
+
+\newpage
+\section{Evidence from model development}
+
+\subsection{How the comparison changed}
+
+The initial study asked whether funding histories could support transfer across venues. An initial read-only audit of 6,473,240 settlement records in Funding Spy showed that a successful request could leave a short history. Historical completeness need not imply availability at a specified time. In the first development comparison a direct tree beat three briefly trained, daily-input Transformer variants. Broadening historical coverage changed the size of the same-venue training advantage. I therefore matched training examples across venues and examined the information supplied to each model.
+
+The subsequent development sample uses January--September 2026 training labels, October validation on separate families, and November--December targets on a third group. A hash assigns families to ten folds, with six for training, two for validation and two for testing. Each of the two model classes received eight configurations and eight checkpoints per configuration. I selected one configuration per class on 5,575 validation targets using seed 17. Equal counts of comparisons leave differences in training cost and prior design work.
+
+\thead{Table 1. Short-window comparisons during development, MAE in bp}
+\begin{dataTable}{lrrrrrr}
+Sample & Direct & Joint & Network & Median & Uniform & MLP\\\midrule
+\DevRows
+\end{dataTable}
+\tend
+\captext{Each row spans 61 days. The 2023--25 panels train on January--April and test in May and June on two venues. The two 2026 panels use November and December on four venues. Median replaces the network's combination by the seven-day median with a learned correction. Uniform replaces query-key attention by equal mixing. The flat MLP receives all 49 inputs and uses the adaptive head. Dashes indicate unavailable comparisons.}
+
+On the original 2026 panel, replacing the median head by the combination head lowers network MAE from 8.9550 to 7.2720. Equal token mixing gives 7.2581 and the flat model gives 7.2723. The same table contains a useful reversal. In 2023 and 2024 the joint tree beats the network, even though the later four-venue results favor the network. The two later rows share dates and training data.
+
+For the rolling analysis I keep the network architecture and training settings chosen with access to October 2026. Some rolling targets were also observed during development. Re-estimation at each historical origin protects the fitted weights from future labels. It cannot remove the influence of those labels on design choices.
+
+\newpage
+\subsection{Reversing the asset assignment}
+
+A first walk-forward exercise used a fixed division of 48 families in half. The first direction scored 63,010 distinct targets. After examining the results I interchanged training and evaluation families, keeping the same windows. This produced 64,333 different targets on the same calendar. This reversal tests whether an interpretation survives a change in which families define the fitted model.
+
+\thead{Table 2. Differences from the network under reversed assignments}
+\begin{dataTable}{lrr}
+Comparison & Original & Reversed\\\midrule
+\ReverseRows
+\end{dataTable}
+\tend
+\captext{The first four rows give alternative MAE minus network MAE in bp with descriptive 95\% intervals. High denotes a trailing seven-day standard deviation of at least 5 bp. The last row gives the joint-tree minus network gap before clipping less the gap after clipping, on targets outside the training label range.}
+
+\paragraph{Attention.} In the original direction a multilayer perceptron trails the network by 0.3148 bp on high-volatility observations. The difference is close to zero after reversal. Uniform mixing retains value and output projections, feed-forward layers and the position representation, but removes the learned query-key weights. The corresponding gaps switch sign and both high-volatility intervals contain zero. The smaller parameter count of the control and the common training budget limit a causal reading. This experiment cannot establish that attention is generally unnecessary.
+
+\paragraph{Extrapolation.} Clipping predictions to the observed training label range appears to remove a large network advantage in the first direction when the \emph{realized} target lies outside that range. This effect disappears after reversal. The two fits have different bounds, and conditioning on the realized outcome favors predictions that move beyond the boundary in the correct direction. Later I use the static forecast to define a different, observable range check.
+
+These findings motivated repeated random partitions and a closer comparison of output structures. I had already seen an encouraging equal-weight blend in the original split and its reversal when I fixed the repeated-split procedure. The new partitions examine sensitivity to this choice of assets within the same historical record.
+
+\newpage
+\section{Matching the output changes the benchmark}
+
+\thead{Table 3. Errors on identical targets within each main panel}
+\begin{dataTable}{lrr}
+Forecast & Rolling, 2023--26 & Early transfer, 2021--22\\\midrule
+\BaseRows
+\end{dataTable}
+\tend
+\captext{Entries are daily-weighted MAE in bp. Numbers after static count residual rounds. Direct smooth and both joint rows give total tree counts. The equal blend combines one network and the 960-tree joint model.}
+
+\subsection{Where the observed network lead goes}
+
+The rolling difference between direct LightGBM and the network is 0.18785 bp, or 9.33\% of direct MAE. Its descriptive paired interval is $[0.09483,0.30480]$. Substituting the joint tree leaves 0.00887 bp, or 0.48\% of joint MAE, with interval $[-0.00832,0.02931]$. In the early panel the corresponding point reductions are 9.95\% and 1.03\%. The latter gap of 0.05455 bp has interval $[-0.10975,0.23159]$.
+
+The short joint checkpoint uses 156 trees, close to the 160 in direct regression. Its point error is slightly below the network in both samples. Giving the direct model 960 trees and a smooth objective does little to reduce the gap. In rolling data the 160-tree smooth direct control scores 2.21427. As additional location benchmarks, an intercept and lag-one slope score 2.09245 and ridge regression on the seven daily lags scores 2.03667.
+
+A change of output also changes the optimization problem. The experiments do not separately hold constant all of curvature, features, training time and capacity. Nevertheless the simple direct regressor gives a misleading impression of the difference that remains once both learners can reuse the same reference forecasts. A second indication comes from the two-stage procedure. Even 20 residual rounds bring its error close to that of the joint tree, and in the early panel the short residual model leads every other entry in Table 3.
+
+\newpage
+\section{Why an equal blend can help}
+
+Let $e_N$ and $e_J$ be signed errors for a particular seed and target. For an equal blend the following identity holds pointwise.
+\begin{equation}
+ \frac{|e_N|+|e_J|}{2}-\left|\frac{e_N+e_J}{2}\right|
+ ={\bf1}\{e_N e_J<0\}\min(|e_N|,|e_J|).
+\end{equation}
+Errors of the same sign give equality in the triangle inequality. For opposite signs the absolute sum is the larger magnitude less the smaller, giving (6). Let $C$ be the weighted mean of the right side and $L_N,L_J,L_B$ the three mean losses. The gain over the better component is exactly
+\begin{equation}
+ \min(L_N,L_J)-L_B=C-\tfrac12|L_N-L_J|.
+\end{equation}
+Thus a high frequency of opposite signs alone is insufficient. The size of the smaller mistakes matters, as does the imbalance between the components.
+
+On rolling data 12.23\% of weighted errors have opposite signs. Cancellation saves 0.02131 bp against the mean component loss, of which 0.00443 bp is needed to equal the better component. On the early panel the corresponding frequency is 16.91\%, cancellation is 0.07652 bp and the imbalance costs 0.02728 bp. These are accounting identities at the observed sample means. They place no lower bound on the expected benefit on new dates.
+
+\thead{Table 4. Rolling benchmarks relative to the equal blend}
+\begin{dataTable}{lrr}
+Reference & MAE & Reference minus blend, bp\\\midrule
+\BlendRows
+\end{dataTable}
+\tend
+\captext{Intervals are 97.5\% for the first two rows and 95\% otherwise. For the two-network control I average losses over all pairs of distinct seeds. The two-tree control combines the joint tree and its raw-input variant. The switch chooses the network at a trailing standard deviation of at least 5 bp and the joint tree otherwise.}
+
+A three-network average narrows the gap considerably. Blending that average with a joint tree gives a still lower point error, at the cost of two additional network fits. The two-component blend has no general optimality claim.
+
+\newpage
+\subsection{How much of the result survives across dates?}
+
+For the repeated-split study I required point improvements over both components in at least eight of ten orientations and positive lower endpoints for both aggregate differences. All ten orientations satisfy the first condition. Both lower bounds are positive at all four block lengths. Removing one family at a time from evaluation leaves gains of 0.01623--0.01771 bp over the network and 0.02238--0.02643 bp over the joint tree. Removing all families in the development panel from scoring leaves gains of 0.01475 and 0.03197 bp. These exercises keep the fitted models fixed.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{blending.pdf}
+\end{center}
+\captext{\textbf{Figure 1.} Component MAE minus equal-blend MAE. Left, each of five asset splits in both directions. Circles denote the network, squares the tree. Right, trailing calendar averages, with adjacent windows sharing 89 dates. Positive values favor the blend.}
+
+\thead{Table 5. Calendar sensitivity on the rolling panel}
+\begin{dataTable}{lrrrrrr}
+Year & Days & Network & Joint & Blend & Wins & Pass\\\midrule
+\YearRows
+\end{dataTable}
+\tend
+\captext{The first period begins in May. Wins count directions with lower blend MAE against both components. Pass applies the repeated-split criterion within the year.}
+
+All annual mean differences favor the blend, although only two years separately pass the interval and orientation rule. The blend wins against both components in 26 of 44 calendar months. Repeated asset splits therefore give a more uniform impression of improvement than consecutive calendar periods.
+
+\newpage
+\section{What does the residual tree add?}
+
+A fixed combination supplies most of the improvement over direct regression. Along the comparison $D\to S\to R_{160}$, the fraction
+\[
+ \frac{L_D-L_S}{L_D-L_{R_{160}}}
+\]
+equals 77.7\% in the rolling panel and 97.1\% in early transfer. This ratio describes a particular order of comparisons. It cannot allocate a causal share to one part of a jointly trained model.
+
+\thead{Table 6. Changing the starting forecast and the correction}
+\begin{dataTable}{lrr}
+Procedure & Rolling & Early\\\midrule
+\ResidualRows
+\end{dataTable}
+\tend
+\captext{MAE in bp. Each change uses 160 rounds when applicable unless indicated. The permutation reassigns training residuals at random once per fit. Linear correction uses standardized features with ridge penalty 0.01 times the number of rows.}
+
+\paragraph{Output versus feature.} Supplying $S$ as an input to direct regression changes little. Adding it at the output allows two contracts reaching identical leaves in the residual ensemble to receive forecasts differing by exactly the difference in their static forecasts. This property is useful when recent rates vary sharply in size.
+
+\paragraph{Beyond the training range.} When $S$ lies outside the range of training labels, the corresponding forecasts carry only 2.75\% and 1.91\% of evaluation weight. They account for 65.9\% and 60.2\% of the gain of $R_{160}$ over $D$. The range check here is available before observing $Y$. Grouping on it still selects unusual histories. Clipping the final $R_{160}$ forecast to the label range leaves gains over $D$ of 0.13768 and 0.48433 bp. The grouped contribution therefore cannot be read as the effect of allowing extrapolation.
+
+\newpage
+\subsection{The cost of a larger correction}
+
+Let $r=Y-S$ denote the required change and $m=R_b-S$ the actual change. The saving in absolute loss is
+\begin{equation}
+ G(r,m)=|r|-|r-m|=
+ \begin{cases}
+  -|m| & rm\le0,\\
+  |m| & rm>0,\ |m|\le|r|,\\
+  2|r|-|m| & rm>0,\ |m|>|r|.
+ \end{cases}
+\end{equation}
+A forecast may cross the target and still reduce absolute error. With a move in the correct direction the loss is worse only beyond twice the required magnitude. I count the positive part of $G$ as gross savings and split its negative part between moves with $rm\le0$ and costly overshoots.
+
+\thead{Table 7. Mean size, gross savings and costs of residual corrections}
+\begin{dataTable}{llrrrrr}
+Sample & Rounds & $|m|$ & Gross & Wrong & Overshoot & Net\\\midrule
+\CostRows
+\end{dataTable}
+\tend
+\captext{All entries are in bp. Net is static MAE minus corrected MAE. Wrong includes any move away from an already exact forecast. Entries are independently rounded.}
+
+On early tickers increasing the budget from 20 to 160 rounds raises gross savings by 0.1718 bp but raises combined costs by 0.2149 bp. The larger correction hurts on balance. The analogous comparison on 127 additional families in late 2026 runs the other way. There gross savings rise by 0.2460 bp and costs by 0.1514 bp. This change of ranking motivates estimating how much correction to use from earlier observations.
+
+The preset comparison of $R_{160}$ with both $D$ and $S$ on each panel succeeds in three of four contrasts. Relative to $S$ the early gain is just 0.01891 bp, with an adjusted interval spanning zero. The 20-round checkpoint was recorded by design. Its comparison with $S$ became a focus after these results were seen. Its gains are 0.04168 and 0.06196 bp with nominal intervals $[0.03502,0.04904]$ and $[0.03268,0.08886]$. These exploratory comparisons motivated a demanding fixed benchmark for the next experiment.
+
+\newpage
+\section{Adapting the strength of a correction}
+
+\subsection{Learning from earlier forecast errors}
+
+For each outer training source and window I reserve the final two consecutive 28-day blocks for inner evaluation. In each block I use only earlier training labels to estimate the static and residual models. I rank families by the first training observation, breaking ties alphabetically, and assign alternating ranks to opposite halves. Each inner fit predicts the other half. An inner fit requires 60 training rows and at least one validation row.
+
+Let $p=(S,R_{20},R_{80},R_{160})^\top$ be the resulting forecasts and $b$ a simplex vector of four weights. On a set of validation rows $\mathcal V$ I solve
+\begin{equation}
+ \min_{b\ge0,\,\sum b_j=1}\
+ \sum_{i\in\mathcal V} q_i\ell(p_i^\top b-Y_i)+\lambda\|b-b_0\|_2^2.
+\end{equation}
+The weights $q_i$ give equal mass to each represented date and equal shares to its rows. I first estimate a pooled vector with $\lambda=0.01$ and $b_0$ putting unit mass on $R_{20}$. Fewer than 40 rows or ten dates give the prior vector directly.
+
+\paragraph{States.} The standard deviation $\sigma$ of the seven daily totals, with divisor seven, defines low ($\sigma<1$), medium ($1\le\sigma<5$) and high ($\sigma\ge5$) funding volatility in bp. Each bin is divided by the indicator
+\[
+ I=\mathbf{1}\{|d_7-3u|>\max(1,\sigma)\}.
+\]
+For each of the six states I repeat (9) with $\lambda=0.02$ and the pooled vector as prior. I give this state estimate weight $d/(d+14)$ and the pooled vector the remaining weight, where $d$ counts validation dates in that state. Fewer than 20 rows or five dates gives the pooled estimate alone.
+
+Finally I refit the four base forecasts on all outer training rows. At the forecast origin the current contract's seven completed days determine the state. No outer test losses update the weights. The process uses 494 outer fits across all panels, 1,974 eligible inner fits and 671,845 inner validation predictions. The first eligible matched historical window contributes three inner fits per source. All the other training cells contribute four. Reused training examples count towards computation only.
+
+\newpage
+\subsection{Which corrections receive weight?}
+
+Write $\Delta_1=R_{20}-S$, $\Delta_2=R_{80}-R_{20}$ and $\Delta_3=R_{160}-R_{80}$. With subscripts denoting rounds, the adaptive prediction is
+\begin{equation}
+ A=S+(1-b_{\mathrm{static}})\Delta_1+(b_{80}+b_{160})\Delta_2+b_{160}\Delta_3 .
+\end{equation}
+The multipliers on successive increments are nonincreasing. The increments can have different signs, so the magnitude of the final correction need not increase with the number of rounds.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{weights.pdf}
+\end{center}
+\captext{\textbf{Figure 2.} Average weights conditional on the six observable states, with original evaluation weights retained within each state. Shift denotes $I=1$. Numbers mark the share on $R_{20}$. The static share is highest in the early high-volatility group without a shift.}
+
+\thead{Table 8. Calibration controls, MAE in bp}
+\begin{dataTable}{lrr}
+Policy & Rolling & Early\\\midrule
+\PolicyRows
+\end{dataTable}
+\tend
+
+The six-state policy improves on pooled weights by 0.00173 bp on the rolling sample and 0.00273 bp on early tickers. Only the first interval excludes zero. The extra improvement over volatility alone is uncertain on both panels. A single permutation of validation states impairs accuracy. A scalar alternative, calibrated on a grid from 0 to 1.5 in steps of 0.1 around a prior of one for the 20-round correction, also fails to outperform the primary policy.
+
+\newpage
+\subsection{Why the improvements do not add up}
+
+The adaptive forecast changes its distance from $S$ with the state. On the rolling panel the mean absolute correction is 0.24960 bp compared with 0.25580 for $R_{20}$. On early tickers it contracts to 0.32516 from 0.47809. This difference in behavior does not produce a reliable reduction in average loss against $R_{20}$.
+
+\thead{Table 9. Adaptive gains by trailing funding volatility}
+\begin{dataTable}{llrrrr}
+Panel & SD bin & Share (\%) & $R_{20}-A$ & $B-A$ & Contribution\\\midrule
+\VolRows
+\end{dataTable}
+\tend
+\captext{Each difference denotes the first forecast's MAE minus the second's in bp. This descriptive breakdown pools the two intraday states in each bin. The last column multiplies the blend contrast by the bin's original weight. It sums to the overall blend contrast within rounding.}
+
+In rolling data, high-volatility cases improve on $R_{20}$ by 0.02352 bp but have only 6.18\% of total weight. Their contribution of 0.00145 bp almost exactly offsets the low-volatility contribution of $-0.00147$ bp. The blend, however, performs particularly well on these same high-volatility cases. The difference of 0.39042 bp accounts for about 94\% of the aggregate lead of the blend over $A$.
+
+The early high-volatility group carries more than five times as much weight. Its point estimate favors $A$ over the blend, with a descriptive interval of $[-0.16716,0.62794]$ bp. The sign reversal cautions against selecting the blend on the basis of high trailing volatility alone.
+
+\paragraph{A broader market measure.} After examining the primary results, I also computed the median trailing seven-day SD across the permitted training pool on each source venue. This uses only histories completed before the target day, with at least three available families. The indicator for a median of at least 1 bp defines a two-state policy. Crossing it with the contract's own volatility bin gives another six-state policy. Missing indicators use pooled weights. Neither improves the mean over $R_{20}$ in either panel (Table 8). The tests concern recent funding conditions. They leave open other sources of variation, such as changes in the underlying price or collateral market.
+
+\newpage
+\section{Replication across panels}
+
+\subsection{Three separate decision rules}
+
+\thead{Table 10. Paired MAE differences and adjusted intervals, bp}
+\begin{dataTable}{lrr}
+Contrast & Rolling & Early transfer\\\midrule
+\MainRows
+\end{dataTable}
+\tend
+\captext{A positive difference favors the second forecast. R20 and R160 denote the static forecast with 20 and 160 rounds of residual boosting. The first two contrasts have 97.5\% intervals within each panel. Each subsequent pair of rows forms one four-comparison family across the two columns, with 98.75\% intervals.}
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{intervals.pdf}
+\end{center}
+\captext{\textbf{Figure 3.} Estimates in Table 10 on separate scales. Diamonds identify intervals containing zero. A shared calendar draw keeps competing methods paired.}
+
+The rolling blend passes its component comparisons. The early sample exceeds the minimum of 180 dates, ten tickers and 1,000 unique targets. The early tree contrast passes, while the network contrast is uncertain. The blend therefore fails its joint historical transfer criterion.
+
+The residual tree improves on direct regression in both samples at 14-day blocks. In early transfer its direct contrast has a lower bound of $-0.02822$ bp with 61-day blocks, and its static contrast already includes zero at 14 days. For adaptive calibration none of the four lower bounds is positive. The rolling blend leads the adaptive policy in every split direction. The adaptive policy beats $R_{20}$ in five of the ten directions. Neither the replications nor the failures constitute an equivalence test.
+
+\newpage
+\subsection{What changes when the asset roster changes?}
+
+\thead{Table 11. Transfer and coverage checks, MAE in bp}
+\begin{dataTable}{lrrrrrrr}
+Panel & Days & Targets & $R_{20}$ & $A$ & $N$ & $J$ & $B$\\\midrule
+\TransferRows
+\end{dataTable}
+\tend
+\captext{Targets count distinct venue-family-dates. The first row is the early main panel. The next two restrict its breadth or require a family-date to occur on both venues. The Binance-only row uses one training source from 2020 onward. The last three rows fix source matching at seed 17 and fit all three network seeds to that same match. Table 1 instead repeats source matching at each seed, so even identical test keys can give different errors.}
+
+\paragraph{Sparse early coverage.} On 110 dates Bybit contributes only one eligible new ticker, XEM. Equal venue weights then assign half the day's mass to that contract. Requiring at least five tickers per venue leaves 385 days. The adaptive policy's 0.06053 bp mean advantage over the blend becomes a 0.07122 bp disadvantage. This restriction changes dates as well as asset composition. In contrast, requiring common family-dates preserves all 541 dates and strengthens the apparent adaptive advantage. These filters address different sources of heterogeneity.
+
+\paragraph{Transfer across venues.} The additional targets on KuCoin and Deribit never enter the corresponding training sets. Across 12 new KuCoin tickers the blend has the lowest point error in the row. For the Deribit proxies even the static forecast alone scores 1.2841 bp, below all five displayed models. The latter comparison has two assets and a different settlement convention.
+
+\paragraph{Two four-venue panels.} On Binance, Bybit, MEXC and OKX, the adaptive model improves on $R_{20}$ in both late-2026 panels. On the 54 original families it also leads the blend by 0.04034 bp, with interval $[-0.05706,0.15404]$. On 127 other families it trails the blend by 0.10381 bp, with the blend's advantage in $[0.01158,0.21733]$. These two samples share 61 dates. They cannot be counted as separate replications over time.
+
+\newpage
+\section{Scope and limitations}\label{sec:limits}
+
+\paragraph{Historical selection.} The investigation began with data availability and transfer across training sources. It subsequently focused on prediction heads, error cancellation and the size of corrections. The hypotheses for each later comparison reflect earlier observations. Decisions were recorded internally before the corresponding runs. They were neither independently registered nor insulated from the preceding development work. The earlier transfer sample changes dates and tickers, but shares venues and a research process. It cannot establish future reliability.
+
+\paragraph{Contract continuity and missingness.} Eligibility can depend on changing payment grids, archive quality, listing status and subsequent data revisions. A ticker is a routing key and may mask changes in exposure. The held-out contracts still supply their own seven-day histories. The study says little about the first week after listing. The requirement of an observed target also prevents a direct interpretation as accuracy over all intended forecasts.
+
+\paragraph{Operational status.} A separate protocol specified a fixed candidate for 90 prospective origins. An engineering pilot on 1 January 2027 produced 95 of 96 possible forecasts. One irregular history failed the grid check. Recording stopped before the main sample began. No pilot observation contributes to the reported scores. There are no prospective accuracy estimates. Historical downloads cannot recover the moment at which each input was first visible.
+
+\paragraph{Economic scope.} The target measures one component of holding a position. Execution prices, basis exposure, financing, position size and exit costs are absent. A reduction in forecast MAE alone does not imply an increase in trading profits. The objective also gives no special priority to the largest positions or to errors near a trading threshold.
+
+\section{Conclusion}
+
+Direct regression makes the Transformer look substantially better than LightGBM. Allowing the tree to combine the same elementary forecasts removes most of that difference. A second, simpler way to recover much of the gain is to keep a static forecast in the output and learn a small correction.
+
+The equal network--tree average performs well on repeated asset splits, but its advantage over the network is uncertain on earlier tickers. Estimating the strength of the correction by market state yields small gains over pooled calibration without a stable improvement over a fixed short tree. For future comparisons I would report the direct model, the matched output, the short residual model and the blend together. Each answers a different question about the source of forecast accuracy.
+
+\newpage
+\appendix
+\section{Replication and implementation notes}
+
+\paragraph{Scope of the public checks.} The \href{https://github.com/smallyunet/papers/tree/main/papers/fundingformer}{paper archive} includes the manuscript, figures, score aggregates, interval calculations, checksum list and a guide to the development stages. Daily paired losses permit a reader to change the block length or inspect calendar concentration without loading a neural network. The archive includes daily contrasts for both orientations in Table 2. Reproducing the forecasts from training data and auditing individual eligibility decisions require additional inputs.
+
+\paragraph{Training and scoring.} The \href{https://github.com/smallyunet/FundingFormer/tree/963b81aeeddf6fd4d96ccaff434177e3843e99ad}{versioned implementation} includes the network, tree objectives, family lists, data schema and study protocols. Exact retraining depends on matching historical inputs. The archive excludes raw exchange data. Present-day downloads can differ from the recorded version. The supplementary guide identifies which quantities can be recomputed from the supplied files alone.
+
+\paragraph{Release versus rolling estimates.} The \href{https://huggingface.co/smallyuhf/FundingFormer/tree/2bb40cd2fc8656b3db151a7c8b0d766ffdd674c6}{FundingFormer 0.1.0-rc1 release} provides twelve Transformer checkpoints and eight LightGBM models, synthetic inputs and expected outputs. It uses one fixed complementary assignment and September--December 2026 training labels. Each model predicts the opposite half of the roster. The historical estimates in this paper involve repeated refitting. Running the released weights on dates that precede their training would invalidate that comparison.
+
+\paragraph{Implementation checks.} The repeated-split and early matched studies use stored keys to check source alignment. Refitting the static and residual forecasts for calibration reproduced the archived checkpoints to within $10^{-6}$ bp. I reconstructed the two component losses, their equal blend and the cancellation term from the paired forecasts. Daily sums of the gross and cost terms in (8) reconcile to the net improvement at all three checkpoints.
+
+\paragraph{Interpretation of precision.} Tables retain extra decimal places to make small paired differences auditable. Values are rounded separately after aggregation. An interval containing zero leaves the direction unresolved at the stated level. Multiple split directions are sensitivity checks on overlapping samples. Neither the number of model fits nor the number of seeds measures the number of independent market realizations.
+
+\newpage
+\section{Study chronology and source material}
+
+\begin{description}
+\item[P0--P2.] Literature mapping and coverage checks led to a development comparison of daily lags, autoregressions, boosted trees and neural models. On the initial augmented panel the direct tree scored 4.719 and 4.589 bp under same-venue and other-venue training. The smallest Transformer scored 5.310 and 5.324. These October 2026 validation results used a short five-epoch neural budget and preceded the richer intraday specification.
+\item[P3--P5.] A matched search, attention controls and a joint tree established the common prediction head. Table 1 reports this development sequence.
+\item[P6--P8.] Rolling experiments, a reversal of the original assignment and repeated complementary partitions produced Tables 2--5. The blend rule was fixed before the repeated-split fits.
+\item[P9 and P9-A.] The prospective pilot was excluded. Earlier historical data and different tickers supplied a separate transfer comparison.
+\item[P10--P11.] Residual ablations motivated the short-tree comparator. Nested re-estimation, volatility diagnostics and transfer checks produced Tables 6--11. The broad market measure was added after the main calibration analysis.
+\end{description}
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{bg} Bates, J. M. and C. W. J. Granger (1969). \href{https://doi.org/10.1057/jors.1969.103}{The combination of forecasts}. Operational Research Quarterly 20, 451--468.
+\bibitem{inan} Inan, E. (2026). \href{https://doi.org/10.1016/j.irfa.2026.105464}{Predictability of funding rates}. International Review of Financial Analysis 119, 105464.
+\bibitem{lgb} Ke, G., Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye and T.-Y. Liu (2017). \href{https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}{LightGBM: A highly efficient gradient boosting decision tree}. NeurIPS 30.
+\bibitem{hyper} M\"arz, A. and K. Rasul (2026). \href{https://doi.org/10.1016/j.ijforecast.2026.09.004}{Forecasting with Hyper-Trees}. International Journal of Forecasting, online first.
+\bibitem{fforma} Montero-Manso, P., G. Athanasopoulos, R. J. Hyndman and T. S. Talagala (2020). \href{https://doi.org/10.1016/j.ijforecast.2019.02.011}{FFORMA: Feature-based forecast model averaging}. International Journal of Forecasting 36, 86--92.
+\bibitem{patch} Nie, Y., N. H. Nguyen, P. Sinthong and J. Kalagnanam (2023). \href{https://arxiv.org/abs/2211.14730}{A time series is worth 64 words: Long-term forecasting with Transformers}. ICLR.
+\bibitem{attention} Vaswani, A. et al.\ (2017). \href{https://arxiv.org/abs/1706.03762}{Attention is all you need}. NeurIPS 30.
+\bibitem{wang} Wang, Y. (2026). \href{https://research.smallyu.net/pdf/information-decay.pdf}{How Quickly Does Funding Information Decay? Evidence from Cross-Venue Perpetual Futures}. Working paper.
+\bibitem{zeng} Zeng, A., M. Chen, L. Zhang and Q. Xu (2023). \href{https://arxiv.org/abs/2205.13504}{Are Transformers effective for time series forecasting?} AAAI.
+\end{thebibliography}
+\endgroup
+\end{document}

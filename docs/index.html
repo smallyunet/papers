@@ -20,13 +20,27 @@
   <p>Ordered by first draft date. Select a title to read the latest revision.</p>
 </div>
 <nav hidden aria-label="Filter and sort">
-  <button value="all" aria-pressed="true">All<span class="number">8</span></button> <button value="dca" aria-pressed="false">DCA &amp; backtests<span class="number">5</span></button> <button value="funding" aria-pressed="false">Funding rates<span class="number">3</span></button>
+  <button value="all" aria-pressed="true">All<span class="number">9</span></button> <button value="dca" aria-pressed="false">DCA &amp; backtests<span class="number">5</span></button> <button value="funding" aria-pressed="false">Funding rates<span class="number">4</span></button>
   <select aria-label="Sort by first draft date">
     <option value="desc">Newest first</option>
     <option value="asc">Oldest first</option>
   </select>
 </nav>
 <main>
+<article id="fundingformer" data-topic="funding">
+  <a class="preview" href="pdf/fundingformer.pdf"><img src="previews/fundingformer.png" width="340" height="480" alt="Forecasting Perpetual Funding Rates (PDF)"></a>
+  <div>
+    <div class="by"><time datetime="2027-01-01">2027-01-01</time><span class="tag">Funding rates</span><span>Revised 2027-01-02 · 21 pages</span></div>
+    <h2 lang="en"><a href="pdf/fundingformer.pdf">Forecasting Perpetual Funding Rates</a></h2>
+    <p class="subtitle">Prediction Heads, Residual Learning, and the Limits of Model Complexity</p>
+    <p class="summary">How much does a Transformer improve on LightGBM when forecasting the next day of funding? Across 1,341 dates, its error advantage falls from 9.33% to 0.48% once both models can combine five reference forecasts and add a correction. Averaging the models helps on this sample, but its advantage over the network is uncertain on earlier dates with different assets.</p>
+    <div class="actions">
+      <a class="pdf" href="pdf/fundingformer.pdf">Read PDF ↗</a>
+      <a href="https://github.com/smallyunet/papers/tree/main/papers/fundingformer">Source &amp; replication</a>
+      <a href="cite/fundingformer.bib" download>BibTeX ↓</a>
+    </div>
+  </div>
+</article>
 <article id="shared-missing-cash-flows" data-topic="funding">
   <a class="preview" href="pdf/shared-missing-cash-flows.pdf"><img src="previews/shared-missing-cash-flows.png" width="340" height="480" alt="Shared Missing Cash Flows and Exact Relaxation (PDF)"></a>
   <div>

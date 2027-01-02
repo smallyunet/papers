@@ -1,5 +1,15 @@
 [
   {
+    "slug": "fundingformer",
+    "date": "2027-01-01",
+    "revision": "2027-01-02",
+    "topic": "funding",
+    "pages": 21,
+    "zh": "永续合约资金费率预测中的预测头、残差学习与模型复杂度的局限",
+    "summary_zh": "用过去七天的资金费率预测未来一天，Transformer 的平均绝对误差比直接回归的 LightGBM 低 9.33%。让树模型也能组合五个参考预测并修正残差后，差距缩至 0.48%。两者取平均在滚动样本上有效，在更早的一组资产上能否胜过 Transformer 仍不确定。",
+    "summary_en": "How much does a Transformer improve on LightGBM when forecasting the next day of funding? Across 1,341 dates, its error advantage falls from 9.33% to 0.48% once both models can combine five reference forecasts and add a correction. Averaging the models helps on this sample, but its advantage over the network is uncertain on earlier dates with different assets."
+  },
+  {
     "slug": "shared-missing-cash-flows",
     "date": "2026-12-29",
     "revision": "2026-12-29",

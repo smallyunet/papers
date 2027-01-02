@@ -1,0 +1,6 @@
+scope,wins,paired_draws_won,positive_mean,passes
+all,10,5,True,True
+2023,9,5,True,False
+2024,10,5,True,False
+2025,10,5,True,True
+2026,9,5,True,True
